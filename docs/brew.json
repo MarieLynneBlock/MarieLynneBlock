@@ -1,0 +1,88 @@
+{
+ "potSize": 7,
+ "maxPerIssue": 3,
+ "vessels": [
+  "Water",
+  "Essence",
+  "Tincture",
+  "Draught",
+  "Elixir",
+  "Philtre",
+  "Potion",
+  "Panacea"
+ ],
+ "ingredients": [
+  {
+   "key": "stardust",
+   "label": "Stardust",
+   "effect": "more stars",
+   "colour": "#EBCB8B",
+   "adjective": "Glittering",
+   "essence": "Fallen Stars",
+   "midi": 79
+  },
+  {
+   "key": "moonwater",
+   "label": "Moonwater",
+   "effect": "low mist",
+   "colour": "#88C0D0",
+   "adjective": "Moonlit",
+   "essence": "Still Waters",
+   "midi": 72
+  },
+  {
+   "key": "nightshade",
+   "label": "Nightshade",
+   "effect": "bats",
+   "colour": "#B48EAD",
+   "adjective": "Midnight",
+   "essence": "Velvet Wings",
+   "midi": 63
+  },
+  {
+   "key": "ember",
+   "label": "Ember",
+   "effect": "sparks and fire",
+   "colour": "#D08770",
+   "adjective": "Smouldering",
+   "essence": "Dragon's Breath",
+   "midi": 60
+  },
+  {
+   "key": "toadstool",
+   "label": "Toadstool",
+   "effect": "toadstools",
+   "colour": "#BF616A",
+   "adjective": "Bewildering",
+   "essence": "Little Red Hats",
+   "midi": 67
+  },
+  {
+   "key": "fern",
+   "label": "Fern",
+   "effect": "undergrowth",
+   "colour": "#A3BE8C",
+   "adjective": "Whispering",
+   "essence": "the Old Forest",
+   "midi": 65
+  },
+  {
+   "key": "whisker",
+   "label": "Cat's whisker",
+   "effect": "watching eyes",
+   "colour": "#81A1C1",
+   "adjective": "Nine-Lived",
+   "essence": "Curious Cats",
+   "midi": 70
+  },
+  {
+   "key": "rune",
+   "label": "Rune",
+   "effect": "floating glyphs",
+   "colour": "#8FBCBB",
+   "adjective": "Recursive",
+   "essence": "Unspoken Code",
+   "midi": 75
+  }
+ ]
+}
