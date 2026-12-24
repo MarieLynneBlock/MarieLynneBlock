@@ -1,8 +1,8 @@
 <a href="https://themunchkinalgorithm.world">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/waveform-dark.svg?v=6a1c100f47367f66">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/waveform-light.svg?v=06ccbc054838f007">
-    <img alt="Marie-Lynne Block. Audio-reactive header rendered from the visitor sequencer below" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/waveform-dark.svg?v=6a1c100f47367f66" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/waveform-dark.svg?v=7e2d1fa65a752b0a">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/waveform-light.svg?v=1ceaab38beeb153b">
+    <img alt="Marie-Lynne Block. Audio-reactive header rendered from the visitor sequencer below" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/waveform-dark.svg?v=7e2d1fa65a752b0a" width="100%">
   </picture>
 </a>
 
@@ -10,71 +10,6 @@
   <sub>
     ↑ The header is not a picture. It is the waveform of the loop <em>you</em> can edit further down; redrawn every time someone adds a note to the sequencer.
   </sub>
-</p>
-
-<br>
-
-<p align="center">
-  <sub><strong>Professional &amp; creative code</strong></sub><br>
-  <br>
-  <!-- Keep tags adjacent so link whitespace does not appear underlined. -->
-  <a href="https://themunchkinalgorithm.world"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/website-v2-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/website-v2-light.svg"><img src="./assets/social/website-v2-dark.svg"
-    alt="website" width="116" height="44"></picture></a>
-  <a href="https://www.linkedin.com/in/marielynneblock/"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/linkedin-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/linkedin-light.svg"><img src="./assets/social/linkedin-dark.svg"
-    alt="LinkedIn" width="132" height="44"></picture></a>
-  <a href="https://huggingface.co/MarieLynneBlock"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/huggingface-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/huggingface-light.svg"><img src="./assets/social/huggingface-dark.svg"
-    alt="Hugging Face" width="164" height="44"></picture></a>
-  <a href="https://openprocessing.org/@MarieLynneBlock"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/openprocessing-v2-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/openprocessing-v2-light.svg"><img src="./assets/social/openprocessing-v2-dark.svg"
-    alt="OpenProcessing" width="180" height="44"></picture></a>
-</p>
-
-<p align="center">
-  <sub><strong>Art &amp; media</strong></sub><br>
-  <br>
-  <a href="https://www.youtube.com/channel/UCSQbAon579PYiTlXAv6avcA"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/youtube-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/youtube-light.svg"><img src="./assets/social/youtube-dark.svg"
-    alt="YouTube" width="124" height="44"></picture></a>
-  <a href="https://bandcamp.com/marielynneblock"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/bandcamp-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/bandcamp-light.svg"><img src="./assets/social/bandcamp-dark.svg"
-    alt="Bandcamp" width="140" height="44"></picture></a>
-  <a href="https://soundcloud.com/marie-lynne-block"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/soundcloud-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/soundcloud-light.svg"><img src="./assets/social/soundcloud-dark.svg"
-    alt="SoundCloud" width="148" height="44"></picture></a>
-  <a href="https://vi.be/platform/MarieLynneBlock"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/vibe-personal-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/vibe-personal-light.svg"><img src="./assets/social/vibe-personal-dark.svg"
-    alt="VI.BE / Personal" width="180" height="44"></picture></a>
-  <a href="https://vi.be/platform/TheMunchkinAlgorithm"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/vibe-project-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/vibe-project-light.svg"><img src="./assets/social/vibe-project-dark.svg"
-    alt="VI.BE / The Munchkin Algorithm" width="310" height="44"></picture></a>
-  <a href="https://www.instagram.com/themunchkinalgorithm/"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/instagram-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/instagram-light.svg"><img src="./assets/social/instagram-dark.svg"
-    alt="Instagram / Munchkin" width="228" height="44"></picture></a>
-  <a href="https://www.instagram.com/munchkin.shuttersup/"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/instagram-photography-v2-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/instagram-photography-v2-light.svg"><img src="./assets/social/instagram-photography-v2-dark.svg"
-    alt="Instagram / Photography" width="250" height="44"></picture></a>
-</p>
-
-<br> 
-
-<p align="center">
-  <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2FMarieLynneBlock">
-    <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FMarieLynneBlock&label=visitors&labelColor=%232d3440&countColor=%2380a0c0&style=flat-square" alt="visitors">
-  </a>
 </p>
 
 ## Hej! I'm Marie-Lynne <img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" width="28px" alt="👋">
@@ -86,23 +21,86 @@ a story. Through hands-on workshops, I help curious humans become makers.
 For me, technology is a tool; human connection is the goal. The best algorithms have a heartbeat.
 
 Inspired by [my website](https://themunchkinalgorithm.world), this profile follows one rule: **no static pixels**.
-Wander through the commit tree, add a note to the sequencer, and make yourself at home in the code.
+Wander into the forest, take a book off the shelf, drop a note in the cauldron, and make yourself at home in the code.
 
----
+<p align="center">
+  <sub><strong>Professional &amp; creative code</strong></sub><br>
+  <br>
+  <!-- Keep tags adjacent so link whitespace does not appear underlined. -->
+  <a href="https://themunchkinalgorithm.world"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="./assets/social/website-v2-ink-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/website-v2-ink-light.svg"><img src="./assets/social/website-v2-ink-dark.svg"
+    alt="website" width="116" height="44"></picture></a>
+  <a href="https://www.linkedin.com/in/marielynneblock/"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="./assets/social/linkedin-ink-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/linkedin-ink-light.svg"><img src="./assets/social/linkedin-ink-dark.svg"
+    alt="LinkedIn" width="132" height="44"></picture></a>
+  <a href="https://huggingface.co/MarieLynneBlock"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="./assets/social/huggingface-ink-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/huggingface-ink-light.svg"><img src="./assets/social/huggingface-ink-dark.svg"
+    alt="Hugging Face" width="164" height="44"></picture></a>
+  <a href="https://openprocessing.org/@MarieLynneBlock"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="./assets/social/openprocessing-v2-ink-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/openprocessing-v2-ink-light.svg"><img src="./assets/social/openprocessing-v2-ink-dark.svg"
+    alt="OpenProcessing" width="180" height="44"></picture></a>
+</p>
 
-## 🌿 The garden
+<p align="center">
+  <sub><strong>Art &amp; media</strong></sub><br>
+  <br>
+  <a href="https://www.youtube.com/channel/UCSQbAon579PYiTlXAv6avcA"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="./assets/social/youtube-ink-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/youtube-ink-light.svg"><img src="./assets/social/youtube-ink-dark.svg"
+    alt="YouTube" width="124" height="44"></picture></a>
+  <a href="https://bandcamp.com/marielynneblock"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="./assets/social/bandcamp-ink-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/bandcamp-ink-light.svg"><img src="./assets/social/bandcamp-ink-dark.svg"
+    alt="Bandcamp" width="140" height="44"></picture></a>
+  <a href="https://soundcloud.com/marie-lynne-block"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="./assets/social/soundcloud-ink-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/soundcloud-ink-light.svg"><img src="./assets/social/soundcloud-ink-dark.svg"
+    alt="SoundCloud" width="148" height="44"></picture></a>
+  <a href="https://vi.be/platform/MarieLynneBlock"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="./assets/social/vibe-personal-ink-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/vibe-personal-ink-light.svg"><img src="./assets/social/vibe-personal-ink-dark.svg"
+    alt="VI.BE / Personal" width="180" height="44"></picture></a>
+  <a href="https://vi.be/platform/TheMunchkinAlgorithm"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="./assets/social/vibe-project-ink-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/vibe-project-ink-light.svg"><img src="./assets/social/vibe-project-ink-dark.svg"
+    alt="VI.BE / The Munchkin Algorithm" width="310" height="44"></picture></a>
+  <a href="https://www.instagram.com/themunchkinalgorithm/"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="./assets/social/instagram-ink-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/instagram-ink-light.svg"><img src="./assets/social/instagram-ink-dark.svg"
+    alt="Instagram / Munchkin" width="228" height="44"></picture></a>
+  <a href="https://www.instagram.com/munchkin.shuttersup/"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="./assets/social/instagram-photography-v2-ink-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/instagram-photography-v2-ink-light.svg"><img src="./assets/social/instagram-photography-v2-ink-dark.svg"
+    alt="Instagram / Photography" width="250" height="44"></picture></a>
+</p>
 
-A **tree of commits**, grown from my **public commit contributions across GitHub**, including repositories I contribute to.
-Each active season-year grows a limb, with the oldest at the roots and the newest in the crown.
+<p align="center">
+  <strong>Contents</strong><br>
+  <a href="#i-silva">I. Silva</a> · <a href="#ii-bibliotheca">II. Bibliotheca</a> · <a href="#iii-carmen">III. Carmen</a> · <a href="#iv-instrumenta">IV. Instrumenta</a> · <a href="#v-artifex">V. Artifex</a> · <a href="#vi-index">VI. Index</a><br>
+  <sub>the forest · the library · the cauldron · the toolbox · the maker · everything else</sub>
+</p>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
+
+## I. Silva
+
+*The witch forest, grown from commits*
+
+In the clearing stands a **tree of commits**, grown from my **public commit contributions across GitHub**, including
+repositories I contribute to. Each active season-year grows a limb, with the oldest at the roots and the newest in the crown.
 Its foliage follows the seasons: winter frost, spring greens and blossoms, summer greens, and autumn colours.
-Empty seasons grow no foliage, and years without public commits leave knots. The tree refreshes nightly.
-It is generated entirely from history.
+Empty seasons grow no foliage, and years without public commits leave knots. The tree refreshes nightly, and the moon
+above it shows the phase it really had that night. The cats are supervising.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=545946a67b8b0059">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-light.svg?v=6083c04ba4af5f69">
-    <img alt="A commit tree with one limb per active season-year, oldest at the roots and newest in the crown. Seasonal foliage shows winter, spring, summer and autumn; empty years are knots." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=545946a67b8b0059" width="900">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=a923eb2d0a1c6cb3">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-light.svg?v=f146b4dfed4a106d">
+    <img alt="A commit tree with one limb per active season-year, oldest at the roots and newest in the crown. Seasonal foliage shows winter, spring, summer and autumn; empty years are knots." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=a923eb2d0a1c6cb3" width="900">
   </picture>
 </p>
 
@@ -116,53 +114,59 @@ It is generated entirely from history.
   <summary><sub>how does this work?</sub></summary>
   <br>
 
-  An L-system is a tiny grammar: start from an axiom (`X`), apply rewrite rules (`X → F+[[X]-X]-F[-FX]+X`, `F → FF`)
-  a few times, then let a turtle draw the result — `F` steps forward, `+`/`-` turn, `[`/`]` push and pop a branch.
-  Lindenmayer invented them in 1968 to describe algae; they also happen to make lovely plants and, if you map the
-  same symbols to pitches, lovely music. Here they draw the seasonal foliage attached to each year's limb.
-  Limb length and foliage size reflect activity on a logarithmic scale, with limb lengths adjusted to shape the crown.
-  Leaves are illustrative, not one per commit; foliage detail can simplify as history grows to keep the image manageable.
-  Exact seasonal counts and repository totals live in the public history cache; the SVG also contains season counts
-  as metadata, though GitHub's embedded image does not expose them as tooltips.
+  Every night a little workflow counts my public commits and plants them. Each year grows a limb (a bit longer when
+  I was busy, on a log scale so no single year hogs the sunlight), and each season hangs its foliage on it: frost,
+  blossoms, green, then rust. Quiet years leave knots. We all have a few.
 
-  **Seasons use UTC and Northern Hemisphere months.** Winter 2019 means December 2018 through February 2019;
-  spring is March–May, summer June–August, autumn September–November. December starts the following year's winter.
-  All years from account creation are retained; seasons without public commits leave no foliage, and empty years leave knots.
+  The branches come from an **L-system**, a tiny grammar Aristid Lindenmayer dreamt up in 1968 to describe algae.
+  Start with `220`, keep rewriting it (`1 → 21`, `0 → 1[20]20`), then hand the result to a turtle:
+  `1` and `2` walk forward and leave wood, `0` is a leaf, `[`/`]` open and close a fork. Turns out algae rules make lovely trees.
 
-  Counts use GitHub's **commit contribution** rules (linked author email and eligible default/`gh-pages` branches),
-  not every commit on every branch. Private activity, issues, reviews and pull-request counts are excluded.
-  GitHub attribution rules, deleted repositories and API visibility can limit what history is available.
-  A refresh fails explicitly if GitHub's 100-repositories-per-year query limit is reached, instead of silently
-  publishing an incomplete tree. In-progress seasons show only activity recorded so far.
+  The small print, kept small: only public commits that GitHub counts as contributions make it in, so if GitHub
+  doesn't see it, neither does the tree. Seasons run on UTC and Northern Hemisphere months, which means December
+  already belongs to next year's winter. Leaves are there for the vibes, not one per commit; the real numbers live in
+  [`history.json`](generators/garden/history.json).
 
-  The cached public data lives in [`generators/garden/history.json`](generators/garden/history.json); it contains
-  seasonal totals and public repository counts. Tree structure and colour are generated deterministically from
-  that history, with no visitor-controlled garden state.
-  Refresh with authenticated `gh` (or `GH_TOKEN`):
-  `python generators/playground.py --refresh-history --render-only`.
-  Rebuild offline: `python generators/playground.py --render-only`.
-  Sources: [`forest.py`](generators/garden/forest.py), [`tree.py`](generators/garden/tree.py),
-  [`lsystem.py`](generators/garden/lsystem.py).
-  The boughs grow from a small L-system, after Alex Bespoyasov's
-  [Generating Trees on Canvas](https://bespoyasov.me/blog/generating-trees-on-canvas-using-typescript-and-oop/).
+  Curious? Dig into [`forest.py`](generators/garden/forest.py), [`tree.py`](generators/garden/tree.py) and
+  [`lsystem.py`](generators/garden/lsystem.py). The hut, the pines and the cats live in
+  [`forest_floor.py`](generators/garden/forest_floor.py).
 </details>
 
----
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
 
-## 🎛️ The sequencer
+## II. Bibliotheca
+
+*The library: pick a book, any book*
+
+<p align="center">
+  <a href="https://github.com/MarieLynneBlock/arcanum-artifex"><img src="./assets/library/arcanum-artifex.svg" alt="Arcanum Artifex: prompts, skills and agents. Occasionally heretical." width="32%"></a>
+  <a href="https://github.com/MarieLynneBlock/bestiarium-artificis"><img src="./assets/library/bestiarium-artificis.svg" alt="Bestiarium Artificis: a bestiary of AI agents. Mostly tame." width="32%"></a>
+  <a href="https://github.com/MarieLynneBlock/sonic-alchemy-lab"><img src="./assets/library/sonic-alchemy-lab.svg" alt="Sonic Alchemy Lab: notebooks for sound analysis. Sound, distilled." width="32%"></a>
+  <a href="https://github.com/MarieLynneBlock/claude-lab"><img src="./assets/library/claude-lab.svg" alt="Claude Lab: notes on Claude Code. Tested, verified, opinionated." width="32%"></a>
+  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock.github.io"><img src="./assets/library/harmony.svg" alt="Harmony in Algorithmic Beauty: bachelor thesis on L-systems. Plants you can hear." width="32%"></a>
+  <a href="https://themunchkinalgorithm.world"><img src="./assets/library/munchkin.svg" alt="The Munchkin Algorithm: my website. No static pixels." width="32%"></a>
+</p>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
+
+## III. Carmen
+
+*Latin for a song, and also for a spell*
 
 Sixteen steps, **C minor pentatonic** over two octaves, 120 BPM. Pick a note and it lands on the next free step
 (then wraps around and overwrites). A workflow re-renders the piano roll, synthesises a **WAV** and a **MIDI** file,
 and redraws the header from the new audio.
 
-**[▶ Play it live](https://marielynneblock.github.io/MarieLynneBlock/)**: hear the loop in your browser, click notes onto
-any step, and send your changes back here.
+<p align="center">
+  <a href="https://marielynneblock.github.io/MarieLynneBlock/"><strong>▶ Stir the cauldron live</strong></a><br>
+  <sub>hear the loop in your browser, try your own notes, then send them here</sub>
+</p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/sequencer/sequencer-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/sequencer/sequencer-light.svg">
-    <img alt="Visitor step-sequencer" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/sequencer/sequencer-dark.svg" width="900">
+    <img alt="The cauldron: a visitor step-sequencer. Every note in the grid sends a bubble up from the pot in its own colour." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/sequencer/sequencer-dark.svg" width="900">
   </picture>
 </p>
 
@@ -199,6 +203,9 @@ any step, and send your changes back here.
   it is the same trick behind the black keys on a piano and most crowd-sourced music toys. The audio is
   synthesised with NumPy (a sine with two harmonics, an exponential envelope and a dotted-eighth delay),
   written with the standard-library `wave` module, and the MIDI file is hand-rolled bytes. No audio libraries, no services.
+  Source: [`generators/sequencer/sequencer.py`](generators/sequencer/sequencer.py) ·
+  header: [`generators/waveform/waveform.py`](generators/waveform/waveform.py).
+
   The [live page](docs/index.html) rebuilds the same synth with the Web Audio API and reads the same `state.json`.
 
   The buttons are just issue titles, so you can write your own: `sequencer: 7=G4` puts a note on step 7,
@@ -208,9 +215,11 @@ any step, and send your changes back here.
   header: [`generators/waveform/waveform.py`](generators/waveform/waveform.py).
 </details>
 
----
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
 
-## 🧰 Toolbox
+## IV. Instrumenta
+
+*The toolbox*
 
 <p align="center">
   <picture>
@@ -222,9 +231,11 @@ any step, and send your changes back here.
 
 <p align="center"><sub>one SVG, generated from <a href="generators/toolbox/toolbox.yaml">a YAML file</a> — not two hundred badge requests.</sub></p>
 
----
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
 
-## 👩‍💻 Meet the maker
+## V. Artifex
+
+*The maker*
 
 <p align="center">
   🔬 <em>Science</em> · 💡 <em>Technology</em> · 🏗 <em>Engineering</em> · 🎨 <em>Art</em> · 📈 <em>Maths</em><br>
@@ -249,15 +260,17 @@ my keyboard and two feline QA engineers who sleep on it.
   <summary><sub>a few more things</sub></summary>
   <br>
 
-  - **Theme purist** — I cannot look at an unstyled Matplotlib plot. Nord on everything (yes, this page too).
+  - **Theme purist** — I cannot look at an unstyled Matplotlib plot. Nord on everything (yes, even here: the notes, leaves and icons are Nord, steeped in ink).
   - **Live coding** — I would love to perform live-coded music more often. Encouragement and tips from fellow algoravers welcome.
   - **Teaching** — I learn fastest when I have to explain it; workshops are my favourite excuse.
   - **Most of the code here is me monkeying around 🐒** — experiments, courses, hobby projects. A glimpse into my exploration 🧪, not a testament to my day job 🦸.
 </details>
 
----
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
 
-## 📓 Noteworthy
+## VI. Index
+
+*Everything else worth opening*
 
 <details>
   <summary><strong>Creative computing, sound & generative art</strong> <sub>(click to expand)</sub></summary>
@@ -276,6 +289,7 @@ my keyboard and two feline QA engineers who sleep on it.
   <br>
 
   - 🧙🏻‍♀️ [**arcanum-artifex**](https://github.com/MarieLynneBlock/arcanum-artifex) — prompts, skills and agents that survive contact with real workflows. No vendor loyalty. Occasionally heretical.
+  - 🐾 [**bestiarium-artificis**](https://github.com/MarieLynneBlock/bestiarium-artificis) — a bestiary of AI agents: what each creature does, how it fails and what it must never do. Mostly tame.
   - 📖 [**claude-lab**](https://github.com/MarieLynneBlock/claude-lab) — everything I actually know about Claude Code; tested, verified, opinionated.
   - 🔍 [**LearnLab_OCR**](https://github.com/MarieLynneBlock/LearnLab_OCR) — material to teach basic OCR concepts.
   - 🏥 [**AI-in-healthcare_KULeuvenX**](https://github.com/MarieLynneBlock/AI-in-healthcare_KULeuvenX) · 🧠 [**nanodegree_generative-AI**](https://github.com/MarieLynneBlock/nanodegree_generative-AI) · 📦 [**nanodegree_AI-product-management**](https://github.com/MarieLynneBlock/nanodegree_AI-product-management)
@@ -301,10 +315,6 @@ my keyboard and two feline QA engineers who sleep on it.
   - 👩‍💻 [**Django Girls**](https://djangogirls.org) — code coach and guest speaker since 2018.
 </details>
 
----
-
-## 📈 Metrics
-
 <details>
   <summary><sub>show stats (click to expand)</sub></summary>
   <br>
@@ -317,9 +327,7 @@ my keyboard and two feline QA engineers who sleep on it.
   <p align="center"><sub>rendered daily by <a href="https://github.com/lowlighter/metrics">lowlighter/metrics</a> running in this repo's Actions — self-hosted, so it does not vanish when a free service does.</sub></p>
 </details>
 
----
-
-## 🖇️ Let's connect
+### Let's connect
 
 I'm always up for learning something new, collaborating on odd projects or talking shop about sound, AI and everything in between.
 
@@ -331,7 +339,13 @@ I'm always up for learning something new, collaborating on odd projects or talki
   <a href="https://steamcommunity.com/id/KaptajnNord">🎮 Steam</a>
 </p>
 
----
+<p align="center">
+  <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2FMarieLynneBlock">
+    <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FMarieLynneBlock&label=visitors&labelColor=%231a2240&countColor=%23c97a45&style=flat-square" alt="visitors">
+  </a>
+</p>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
 
 <details>
   <summary><sub>🔧 how this page is built</sub></summary>
@@ -341,7 +355,8 @@ I'm always up for learning something new, collaborating on odd projects or talki
   |---|---|---|
   | header waveform | [`generators/waveform/waveform.py`](generators/waveform/waveform.py) | whenever the sequencer changes |
   | social buttons | [`generators/social.py`](generators/social.py) | manually: `python generators/social.py` |
-  | commit tree | [`generators/garden/forest.py`](generators/garden/forest.py) · [`tree.py`](generators/garden/tree.py) · [`lsystem.py`](generators/garden/lsystem.py) | nightly history sync |
+  | commit tree | [`generators/garden/forest.py`](generators/garden/forest.py) · [`tree.py`](generators/garden/tree.py) · [`lsystem.py`](generators/garden/lsystem.py) · [`forest_floor.py`](generators/garden/forest_floor.py) | nightly history sync |
+  | bookshelf and moon rule | [`generators/library/library.py`](generators/library/library.py) | manually: `python generators/library/library.py` |
   | step-sequencer (SVG, WAV, MIDI) | [`generators/sequencer/sequencer.py`](generators/sequencer/sequencer.py) | visitor issues |
   | live sequencer page | [`docs/index.html`](docs/index.html) | GitHub Pages, reads the sequencer state |
   | toolbox | [`generators/toolbox/toolbox.py`](generators/toolbox/toolbox.py) | on push to its config |
@@ -350,10 +365,12 @@ I'm always up for learning something new, collaborating on odd projects or talki
 
   Every SVG exists in a dark and a light variant, picked with `<picture>` and `prefers-color-scheme`.
   The header and tree generators update their image URL versions whenever their SVGs change, avoiding stale caches.
-  When a social button's artwork changes, bump its asset key and README paths to avoid stale image caches;
+  Ink, parchment and copper are set in [`nord.py`](generators/nord.py); the serif, the ringed emblem and the moon maths
+  in [`grimoire.py`](generators/grimoire.py). Book covers are the exception to the light and dark rule: a book is a book.
+  When the social buttons' artwork changes, bump `EDITION` in `social.py` and the README paths to avoid stale image caches;
   older assets remain available for existing links.
   Fork it, change the owner in `forest.py` and `playground.py`, refresh the history, and customise
-  `toolbox.yaml` and the sequencer `state.json` for your own living README.
+  `toolbox.yaml`, `BOOKS` in `library.py` and the sequencer `state.json` for your own living README.
 </details>
 
 <p align="center"><sub>Created with 🫀 and 🧠 by Marie-Lynne Block · ©2026 · nothing on this page is a static image</sub></p>

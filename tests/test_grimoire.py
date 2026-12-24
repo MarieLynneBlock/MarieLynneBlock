@@ -1,0 +1,68 @@
+import re
+import unittest
+import xml.etree.ElementTree as ET
+from datetime import date
+
+from nord import THEMES
+from generators.library import library
+import grimoire
+
+README = library.ASSETS.parent / "README.md"
+
+
+def luminance(colour):
+    channels = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    channels = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in channels]
+    return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2]
+
+
+def contrast(a, b):
+    high, low = sorted((luminance(a), luminance(b)), reverse=True)
+    return (high + .05) / (low + .05)
+
+
+class GrimoireTests(unittest.TestCase):
+    def test_moon_phase_matches_known_dates(self):
+        for day, name in (
+            (date(2024, 4, 8), "new moon"), (date(2025, 3, 14), "full moon"), (date(2026, 8, 12), "new moon"),
+        ):
+            with self.subTest(day=day):
+                self.assertEqual(grimoire.moon_name(grimoire.moon_phase(day)), name)
+
+    def test_page_and_cover_colours_are_readable(self):
+        for theme in THEMES:
+            for colour in (theme.text, theme.muted, theme.accent):
+                self.assertGreaterEqual(contrast(colour, theme.bg), 4.5)
+                self.assertGreaterEqual(contrast(colour, theme.panel), 4.5)
+        for book in library.BOOKS:
+            with self.subTest(book=book.key):
+                self.assertGreaterEqual(contrast(library.CREAM, book.light), 4.5)
+                self.assertGreaterEqual(contrast(book.accent, book.light), 4.5)
+
+    def test_published_books_are_current_and_on_the_shelf(self):
+        readme = README.read_text(encoding="utf-8")
+        for book in library.BOOKS:
+            with self.subTest(book=book.key):
+                rendered = library.render(book)
+                ET.fromstring(rendered)
+                self.assertIn("prefers-reduced-motion", rendered)
+                self.assertEqual((library.OUT_DIR / f"{book.key}.svg").read_text(encoding="utf-8"), rendered)
+                self.assertIn(f"assets/library/{book.key}.svg", readme)
+
+    def test_local_files_and_chapters_linked_in_readme_exist(self):
+        readme = README.read_text(encoding="utf-8")
+        root = README.parent
+        paths = re.findall(r'(?:src|srcset)="\./([^"?]+)', readme) + re.findall(r"\]\(((?:generators|\.github)[^)]*)\)", readme)
+        self.assertTrue(paths)
+        for path in paths:
+            self.assertTrue((root / path).exists(), path)
+        slugs = {
+            re.sub(r"[^\w\- ]", "", heading.lower()).strip().replace(" ", "-")
+            for heading in re.findall(r"^#+ (.+)$", readme, re.M)
+        }
+        for anchor in re.findall(r'href="#([^"]+)"', readme):
+            self.assertIn(anchor, slugs)
+
+
+if __name__ == "__main__":
+    unittest.main()
