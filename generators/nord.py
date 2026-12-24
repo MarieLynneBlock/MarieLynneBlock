@@ -35,10 +35,15 @@ class Theme:
     grid: str
     text: str
     muted: str
+    accent: str
 
 
-DARK = Theme("dark", bg=NORD0, panel=NORD1, grid=NORD2, text=NORD6, muted=NORD4)
-LIGHT = Theme("light", bg=NORD6, panel=NORD5, grid=NORD4, text=NORD0, muted=NORD3)
+# The page itself is a grimoire: midnight ink or parchment, copper details. Nord still colours
+# everything that lives on it (notes, leaves, icons).
+DARK = Theme("dark", bg="#0B1020", panel="#1A2240", grid="#2B3660", text="#EFE6D0", muted="#B9BAC6",
+             accent="#E0925A")
+LIGHT = Theme("light", bg="#F5EEDF", panel="#E8DDC6", grid="#D0C1A2", text="#2A2233", muted="#5C5060",
+              accent="#9A4B1E")
 THEMES = (DARK, LIGHT)
 
 

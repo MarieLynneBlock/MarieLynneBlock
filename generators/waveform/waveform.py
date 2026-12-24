@@ -6,7 +6,6 @@ this module turns it into a breathing bar-waveform with name and taglines.
 
 from __future__ import annotations
 
-import base64
 import re
 import sys
 import wave
@@ -16,6 +15,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import grimoire  # noqa: E402
 from nord import (  # noqa: E402
     ASSETS, AURORA, Theme, esc, svg_open, text, update_readme_asset_links, write_pair,
 )
@@ -26,14 +26,13 @@ README_PATH = ASSETS.parent / "README.md"
 HEADER_LINK_RE = re.compile(
     r"assets/header/waveform-(?:dark|light)\.svg(?:[?#][^\"'<>\s]*)?(?=[\"'])"
 )
-# Quicksand Medium (SIL OFL, see fonts/OFL.txt), subset to the glyphs of NAME and
-# embedded so the name looks the same everywhere; re-subset it if NAME changes.
-NAME_FONT = Path(__file__).resolve().parent / "fonts" / "name-rounded.woff2"
 
 WIDTH, HEIGHT = 1200, 300
 BARS = 160
 BAR_W = 5.0
-NAME = "Marie-Lynne Block"
+FIRST, LAST = "Marie-Lynne", "Block"
+NAME = f"{FIRST} {LAST}"
+TEXT_X = 296
 TAGLINES = [
     "AI Expert · Technology Coach",
     "Music Technologist",
@@ -60,16 +59,41 @@ def load_envelope() -> np.ndarray:
     return np.clip(rms / peak, 0.03, 1.0)
 
 
+def alembic(theme: Theme) -> str:
+    """Round flask centred on the origin; its liquid is a travelling sine wave."""
+    # Two periods of 40 units on either side, so sliding by one period loops seamlessly.
+    surface = "M-80 14" + "".join(f"q10 {-9 if i % 2 == 0 else 9} 20 0" for i in range(8)) + "V70H-80Z"
+    flask = "M-11 -56V-19A41 41 0 1 0 11 -19V-56"
+    bubbles = "".join(
+        f'<circle class="bubble" cx="{x}" cy="46" r="{r}" style="--x:{-x * .8:g}px;animation-delay:-{delay}s"/>'
+        for x, r, delay in ((-14, 3, 0), (9, 4, 1.3), (-3, 2.4, 2.4), (17, 2.6, 3.2), (3, 2, 3.9))
+    )
+    return (
+        f'<clipPath id="flask"><path d="{flask}Z"/></clipPath>'
+        f'<g clip-path="url(#flask)"><path class="liquid" d="{surface}" fill="{theme.accent}" opacity=".85"/></g>'
+        f'<g fill="none" stroke="{theme.text}" stroke-width="1.4">{bubbles}</g>'
+        f'<g fill="none" stroke="{theme.text}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+        f'<path d="{flask}"/><path d="M-17 -56H17"/><path d="M-27 8A30 30 0 0 1 -18 -5" opacity=".6"/></g>'
+    )
+
+
 def render(env: np.ndarray, theme: Theme) -> str:
     cy = HEIGHT / 2
     max_h = HEIGHT * 0.78
     span = WIDTH - 80
     step = span / BARS
     parts = [svg_open(WIDTH, HEIGHT, theme, f"{NAME} — audio-reactive header rendered from the visitor sequencer")]
-    font_data = base64.b64encode(NAME_FONT.read_bytes()).decode("ascii")
     parts.append(
-        "<defs><style>@font-face{font-family:'Name Rounded';font-weight:500;"
-        f"src:url(data:font/woff2;base64,{font_data}) format('woff2');}}</style></defs>"
+        "<defs><style>"
+        + grimoire.font_css("roman", "italic") + grimoire.RING_CSS +
+        "@keyframes slide{to{transform:translateX(40px)}}"
+        ".liquid{animation:slide 3.2s linear infinite}"
+        "@keyframes bubble{0%{transform:translateY(0);opacity:0}15%{opacity:1}"
+        "55%{transform:translate(var(--x),-62px)}85%{opacity:.9}"
+        "100%{transform:translate(var(--x),-108px);opacity:0}}"
+        ".bubble{animation:bubble 4.6s ease-in infinite}"
+        "@media(prefers-reduced-motion:reduce){.ring,.dash,.liquid,.bubble{animation:none}}"
+        "</style></defs>"
     )
     parts.append(
         "<defs>"
@@ -80,7 +104,7 @@ def render(env: np.ndarray, theme: Theme) -> str:
         f'<stop offset="0" stop-color="{theme.bg}" stop-opacity="0.7"/>'
         f'<stop offset="0.5" stop-color="{theme.bg}" stop-opacity="0"/>'
         f'<stop offset="1" stop-color="{theme.bg}" stop-opacity="0.7"/></linearGradient>'
-        f'<filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>'
+        f'<filter id="blur" x="-20%" y="-30%" width="140%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="18"/></filter>'
         "</defs>"
     )
     parts.append('<g fill="url(#aurora)" opacity="0.9">')
@@ -98,12 +122,19 @@ def render(env: np.ndarray, theme: Theme) -> str:
         )
     parts.append("</g>")
     parts.append(f'<rect width="{WIDTH}" height="{HEIGHT}" rx="12" fill="url(#fade)"/>')
-    # Soft backing so the name and taglines stay legible over the bars.
-    parts.append(f'<rect x="{WIDTH / 2 - 330}" y="{cy - 64}" width="660" height="134" rx="40" fill="{theme.bg}" opacity="0.72" filter="url(#blur)"/>')
+    # Soft backing so the emblem, name and taglines stay legible over the bars.
+    parts.append(
+        f'<g fill="{theme.bg}" filter="url(#blur)"><circle cx="154" cy="{cy}" r="118" opacity=".95"/>'
+        f'<rect x="{TEXT_X - 26}" y="{cy - 72}" width="690" height="146" rx="40" opacity=".84"/></g>'
+    )
+    parts.append(
+        f'<g transform="translate(154 {cy})">{grimoire.ring(108, theme.text, theme.accent)}{alembic(theme)}</g>'
+    )
     # Name + rotating taglines
-    parts.append(text(WIDTH / 2, cy - 6, NAME, theme.text, 48, anchor="middle", weight="500",
-                      extra='letter-spacing="3"',
-                      font_family="'Name Rounded', ui-rounded, 'SF Pro Rounded', 'Avenir Next', sans-serif"))
+    parts.append(
+        f'<text x="{TEXT_X}" y="{cy + 8}" fill="{theme.text}" font-family="{grimoire.SERIF}" font-size="78">'
+        f'{esc(FIRST)} <tspan font-style="italic" fill="{theme.accent}">{esc(LAST)}</tspan></text>'
+    )
     per = 4.0
     total = per * len(TAGLINES)
     for i, line in enumerate(TAGLINES):
@@ -112,8 +143,8 @@ def render(env: np.ndarray, theme: Theme) -> str:
         key_times = f"0;{a:.4f};{a + fade:.4f};{b - fade:.4f};{b:.4f};1"
         values = "0;0;1;1;0;0"
         parts.append(
-            f'<text x="{WIDTH / 2}" y="{cy + 44}" fill="{theme.text}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
-            f'font-size="20" text-anchor="middle" opacity="0">{esc(line)}'
+            f'<text x="{TEXT_X + 4}" y="{cy + 52}" fill="{theme.text}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
+            f'font-size="20" opacity="0">{esc(line)}'
             f'<animate attributeName="opacity" values="{values}" keyTimes="{key_times}" dur="{total:.1f}s" repeatCount="indefinite"/>'
             "</text>"
         )

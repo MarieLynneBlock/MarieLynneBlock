@@ -79,9 +79,9 @@ class WaveformTests(unittest.TestCase):
         for theme in THEMES:
             with self.subTest(theme=theme.name):
                 root = ET.fromstring(waveform.render(envelope, theme))
-                self.assertEqual(root.findall(".//svg:circle", SVG), [])
                 group = root.find("svg:g", SVG)
                 self.assertIsNotNone(group)
+                self.assertEqual(group.findall(".//svg:circle", SVG), [])
                 bars = group.findall("svg:rect", SVG)
                 self.assertEqual(len(bars), 160)
 
