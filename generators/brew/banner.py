@@ -1,4 +1,4 @@
-"""The banner: a ringed cauldron beside the name, with steam and small details from the pot.
+"""The banner: a ringed flask beside the name, with steam and small details from the pot.
 
 Each ingredient owns one layer with POT_SIZE ranks; one more in the pot reveals one
 more rank. Positions never depend on the pot, so the live page can load the preview
@@ -7,7 +7,6 @@ more rank. Positions never depend on the pot, so the live page can load the prev
 
 from __future__ import annotations
 
-import math
 import random
 import re
 import sys
@@ -32,10 +31,8 @@ LINK_RE = re.compile(r"assets/header/brew-(?:dark|light)\.svg(?:[?#][^\"'<>\s]*)
 WIDTH, HEIGHT = 1200, 300
 EMBLEM_X, EMBLEM_Y, EMBLEM_R = 154, 150, 108
 LINE_Y = 250                     # the hairline small things stand on
-# The pot is drawn in its own coordinates, then scaled into the ring.
-POT_X, POT_Y, POT_FLOOR = 0, -52, 66
-POT_SCALE = .6
-RIM_Y = EMBLEM_Y + POT_Y * POT_SCALE
+MOUTH_Y = EMBLEM_Y - 56           # the flask is drawn around the centre of the ring
+FLAME_Y = 80                     # below that centre
 # One pop colour, from the violet light in the profile photo; deeper on parchment to stay readable.
 POP = {"dark": "#D07BEB", "light": "#8A22A8"}
 FIRST, LAST = "Marie-Lynne", "Block"
@@ -54,7 +51,7 @@ RANKS = range(1, brew.POT_SIZE + 1)
 
 CSS = (
     "@keyframes sway{from{transform:rotate(-.7deg)}to{transform:rotate(.9deg)}}"
-    f".sway{{animation:sway 9s ease-in-out infinite alternate;transform-origin:{EMBLEM_X}px {RIM_Y:g}px}}"
+    f".sway{{animation:sway 9s ease-in-out infinite alternate;transform-origin:{EMBLEM_X}px {MOUTH_Y}px}}"
     "@keyframes twinkle{50%{opacity:.25}}.twinkle{animation:twinkle 4s ease-in-out infinite}"
     "@keyframes shoot{0%,88%{transform:none;opacity:0}90%{opacity:1}97%,100%{transform:translate(-190px,62px);opacity:0}}"
     ".shoot{opacity:0;animation:shoot 13s linear infinite}"
@@ -63,7 +60,7 @@ CSS = (
     "@keyframes fly{0%,100%{transform:none}25%{transform:translate(-46px,-16px)}50%{transform:translate(-84px,6px)}"
     "75%{transform:translate(-32px,18px)}}.fly{animation:fly 15s ease-in-out infinite}"
     "@keyframes flap{50%{transform:scaleY(.35)}}.flap{animation:flap .42s ease-in-out infinite}"
-    "@keyframes spark{0%{transform:none;opacity:0}12%{opacity:1}100%{transform:translate(var(--dx),-150px);opacity:0}}"
+    "@keyframes spark{0%{transform:none;opacity:0}12%{opacity:1}100%{transform:translate(var(--dx),-100px);opacity:0}}"
     ".spark{animation:spark 4s ease-out infinite}"
     "@keyframes flame{50%{transform:scaleY(.7)}}"
     ".flame{animation:flame 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}"
@@ -73,9 +70,9 @@ CSS = (
     ".bob{animation:bob 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}"
     "@keyframes rise{0%{transform:translateY(26px);opacity:0}25%,70%{opacity:.95}100%{transform:translateY(-34px);opacity:0}}"
     ".rise{animation:rise 9s ease-in-out infinite}"
-    "@keyframes bubble{0%{transform:scale(.2);opacity:0}20%{opacity:1}80%{transform:translateY(-34px);opacity:.9}"
-    "100%{transform:translateY(-42px) scale(1.4);opacity:0}}"
-    ".bubble{animation:bubble 3.5s ease-out infinite;transform-box:fill-box;transform-origin:center}"
+    "@keyframes slide{to{transform:translateX(40px)}}.liquid{animation:slide 3.2s linear infinite}"
+    "@keyframes bubble{0%{transform:none;opacity:0}15%{opacity:1}55%{transform:translate(var(--x),-62px)}85%{opacity:.9}"
+    "100%{transform:translate(var(--x),-104px);opacity:0}}.bubble{animation:bubble 4.6s ease-in infinite}"
     f"@keyframes line{{0%{{opacity:0}}2%,{100 / len(TAGLINES) - 2:g}%{{opacity:1}}{100 / len(TAGLINES):g}%,100%{{opacity:0}}}}"
     f".line{{opacity:0;animation:line {TAGLINE_S * len(TAGLINES)}s linear infinite}}"
     "@media(prefers-reduced-motion:reduce){*{animation:none!important}.line-0{opacity:1}}"
@@ -132,15 +129,15 @@ def nightshade(n: int, rng: random.Random, theme: Theme) -> str:
 
 def ember(n: int, rng: random.Random, theme: Theme) -> str:
     side = 1 if n % 2 else -1
-    x, h = POT_X + side * (6 + n * 7), 62 - n * 4
+    x, h = side * (n // 2) * 9, 24 - n * 1.5
     flame = (
         f'<path class="flame" {delay(rng, 1)} fill="{(NORD11, NORD12, NORD13)[n % 3]}" '
-        f'd="M{x} {POT_FLOOR}q-15 -14 0 -{h}q15 {h - 14} 0 {h}Z"/>'
+        f'd="M{x} {FLAME_Y}q-7 -7 0 -{h:g}q7 {h - 7:g} 0 {h:g}Z"/>'
     )
     sparks = "".join(
-        f'<circle class="spark" cx="{POT_X + s * rng.uniform(62, 104):.0f}" cy="{rng.uniform(POT_FLOOR - 28, POT_FLOOR - 4):.0f}" '
-        f'r="{rng.uniform(1.4, 3):.1f}" style="--dx:{s * rng.uniform(5, 70):.0f}px;animation-delay:-{rng.uniform(0, 4):.1f}s"/>'
-        for s in (-1, 1, -1, 1)
+        f'<circle class="spark" cx="{s * rng.uniform(38, 58):.0f}" cy="{rng.uniform(44, 62):.0f}" '
+        f'r="{rng.uniform(1.2, 2.2):.1f}" style="--dx:{s * rng.uniform(4, 24):.0f}px;animation-delay:-{rng.uniform(0, 4):.1f}s"/>'
+        for s in (-1, 1)
     )
     return flame + sparks
 
@@ -203,7 +200,7 @@ def rune(n: int, rng: random.Random, theme: Theme) -> str:
 
 
 # Back to front.
-AT_POT = {"ember": ember}   # in the pot's own coordinates
+AT_FLASK = {"ember": ember}   # relative to the centre of the ring
 SKY = {"stardust": stardust, "nightshade": nightshade, "rune": rune}
 ON_LINE = {"whisker": whisker, "fern": fern, "toadstool": toadstool, "moonwater": moonwater}
 
@@ -243,43 +240,38 @@ def moon(moons: tuple[int, ...], theme: Theme) -> str:
 
 
 def steam() -> str:
-    """One fine line per ingredient, in its colour, from the pot out over the name."""
+    """One fine line per ingredient, in its colour, from the flask out over the name."""
     lines = []
     for i in range(brew.POT_SIZE):
-        o, x = (i - 3) * 7, EMBLEM_X + (i - 3) * 9
+        o, x = (i - 3) * 7, EMBLEM_X + (i - 3) * 2.6
         wave = 15 + i * 2
         lines.append(
             f'<path class="sway" style="animation-duration:{8 + i * 1.3:.1f}s;animation-delay:-{i * 2.7:.1f}s;stroke:var(--c{i})" '
-            f'd="M{x} {RIM_Y:g}C{x - 6} 78 {218 + o} {52 + o} {330 + o} {54 + o}S{500 + o} {54 + o + wave} {620 + o} {52 + o}'
+            f'd="M{x:.1f} {MOUTH_Y - 1}C{x - 2:.1f} 58 {218 + o} {52 + o} {330 + o} {54 + o}S{500 + o} {54 + o + wave} {620 + o} {52 + o}'
             f'S{800 + o} {52 + o - wave} {920 + o} {54 + o}S{1080 + o} {54 + o + wave} 1230 {46 + o}"/>'
         )
     return f'<g mask="url(#fade)" fill="none" stroke-width="2" stroke-linecap="round" opacity=".8">{"".join(lines)}</g>'
 
 
-def cauldron(theme: Theme) -> str:
-    x, y = POT_X, POT_Y
-    flames = "".join(
-        f'<path class="flame" style="animation-delay:-{d}s" d="M{x + dx} {POT_FLOOR}q-12 -11 0 -{h}q12 {h - 11} 0 {h}Z" fill="{c}"/>'
-        for dx, h, c, d in ((-34, 26, NORD12, 0), (-12, 36, NORD13, .5), (11, 31, NORD12, .9), (33, 28, NORD13, .3))
-    )
+def flask(theme: Theme) -> str:
+    """Round flask centred on the origin; its liquid is a travelling sine wave."""
+    # Two periods of 40 units on either side, so sliding by one period loops seamlessly.
+    surface = "M-80 4" + "".join(f"q10 {-9 if i % 2 == 0 else 9} 20 0" for i in range(8)) + "V60H-80Z"
+    outline = "M-11 -56V-19A41 41 0 1 0 11 -19V-56"
     bubbles = "".join(
-        f'<circle class="bubble" style="animation-delay:-{i * .5:.1f}s;fill:var(--c{i})" cx="{x + (i * 3 % 7 - 3) * 18}" cy="{y - 1}" r="{5 + i * 2 % 5}"/>'
-        for i in range(brew.POT_SIZE)
+        f'<circle class="bubble" cx="{x}" cy="44" r="{r}" style="--x:{-x * .8:g}px;animation-delay:-{d}s"/>'
+        for x, r, d in ((-14, 3, 0), (9, 4, 1.3), (-3, 2.4, 2.4), (17, 2.6, 3.2), (3, 2, 3.9))
     )
-    body = (
-        f'<g fill="{theme.panel}" stroke="{theme.text}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">'
-        f'<path d="M{x - 52} {y + 70}l-14 48M{x + 52} {y + 70}l14 48" stroke-width="5"/>'
-        f'<path d="M{x - 80} {y}C{x - 116} {y + 52} {x - 64} {y + 86} {x} {y + 86}S{x + 116} {y + 52} {x + 80} {y}Z"/>'
-        f'<path d="M{x - 92} {y + 20}a13 13 0 1 0 -2 24M{x + 92} {y + 20}a13 13 0 1 1 2 24" fill="none"/>'
-        f'<ellipse cx="{x}" cy="{y}" rx="90" ry="12"/></g>'
-        f'<ellipse cx="{x}" cy="{y}" rx="78" ry="7.5" fill="url(#liquid)"/>'
-        f'<g transform="translate({x} {y + 47})" fill="none" stroke="{theme.accent}" stroke-width="1.8">'
-        f'<circle r="20"/><path d="M0 -20L17.3 10H-17.3Z"/><circle r="3.4" fill="{theme.accent}"/></g>'
+    return (
+        f'<clipPath id="flask"><path d="{outline}Z"/></clipPath>'
+        f'<g clip-path="url(#flask)"><path class="liquid" d="{surface}" fill="url(#liquid)" opacity=".9"/></g>'
+        f'<g fill="none" stroke="{theme.text}" stroke-width="1.4">{bubbles}</g>'
+        f'<g fill="none" stroke="{theme.text}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+        f'<path d="{outline}"/><path d="M-17 -56H17"/><path d="M-27 8A30 30 0 0 1 -18 -5" opacity=".6"/></g>'
     )
-    return body + flames + bubbles
 
 
-def lettering(name: str, theme: Theme) -> str:
+def lettering(theme: Theme) -> str:
     title = (
         f'<text x="{TEXT_X}" y="164" fill="{theme.text}" font-family="{grimoire.SERIF}" font-size="78">'
         f'{esc(FIRST)} <tspan font-style="italic" fill="{theme.accent}">{esc(LAST)}</tspan></text>'
@@ -289,28 +281,29 @@ def lettering(name: str, theme: Theme) -> str:
         f'{text(TEXT_X + 4, 205, line, theme.text, 20)}</g>'
         for i, line in enumerate(TAGLINES)
     )
-    potion = (
-        f'<text x="{WIDTH - 40}" y="279" fill="{theme.muted}" font-family="{grimoire.SERIF}" font-size="18" text-anchor="end">'
-        f'now brewing: <tspan data-potion="" font-style="italic">{esc(name)}</tspan></text>'
+    return title + lines
+
+
+def slot_colours(keys: list[str], theme: Theme) -> str:
+    """CSS variables --c0 (oldest) to --c6; an underfilled pot repeats what it has."""
+    colours = [tint(brew.BY_KEY[k].colour, theme) for k in keys] or [theme.muted]
+    return ";".join(f"--c{i}:{colours[i % len(colours)]}" for i in range(brew.POT_SIZE))
+
+
+def slot_stops() -> str:
+    return "".join(
+        f'<stop offset="{i / (brew.POT_SIZE - 1):.3f}" style="stop-color:var(--c{i})"/>' for i in range(brew.POT_SIZE)
     )
-    return title + lines + potion
 
 
 def scene(keys: list[str], amounts: dict[str, int], moons: tuple[int, ...], theme: Theme) -> str:
     theme = replace(theme, accent=POP[theme.name])
-    # An underfilled pot repeats what it has, so there is always steam in every slot.
-    colours = [tint(brew.BY_KEY[k].colour, theme) for k in keys] or [theme.muted]
-    slots = ";".join(f"--c{i}:{colours[i % len(colours)]}" for i in range(brew.POT_SIZE))
-    name = brew.potion_name(keys)
-    stops = "".join(
-        f'<stop offset="{i / (brew.POT_SIZE - 1):.3f}" style="stop-color:var(--c{i})"/>' for i in range(brew.POT_SIZE)
-    )
     mist = brew.BY_KEY["moonwater"].colour
     return (
-        svg_open(WIDTH, HEIGHT, theme, f"{NAME}. A simmering cauldron, now brewing: {name}", f'style="{slots}"')
+        svg_open(WIDTH, HEIGHT, theme, f"{NAME}. Now brewing: {brew.potion_name(keys)}", f'style="{slot_colours(keys, theme)}"')
         + f"<defs><style>{grimoire.font_css('roman', 'italic')}{grimoire.RING_CSS}{CSS}</style>"
         f'<clipPath id="card"><rect width="{WIDTH}" height="{HEIGHT}" rx="12"/></clipPath>'
-        f'<linearGradient id="liquid">{stops}</linearGradient>'
+        f'<linearGradient id="liquid" x1="0" y1="1" x2="0" y2="0">{slot_stops()}</linearGradient>'
         f'<radialGradient id="mist"><stop stop-color="{mist}" stop-opacity=".5"/><stop offset="1" stop-color="{mist}" stop-opacity="0"/></radialGradient>'
         f'<linearGradient id="thin" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{WIDTH}" y2="0">'
         '<stop stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".75"/><stop offset=".93" stop-color="#fff" stop-opacity="0"/></linearGradient>'
@@ -318,9 +311,9 @@ def scene(keys: list[str], amounts: dict[str, int], moons: tuple[int, ...], them
         '</defs><g clip-path="url(#card)">'
         + steam() + moon(moons, theme) + layers(SKY, amounts, theme)
         + f'<g transform="translate({EMBLEM_X} {EMBLEM_Y})">{grimoire.ring(EMBLEM_R, theme.text, theme.accent)}'
-        f'<g transform="scale({POT_SCALE})">{cauldron(theme)}{layers(AT_POT, amounts, theme)}</g></g>'
+        f'{layers(AT_FLASK, amounts, theme)}{flask(theme)}</g>'
         + f'<path d="M{TEXT_X + 4} {LINE_Y}H{WIDTH - 40}" stroke="{theme.muted}" opacity=".45"/>'
-        + layers(ON_LINE, amounts, theme) + lettering(name, theme)
+        + layers(ON_LINE, amounts, theme) + lettering(theme)
         + "</g></svg>"
     )
 
