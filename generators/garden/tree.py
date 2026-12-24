@@ -6,7 +6,8 @@ import math
 import random
 from datetime import date
 
-from generators.garden import lsystem
+from generators.garden import forest_floor, lsystem
+import grimoire
 from nord import AURORA, Theme, esc, svg_open, text
 
 Point = tuple[float, float]
@@ -237,10 +238,17 @@ def _render(
         "<style>"
         "@keyframes sway{0%,100%{transform:rotate(-.5deg)}50%{transform:rotate(.5deg)}}"
         ".limb{animation:sway 9s ease-in-out infinite}"
+        + forest_floor.CSS + grimoire.font_css("roman", "italic") +
         "@media(prefers-reduced-motion:reduce){.limb{animation:none}}"
         "</style>"
     )
-    parts.append(text(28, 33, "A TREE OF COMMITS", theme.text, 20, weight="bold"))
+    through = date.fromisoformat(history["through"])
+    phase = grimoire.moon_phase(through)
+    parts.append(forest_floor.backdrop(width, base, phase, theme))
+    parts.append(
+        f'<text x="28" y="42" fill="{theme.text}" font-family="{grimoire.SERIF}" font-size="30">'
+        f'The Witch <tspan font-style="italic" fill="{theme.accent}">Forest</tspan></text>'
+    )
     parts.append(
         f'<path d="M0 {base + 6}Q{width * .175:.1f} {base - 20} {width * .35:.1f} {base - 6}'
         f'T{width * .7:.1f} {base - 2}T{width} {base + 2}V{height}H0Z" '
@@ -379,13 +387,14 @@ def _render(
     if not maximum_year:
         parts.append(text(width / 2, 130, "No public commit contributions recorded yet.", theme.muted, 13, anchor="middle"))
 
+    parts.append(forest_floor.inhabitants(width, base, theme))
     parts.append(_legend(seasons, palettes, theme, base + 34))
     parts.append(text(
         28, base + 68,
-        "Oldest at the roots; newest in the crown. Size reflects activity on a logarithmic scale.",
+        "Oldest at the roots; newest in the crown. Size reflects activity on a logarithmic scale. "
+        f"Moon that night: {grimoire.moon_name(phase)}.",
         theme.muted, 10,
     ))
-    through = date.fromisoformat(history["through"])
     through_text = f"{through.day} {MONTHS[through.month - 1]} {through.year}"
     parts.append(text(
         28, base + 86,
