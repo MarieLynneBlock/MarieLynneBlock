@@ -39,11 +39,10 @@ LIGHT_SEASON_PALETTES = {
 # "1" and "2" are wood, "0" is a leaf, "[" and "]" open and close a fork.
 AXIOM = "220"
 RULES = {"1": "21", "0": "1[20]20"}
-JOINT_ANGLE = 27.0       # each fork spreads this far to either side
+JOINT_ANGLE = 24.0       # each fork spreads this far to either side
 ANGLE_DEVIATION = 11.0   # random wobble added to every fork
 GROW_CHANCE = .6         # share of wood symbols that actually grow
 WIDTH_DECAY = .75        # every fork thins the wood
-TROPISM = .05            # how strongly each segment bends back towards the light
 
 # ----------------------------------------------------------------------------- rendering
 
@@ -69,8 +68,6 @@ def turtle(program: str, heading: float, rng: random.Random):
             # Skipping wood at random is what gives every bough its own proportions.
             if segments and rng.random() > GROW_CHANCE:
                 continue
-            # Bend towards straight up (-90 degrees), the short way round.
-            heading += ((-90 - heading + 180) % 360 - 180) * TROPISM
             nx = x + math.cos(math.radians(heading))
             ny = y + math.sin(math.radians(heading))
             segments.append((x, y, nx, ny, forks))
