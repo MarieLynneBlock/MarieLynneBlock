@@ -1,14 +1,14 @@
 <a href="https://themunchkinalgorithm.world">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=ed2b02295e21cb59">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=68351d7104a19577">
-    <img alt="Marie-Lynne Block. A cauldron simmers beside the name, its steam coloured by the ingredients visitors added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=ed2b02295e21cb59" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=6e1a9625a891d6d5">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=661268855b7c5621">
+    <img alt="Marie-Lynne Block. A flask simmers beside the name, its potion and steam coloured by the ingredients visitors added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=6e1a9625a891d6d5" width="100%">
   </picture>
 </a>
 
 <p align="center">
   <sub>
-    ↑ That cauldron is really brewing. Everything around it comes from what visitors threw in; <a href="#iii-carmen">add something yourself</a> and the scene changes.
+    ↑ That potion is really brewing. Its colours, and every small thing around my name, come from <a href="#iii-carmen">the cauldron further down</a>. Add something and watch it change.
   </sub>
 </p>
 

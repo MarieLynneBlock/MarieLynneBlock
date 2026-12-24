@@ -169,7 +169,6 @@
       }
       for (const el of svg.querySelectorAll("[data-moon]")) el.style.display = Number(el.dataset.moon) === moon ? "" : "none";
       if (keys.length) for (let i = 0; i < rules.potSize; i++) svg.style.setProperty(`--c${i}`, colourOf(keys[i % keys.length]));
-      svg.querySelector("[data-potion]").textContent = name;
       const title = `Banner preview, now brewing: ${name}`;
       svg.setAttribute("aria-label", title);
       svg.querySelector("title").textContent = title;
