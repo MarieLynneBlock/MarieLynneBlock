@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
-  - name: 🎛️ Add a note to the sequencer
+  - name: 🫧 Add an ingredient to the brew
     url: https://github.com/MarieLynneBlock/MarieLynneBlock#readme
-    about: Use the sequencer buttons in the README (or the live page it links to) to add notes; the workflow updates the score and closes the issue.
+    about: Click an ingredient jar in the README (or use the live page it links to); the workflow redraws the banner and closes the issue.
