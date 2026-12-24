@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from nord import ASSETS, NORD0, NORD7, NORD8, NORD9, NORD11, NORD12, NORD13, NORD14, NORD15, Theme, esc, text, write_pair
+from nord import ASSETS, DARK, NORD7, NORD8, NORD9, NORD11, NORD12, NORD13, NORD14, NORD15, Theme, esc, text, write_pair
 
-# Bump an asset key and its README paths when its artwork changes to avoid stale caches.
+# Bump EDITION and the README paths when the artwork changes to avoid stale caches.
+EDITION = "ink"
 BUTTONS = (
     ("website-v2", "website", 116, NORD15),
     ("linkedin", "LinkedIn", 132, NORD9),
@@ -70,7 +71,7 @@ def render(key: str, label: str, width: int, accent: str, theme: Theme) -> str:
         f'fill="{theme.bg}" stroke="{accent}"/>'
         f'<rect x="9" y="9" width="26" height="26" rx="8" fill="{accent}"/>'
         f'<g transform="translate(12 12) scale(.833333)" fill="none" '
-        f'color="{NORD0}" stroke="currentColor" stroke-width="1.8" '
+        f'color="{DARK.bg}" stroke="currentColor" stroke-width="1.8" '
         f'stroke-linecap="round" stroke-linejoin="round">{ICONS[key]}</g>'
         + text(47, 27, label, theme.text, 13, weight="500")
         + "</svg>"
@@ -80,7 +81,7 @@ def render(key: str, label: str, width: int, accent: str, theme: Theme) -> str:
 def render_all() -> None:
     for key, label, width, accent in BUTTONS:
         for path in write_pair(
-            ASSETS / "social" / key,
+            ASSETS / "social" / f"{key}-{EDITION}",
             lambda theme: render(key, label, width, accent, theme),
         ):
             print(f"wrote {path.relative_to(ASSETS.parent)}")

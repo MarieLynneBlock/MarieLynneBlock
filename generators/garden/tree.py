@@ -6,17 +6,18 @@ import math
 import random
 from datetime import date
 
-from generators.garden import lsystem
-from nord import AURORA, NORD8, Theme, esc, svg_open, text
+from generators.garden import forest_floor, lsystem
+import grimoire
+from nord import AURORA, Theme, esc, svg_open, text
 
 Point = tuple[float, float]
 Palette = tuple[list[str], list[str]]
 
-BARK = {
-    "dark": ("#566079", "#8C9BB5", "#6F7B96"),
-    "light": ("#4C566A", "#71829D", "#5E718E"),
-}
-MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+# Flat wood that stands out against the background, like ink on paper.
+WOOD = {"dark": "#A3AEC4", "light": "#2E3440"}
+# The highest the crown may reach, leaving clear space below the title.
+CROWN_CEILING = 60
+MONTHS =("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
 def _ratio(value: int, maximum: int) -> float:
@@ -46,20 +47,21 @@ def _ribbon(points: list[Point], widths: list[float], fill: str) -> str:
 
 # Per season: share of tips in leaf, leaves per tip, leaf size.
 FOLIAGE = {
-    "winter": (.55, 1, .8),
+    "winter": (.5, 1, .8),
     "spring": (1.0, 2, 1.0),
-    "summer": (1.0, 3, 1.05),
-    "autumn": (.85, 2, 1.1),
+    "summer": (1.0, 3, 1.0),
+    "autumn": (.85, 2, 1.05),
 }
 
 
 def _season_growth(
     year: int, season: str, count: int, maximum: int, season_index: int,
     origin: Point, heading: float, girth: float, palette: Palette, wood: str,
-    bounds: tuple[float, float, float, float], detail: float,
-) -> str:
+    bounds: tuple[float, float, float], detail: float,
+) -> tuple[str, float]:
+    """Draw one season's growth; returns its markup and the highest y it reaches."""
     ratio = _ratio(count, maximum)
-    iterations = max(1, round((3 + 3.6 * ratio) * detail**.4))
+    iterations = max(1, round((4 + 4.4 * ratio) * detail**.45))
     rng = random.Random(year * 4 + season_index)
     segments, leaves = lsystem.turtle(lsystem.expand(iterations), heading, rng)
     if not segments or not leaves:
@@ -70,17 +72,18 @@ def _season_growth(
         for x, y in ((segment[0], segment[1]), (segment[2], segment[3]))
     ]
     reach = max(math.hypot(x, y) for x, y in coordinates)
-    scale = (34 + 62 * ratio) / reach
-    left, top, right, bottom = bounds
-    if not (left < origin[0] < right and top < origin[1] < bottom):
+    scale = (46 + 96 * ratio) / reach
+    left, right, bottom = bounds
+    if not (left < origin[0] < right and origin[1] < bottom):
         raise RuntimeError(f"Seasonal growth origin is outside the canvas for {season} {year}")
     min_x, max_x = min(x for x, _ in coordinates), max(x for x, _ in coordinates)
-    min_y, max_y = min(y for _, y in coordinates), max(y for _, y in coordinates)
-    # Keep unusually tall or wide growth inside the artwork, away from its header and legend.
-    margin = 4
+    max_y = max(y for _, y in coordinates)
+    # Keep unusually wide growth inside the artwork and away from the legend.
+    # Upward growth is never squashed: the canvas grows taller to fit the crown instead.
+    margin = 10
     for distance, extent in (
         (origin[0] - left - margin, -min_x), (right - origin[0] - margin, max_x),
-        (origin[1] - top - margin, -min_y), (bottom - origin[1] - margin, max_y),
+        (bottom - origin[1] - margin, max_y),
     ):
         if extent > 0:
             scale = min(scale, max(distance, 0) / extent)
@@ -90,15 +93,17 @@ def _season_growth(
 
     paths: dict[int, list[str]] = {}
     ends: dict[int, Point] = {}
+    highest = origin[1]
     for x1, y1, x2, y2, forks in segments:
         start, end = transform(x1, y1), transform(x2, y2)
+        highest = min(highest, start[1], end[1])
         move = "" if ends.get(forks) == start else f"M{start[0]} {start[1]}"
         paths.setdefault(forks, []).append(f"{move}L{end[0]} {end[1]}")
         ends[forks] = end
 
     title = f"{season} {year}: {count} public commit contributions"
     parts = [f'<g class="season" data-season="{season}" data-commits="{count}"><title>{esc(title)}</title>']
-    thickness = min(girth * .85, 1.3 + 2.4 * ratio)
+    thickness = min(girth * .9, 1.6 + 3 * ratio)
     for forks, commands in sorted(paths.items()):
         stroke = max(.45, thickness * lsystem.WIDTH_DECAY**forks)
         parts.append(
@@ -111,26 +116,27 @@ def _season_growth(
         cluster = 1
     tips = rng.sample(leaves, max(1, round(len(leaves) * share)))
     colours = palette[1]
-    spread = 1.6 + 2.2 * ratio
-    dots: dict[tuple[str, float], list[str]] = {}
-    for x, y, _ in tips:
+    length = (4.6 + 1.6 * ratio) * size
+    # Leaves are short flat strokes fanned out from each twig's tip.
+    strokes: dict[str, list[str]] = {}
+    for x, y, twig in tips:
         tx, ty = transform(x, y)
         for leaf in range(cluster):
-            if leaf:
-                lx = min(max(tx + rng.gauss(0, spread), left), right)
-                ly = min(max(ty + rng.gauss(0, spread), top), bottom)
-            else:
-                lx, ly = tx, ty
-            key = (rng.choice(colours), rng.choice((.8, 1.0, 1.3)))
-            dots.setdefault(key, []).append(f"M{lx:.1f} {ly:.1f}h0")
-    parts.append('<g class="leaves" filter="url(#glow)">')
-    for (colour, weight), points in sorted(dots.items()):
+            angle = math.radians(twig + (rng.uniform(-55, 55) if leaf else rng.uniform(-12, 12)))
+            span = length * rng.uniform(.75, 1.15)
+            highest = min(highest, ty + math.sin(angle) * span)
+            strokes.setdefault(rng.choice(colours), []).append(
+                f"M{tx:.1f} {ty:.1f}l{math.cos(angle) * span:.1f} {math.sin(angle) * span:.1f}"
+            )
+    leaf_width = (2.1 + .8 * ratio) * size
+    parts.append('<g class="leaves">')
+    for colour, commands in sorted(strokes.items()):
         parts.append(
-            f'<path d="{"".join(points)}" stroke="{colour}" stroke-width="{(1.9 + 1.3 * ratio) * size * weight:.1f}" '
-            f'stroke-linecap="round" opacity=".9"/>'
+            f'<path d="{"".join(commands)}" fill="none" stroke="{colour}" '
+            f'stroke-width="{leaf_width:.1f}"/>'
         )
     parts.append("</g></g>")
-    return "".join(parts)
+    return "".join(parts), highest - leaf_width / 2
 
 
 def _legend(seasons: tuple[str, ...], palettes: dict[str, Palette], theme: Theme, y: float) -> str:
@@ -182,7 +188,12 @@ def validate_history(years: list[dict], seasons: tuple[str, ...]) -> list[int]:
 
 def render(history: dict, theme: Theme, seasons: tuple[str, ...], summary: str) -> str:
     for detail in (1.0, .75, .5, .25, .1, .05):
-        image = _render(history, theme, seasons, summary, detail)
+        image, crown = _render(history, theme, seasons, summary, detail, 0)
+        # The layout hangs from the ground, so extra headroom shifts the whole tree
+        # down without changing its shape; grow the canvas until the crown fits.
+        headroom = max(0, math.ceil(CROWN_CEILING - crown))
+        if headroom:
+            image, _ = _render(history, theme, seasons, summary, detail, headroom)
         if len(image.encode("utf-8")) < lsystem.MAX_BYTES:
             return image
     raise OverflowError(
@@ -190,7 +201,10 @@ def render(history: dict, theme: Theme, seasons: tuple[str, ...], summary: str) 
     )
 
 
-def _render(history: dict, theme: Theme, seasons: tuple[str, ...], summary: str, detail: float) -> str:
+def _render(
+    history: dict, theme: Theme, seasons: tuple[str, ...], summary: str, detail: float, headroom: int,
+) -> tuple[str, float]:
+    """Render the tree with headroom extra pixels above it; returns the image and its crown's top y."""
     years = history["years"]
     totals = validate_history(years, seasons)
     maximum_year = max(totals)
@@ -198,11 +212,12 @@ def _render(history: dict, theme: Theme, seasons: tuple[str, ...], summary: str,
         year["seasons"][season]["commits"] for year in years for season in seasons
     )
     palettes = lsystem.LIGHT_SEASON_PALETTES if theme.name == "light" else lsystem.SEASON_PALETTES
-    bark_dark, bark_light, limb_colour = BARK[theme.name]
+    wood = WOOD[theme.name]
 
     width = 900
-    height = 570 + max(0, 18 * (len(years) - 1) - 196)
-    centre, base, top = width / 2, height - 98, 214
+    height = 570 + max(0, 18 * (len(years) - 1) - 196) + headroom
+    centre, base, top = width / 2, height - 98, 214 + headroom
+    crown = math.inf
     rng = random.Random(years[0]["year"])
     title = f"Commit tree for {history['login']}: {summary}"
     description = (
@@ -213,27 +228,27 @@ def _render(history: dict, theme: Theme, seasons: tuple[str, ...], summary: str,
     parts = [svg_open(width, height, theme, title), f"<desc>{esc(description)}</desc>"]
     parts.append(
         "<defs>"
-        f'<linearGradient id="bark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{bark_dark}"/>'
-        f'<stop offset=".55" stop-color="{bark_light}"/><stop offset="1" stop-color="{bark_dark}"/></linearGradient>'
-        f'<linearGradient id="limb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{bark_light}"/>'
-        f'<stop offset="1" stop-color="{limb_colour}"/></linearGradient>'
         '<linearGradient id="aurora" x1="0" y1="0" x2="1" y2="0">'
         + "".join(
             f'<stop offset="{index / (len(AURORA) - 1):.2f}" stop-color="{colour}"/>'
             for index, colour in enumerate(AURORA)
         )
         + "</linearGradient>"
-        '<filter id="glow"><feGaussianBlur stdDeviation=".9" result="b"/>'
-        '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
         "</defs>"
         "<style>"
         "@keyframes sway{0%,100%{transform:rotate(-.5deg)}50%{transform:rotate(.5deg)}}"
         ".limb{animation:sway 9s ease-in-out infinite}"
+        + forest_floor.CSS + grimoire.font_css("roman", "italic") +
         "@media(prefers-reduced-motion:reduce){.limb{animation:none}}"
         "</style>"
     )
-    parts.append(text(28, 33, "A TREE OF COMMITS", theme.text, 20, weight="bold"))
-    parts.append(text(28, 58, "Every active season-year grows a limb, with foliage for its seasons.", theme.muted, 12))
+    through = date.fromisoformat(history["through"])
+    phase = grimoire.moon_phase(through)
+    parts.append(forest_floor.backdrop(width, base, phase, theme))
+    parts.append(
+        f'<text x="28" y="42" fill="{theme.text}" font-family="{grimoire.SERIF}" font-size="30">'
+        f'The Witch <tspan font-style="italic" fill="{theme.accent}">Forest</tspan></text>'
+    )
     parts.append(
         f'<path d="M0 {base + 6}Q{width * .175:.1f} {base - 20} {width * .35:.1f} {base - 6}'
         f'T{width * .7:.1f} {base - 2}T{width} {base + 2}V{height}H0Z" '
@@ -254,14 +269,14 @@ def _render(history: dict, theme: Theme, seasons: tuple[str, ...], summary: str,
                 side = -list(sides.values())[-1]
             sides[index] = side
             weight += side * _ratio(total, maximum_year)
-    knots = [(centre, base + 2.0), (centre - 3.0, base - 30.0)]
-    drift, slope = -3.0, 0.0
+    knots = [(centre, base + 2.0), (centre, base - 34.0)]
+    drift, slope = 0.0, 0.0
     for index, y in enumerate(anchors):
         drift += slope * (knots[-1][1] - y)
-        drift = max(-26.0, min(26.0, drift))
+        drift = max(-44.0, min(44.0, drift))
         knots.append((centre + drift, y))
         if index in sides:
-            slope = slope * .4 - sides[index] * (.08 + .2 * _ratio(totals[index], maximum_year)) + rng.uniform(-.03, .03)
+            slope = slope * .45 - sides[index] * (.14 + .28 * _ratio(totals[index], maximum_year)) + rng.uniform(-.04, .04)
 
     def spline(y: float) -> float:
         for (x1, y1), (x2, y2) in zip(knots, knots[1:]):
@@ -271,7 +286,7 @@ def _render(history: dict, theme: Theme, seasons: tuple[str, ...], summary: str,
 
     crown = knots[-1][1]
     trunk = [(spline(y), y) for y in (base + 2 + (crown - base - 2) * step / 200 for step in range(201))]
-    for _ in range(3):  # round the corners off the leaning trunk
+    for _ in range(2):  # soften the corners where the trunk forks
         trunk = [
             (sum(x for x, _ in trunk[max(i - 6, 0):i + 7]) / len(trunk[max(i - 6, 0):i + 7]), y)
             for i, (_, y) in enumerate(trunk)
@@ -294,22 +309,22 @@ def _render(history: dict, theme: Theme, seasons: tuple[str, ...], summary: str,
         side = sides[index]
         height_fraction = .5 if len(years) == 1 else index / (len(years) - 1)
         leader = order == len(limbs) - 1 and len(limbs) > 1
-        lean = (12 if leader else 60 - 30 * height_fraction) + rng.uniform(-5, 5)
-        length = (56 + 122 * ratio) * (1 - .25 * height_fraction)
+        lean = (10 if leader else 66 - 44 * height_fraction) + rng.uniform(-5, 5)
+        length = (60 + 125 * ratio) * (1 - .35 * height_fraction)
 
         def direction(degrees: float) -> Point:
             return (side * math.sin(math.radians(degrees)), -math.cos(math.radians(degrees)))
 
-        # Limbs leave the trunk reaching outwards, then turn up towards the light.
-        out, aim, up = direction(lean + 16), direction(lean), direction(max(lean - 26, 0))
-        # Leave room inside the artwork for the foliage at the limb's tip.
-        length = min(length, (y - 84 - 34) / -aim[1], (width / 2 - 54) / abs(aim[0] or 1))
+        out, aim, up = direction(lean + 8), direction(lean), direction(max(lean - 10, 0))
+        # Keep upper limbs short enough that their foliage crowns the tree rather than towering over it.
+        length = min(length, (y - (top - 70)) / -aim[1], (width / 2 - 90) / abs(aim[0] or 1))
         end = (x + aim[0] * length, y + aim[1] * length)
         c1 = (x + out[0] * length * .4, y + out[1] * length * .4)
         c2 = (end[0] - up[0] * length * .32, end[1] - up[1] * length * .32)
         curve = [_bezier((x, y), c1, c2, end, step / 16) for step in range(17)]
-        thickness = 2.6 + 5 * ratio
-        widths = [.9 + (thickness - .9) * (1 - step / 16) ** 1.3 for step in range(17)]
+        crown = min(crown, *(point[1] for point in curve))
+        thickness = 3 + 6 * ratio
+        widths = [1.2 + (thickness - 1.2) * (1 - step / 16) for step in range(17)]
         motion_rng = random.Random(year["year"] * 97)
         duration = 7 + motion_rng.uniform(0, 3)
         delay = motion_rng.uniform(0, duration)
@@ -318,7 +333,7 @@ def _render(history: dict, theme: Theme, seasons: tuple[str, ...], summary: str,
             f'<g class="limb" data-year="{year["year"]}" data-commits="{total}" data-anchor-y="{y:.1f}" '
             f'style="transform-origin:{x:.1f}px {y:.1f}px;animation-duration:{duration:.1f}s;'
             f'animation-delay:-{delay:.1f}s"><title>{esc(label)}</title>',
-            _ribbon(curve, widths, "url(#limb)"),
+            _ribbon(curve, widths, wood),
         ]
         active = [
             (season, year["seasons"][season]["commits"])
@@ -336,68 +351,50 @@ def _render(history: dict, theme: Theme, seasons: tuple[str, ...], summary: str,
             heading = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
             if not last:
                 fork = -side if slot % 2 == 0 else side
-                heading += fork * (42 + rng.uniform(-6, 6))
-            branch.append(_season_growth(
+                heading += fork * (38 + rng.uniform(-8, 8))
+            growth, highest = _season_growth(
                 year["year"], season, count, maximum_season, seasons.index(season),
-                origin, heading, widths[position], palettes[season], limb_colour,
-                (20, 84, width - 20, base - 12), detail,
-            ))
+                origin, heading, widths[position], palettes[season], wood,
+                (20, width - 20, base - 12), detail,
+            )
+            branch.append(growth)
+            crown = min(crown, highest)
         branch.append("</g>")
         branches.append("".join(branch))
 
     # The trunk's girth carries the combined width of all limbs above it.
-    limb_widths = [(y, 2.6 + 5 * _ratio(total, maximum_year)) for _, _, total, _, y in limbs]
+    limb_widths = [(y, 3 + 6 * _ratio(total, maximum_year)) for _, _, total, _, y in limbs]
     widths = [
-        math.sqrt(2.4**2 + sum(w**2 for limb_y, w in limb_widths if limb_y < y)) * 1.05
-        + 22 * math.exp(-(base - y) / 16)
+        math.sqrt(3**2 + sum(w**2 for limb_y, w in limb_widths if limb_y < y)) * 1.05
         for _, y in trunk
     ]
-    for angle, length, root_width in ((188, 46, 9), (168, 30, 6), (-8, 50, 10), (12, 28, 6), (178, 20, 5), (2, 18, 5)):
-        end = (centre + math.cos(math.radians(angle)) * length, base + 5 + abs(math.sin(math.radians(angle))) * 4)
-        start = (centre + math.cos(math.radians(angle)) * 6, base - 10)
-        bend = (centre + math.cos(math.radians(angle)) * length * .45, base + 1)
-        line = [_bezier(start, bend, bend, end, step / 14) for step in range(15)]
-        parts.append(_ribbon(line, [root_width * (1 - step / 15) + .6 for step in range(15)], "url(#bark)"))
     parts.extend(branches)
     tip_x, tip_y = trunk[-1]
+    crown = min(crown, tip_y - widths[-1] / 2)
     parts.append(
-        f'<g class="trunk">{_ribbon(trunk, widths, "url(#bark)")}'
-        f'<circle cx="{tip_x:.1f}" cy="{tip_y:.1f}" r="{widths[-1] / 2:.1f}" fill="{bark_light}"/></g>'
+        f'<g class="trunk">{_ribbon(trunk, widths, wood)}'
+        f'<circle cx="{tip_x:.1f}" cy="{tip_y:.1f}" r="{widths[-1] / 2:.1f}" fill="{wood}"/></g>'
     )
-
-    for offset, colour, opacity in ((-.30, bark_dark, .55), (-.05, bark_dark, .35), (.18, bark_dark, .45), (-.38, NORD8, .18)):
-        fibre_rng = random.Random(int(offset * 100))
-        line = []
-        for index in range(0, len(trunk) - 30, 3):
-            (x, y), w = trunk[index], widths[index]
-            a, b = trunk[max(index - 1, 0)], trunk[min(index + 1, len(trunk) - 1)]
-            norm = math.hypot(b[0] - a[0], b[1] - a[1]) or 1
-            nx, ny = -(b[1] - a[1]) / norm, (b[0] - a[0]) / norm
-            wobble = offset + fibre_rng.uniform(-.03, .03)
-            line.append(f"{x + nx * w * wobble:.1f} {y + ny * w * wobble:.1f}")
-        parts.append(
-            f'<path d="M{"L".join(line)}" fill="none" stroke="{colour}" stroke-width=".7" '
-            f'stroke-linecap="round" opacity="{opacity}"/>'
-        )
 
     for year, total, x, y in rows:
         if not total:
             label = f"{year['year']} season-year: no public commit contributions"
             parts.append(
                 f'<g class="quiet-year" data-year="{year["year"]}" data-commits="0" data-anchor-y="{y:.1f}">'
-                f'<title>{esc(label)}</title><ellipse cx="{x:.1f}" cy="{y:.1f}" rx="2.4" ry="3.6" '
-                f'fill="{bark_dark}" stroke="{bark_light}" stroke-width=".6" opacity=".9"/></g>'
+                f'<title>{esc(label)}</title><ellipse cx="{x:.1f}" cy="{y:.1f}" rx="1.6" ry="3.2" '
+                f'fill="{theme.bg}"/></g>'
             )
     if not maximum_year:
         parts.append(text(width / 2, 130, "No public commit contributions recorded yet.", theme.muted, 13, anchor="middle"))
 
+    parts.append(forest_floor.inhabitants(width, base, theme))
     parts.append(_legend(seasons, palettes, theme, base + 34))
     parts.append(text(
         28, base + 68,
-        "Oldest at the roots; newest in the crown. Size reflects activity on a logarithmic scale.",
+        "Oldest at the roots; newest in the crown. Size reflects activity on a logarithmic scale. "
+        f"Moon that night: {grimoire.moon_name(phase)}.",
         theme.muted, 10,
     ))
-    through = date.fromisoformat(history["through"])
     through_text = f"{through.day} {MONTHS[through.month - 1]} {through.year}"
     parts.append(text(
         28, base + 86,
@@ -405,4 +402,4 @@ def _render(history: dict, theme: Theme, seasons: tuple[str, ...], summary: str,
         theme.muted, 10,
     ))
     parts.append("</svg>")
-    return "".join(parts)
+    return "".join(parts), crown

@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
-from generators.garden import forest, lsystem
+from generators.garden import forest, lsystem, tree
 from generators import playground
 from nord import THEMES
 
@@ -296,7 +296,7 @@ class ForestTests(unittest.TestCase):
         self.assertGreater(int(root.attrib["height"]), 570)
         self.assertIn("No public commit contributions recorded yet.", "".join(root.itertext()))
 
-    def test_foliage_is_open_and_attached_to_the_correct_limb(self):
+    def test_foliage_is_dense_and_attached_to_the_correct_limb(self):
         history = representative_history()
         expected_totals = {
             str(year["year"]): sum(year["seasons"][season]["commits"] for season in forest.SEASONS)
@@ -333,16 +333,11 @@ class ForestTests(unittest.TestCase):
                     leaves = group.findall(".//svg:g[@class='leaves']/svg:path", SVG)
                     self.assertTrue(leaves)
                     for path in leaves:
-                        for lx, ly in re.findall(r"M(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)h0", path.attrib["d"]):
+                        for lx, ly in re.findall(r"M(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)l", path.attrib["d"]):
                             points.append((float(lx), float(ly), key))
             self.assertEqual(len(root.findall(".//svg:g[@class='season']", SVG)), 24)
-            self.assertGreater(len(points), 500)
-            close = sum(
-                any(other != key and (x - xx) ** 2 + (y - yy) ** 2 < 64 for xx, yy, other in points)
-                for x, y, key in points
-            )
-            # Boughs of one crown overlap, but most foliage still stands clear of other seasons.
-            self.assertLess(close / len(points), .4)
+            self.assertGreater(len(points), 2000)
+            self.assertEqual(len({key for _, _, key in points}), 24)
 
     def test_long_active_history_keeps_every_season_within_image_budget(self):
         history = representative_history()
@@ -398,7 +393,29 @@ class ForestTests(unittest.TestCase):
                         )
                     ]
                     self.assertTrue(coordinates)
-                    self.assertTrue(all(19.9 <= x <= 880.1 and 83.9 <= y <= 460.1 for x, y in coordinates))
+                    ground = int(root.attrib["height"]) - 110
+                    self.assertTrue(all(
+                        19.9 <= x <= 880.1 and tree.CROWN_CEILING <= y <= ground + .1 for x, y in coordinates
+                    ))
+
+    def test_canvas_grows_to_fit_the_whole_crown_below_the_title(self):
+        history = representative_history()
+        for theme in THEMES:
+            with self.subTest(theme=theme.name):
+                rendered = forest.render(history, theme)
+                root = ET.fromstring(rendered)
+                height = int(root.attrib["height"])
+                self.assertEqual(root.attrib["viewBox"], f"0 0 900 {height}")
+                ys = [
+                    float(y)
+                    for group in root.findall(".//svg:g[@class='limb']", SVG)
+                    for path in group.iter(f"{{{SVG['svg']}}}path")
+                    for _, y in re.findall(r"[ML](-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)", path.attrib["d"])
+                ]
+                self.assertGreaterEqual(min(ys), tree.CROWN_CEILING)
+                # The crown is not squashed against the ceiling: the canvas grew to make room for it.
+                self.assertLess(min(ys), tree.CROWN_CEILING + 30)
+                self.assertNotIn("Every active season-year grows a limb", rendered)
 
     def test_invalid_or_unordered_history_is_rejected(self):
         history, _ = self.collect_fixture()
