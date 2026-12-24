@@ -1,0 +1,36 @@
+{
+  "pot": [
+    {
+      "ingredient": "fern",
+      "by": "MarieLynneBlock"
+    },
+    {
+      "ingredient": "toadstool",
+      "by": "MarieLynneBlock"
+    },
+    {
+      "ingredient": "whisker",
+      "by": "MarieLynneBlock"
+    },
+    {
+      "ingredient": "nightshade",
+      "by": "MarieLynneBlock"
+    },
+    {
+      "ingredient": "rune",
+      "by": "MarieLynneBlock"
+    },
+    {
+      "ingredient": "ember",
+      "by": "MarieLynneBlock"
+    },
+    {
+      "ingredient": "stardust",
+      "by": "MarieLynneBlock"
+    }
+  ],
+  "added": 0,
+  "brewers": [],
+  "last": {},
+  "moon": 4
+}
