@@ -24,6 +24,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import grimoire  # noqa: E402
 from nord import (  # noqa: E402
     ASSETS, AURORA, NORD3, NORD4, NORD7, NORD8, NORD9, NORD10, NORD11, NORD12, NORD13, NORD14,
     NORD15, Theme, svg_open, text, write_pair,
@@ -48,7 +49,7 @@ MIDI_NOTES = {"C4": 60, "Eb4": 63, "F4": 65, "G4": 67, "Bb4": 70,
 PITCH_COLOURS = [NORD14, NORD7, NORD8, NORD9, NORD10, NORD15, NORD11, NORD12, NORD13, NORD14]
 REST = "rest"
 
-WIDTH, HEIGHT = 900, 420
+WIDTH, HEIGHT = 900, 596
 GRID_X, GRID_Y = 70, 52
 CELL_W, CELL_H = 46, 26
 GAP = 4
@@ -219,6 +220,54 @@ def render_midi(state: dict) -> None:
 
 # ----------------------------------------------------------------------------- svg
 
+def cauldron(state: dict, theme: Theme, y: float, loop_s: float) -> str:
+    """The pot under the grid: every note sends up a bubble in its own colour, on its own step."""
+    cx = WIDTH / 2
+    bubbles = []
+    for c, step in enumerate(state["steps"]):
+        if step["pitch"]:
+            pitch = PITCHES.index(step["pitch"])
+            bubbles.append(
+                f'<circle class="bubble" cx="{cx + (c - 7.5) * 8.4:.1f}" cy="{y - 4:g}" r="{9 - pitch * .55:.1f}" '
+                f'fill="{PITCH_COLOURS[pitch]}" style="animation-delay:{c * loop_s / STEPS:.3f}s"/>'
+            )
+    flames = "".join(
+        f'<path class="flame" d="M{x} {y + 104:g}q-9 -9 0 -{h}q9 {h - 9} 0 {h}Z" fill="{colour}" '
+        f'style="transform-origin:{x}px {y + 104:g}px;animation-delay:-{delay}s"/>'
+        for x, h, colour, delay in (
+            (cx - 34, 20, NORD12, 0), (cx - 17, 26, NORD13, .5), (cx, 22, NORD12, .9),
+            (cx + 17, 27, NORD13, .3), (cx + 34, 19, NORD12, .7),
+        )
+    )
+    return (
+        "".join(bubbles) + flames
+        + f'<g fill="{theme.panel}" stroke="{theme.text}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'
+        f'<path d="M{cx - 52:g} {y + 72:g}l-12 30M{cx + 52:g} {y + 72:g}l12 30"/>'
+        f'<path d="M{cx - 78:g} {y:g}C{cx - 112:g} {y + 52:g} {cx - 62:g} {y + 86:g} {cx:g} {y + 86:g}'
+        f'S{cx + 112:g} {y + 52:g} {cx + 78:g} {y:g}Z"/>'
+        f'<ellipse cx="{cx:g}" cy="{y:g}" rx="86" ry="10"/></g>'
+        f'<ellipse cx="{cx:g}" cy="{y:g}" rx="74" ry="6" fill="url(#aurora)" opacity=".85"/>'
+        f'<g transform="translate({cx:g} {y + 44:g})" fill="none" stroke="{theme.accent}" stroke-width="1.6">'
+        f'<circle r="17"/><path d="M0 -17L14.7 8.5H-14.7Z"/><circle r="3" fill="{theme.accent}"/></g>'
+    )
+
+
+def brew_notes(state: dict, theme: Theme, y: float, loop_s: float) -> str:
+    """Recipe on the left of the pot, what it yields on the right."""
+    right = GRID_X + STEPS * (CELL_W + GAP) - GAP
+    parts = [grimoire.serif(GRID_X, y, "The recipe", theme.text, 21, italic=True)]
+    for c, step in enumerate(state["steps"]):
+        label = step["pitch"].replace("b", "♭") if step["pitch"] else "·"
+        parts.append(text(
+            GRID_X + (c % 8) * 31, y + 26 + (c // 8) * 21, label,
+            theme.text if step["pitch"] else theme.muted, 12,
+        ))
+    parts.append(grimoire.serif(right, y, "Yields", theme.text, 21, italic=True, anchor="end"))
+    parts.append(text(right, y + 26, f"one {loop_s:g}-second loop", theme.text, 12, anchor="end"))
+    parts.append(text(right, y + 47, "and the header waveform", theme.text, 12, anchor="end"))
+    return "".join(parts)
+
+
 def render(state: dict, theme: Theme) -> str:
     rows = list(reversed(PITCHES))  # high pitches on top
     loop_s = 60.0 / state["bpm"] / 2 * STEPS
@@ -246,10 +295,17 @@ def render(state: dict, theme: Theme) -> str:
         f".head{{animation:head {loop_s:.2f}s steps({STEPS},end) infinite}}"
         "@keyframes pulse{0%{opacity:.78;transform:scale(1)}3%{opacity:1;transform:scale(1.12)}12%{opacity:.78;transform:scale(1)}100%{opacity:.78;transform:scale(1)}}"
         + pulse_css
+        + grimoire.font_css("roman", "italic") +
+        "@keyframes brew{0%{transform:translateY(0) scale(.3);opacity:0}4%{opacity:.95}"
+        "24%{transform:translateY(-42px) scale(1);opacity:.8}30%,100%{transform:translateY(-50px) scale(1.25);opacity:0}}"
+        f".bubble{{animation:brew {loop_s:.2f}s ease-out infinite both;transform-box:fill-box;transform-origin:center}}"
+        "@keyframes flame{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.72)}}"
+        ".flame{animation:flame 1.1s ease-in-out infinite}"
+        "@media(prefers-reduced-motion:reduce){.head,.flame,.bubble,[class^=s]{animation:none}}"
         + "</style>"
     )
     # header
-    parts.append(text(GRID_X, 32, "visitor sequencer", theme.text, 15, weight="bold"))
+    parts.append(grimoire.serif(GRID_X, 35, "The Cauldron", theme.text, 26))
     parts.append(text(GRID_X + grid_w, 32, f"{STEPS} steps · C minor pentatonic · {state['bpm']} bpm", theme.muted, 12, anchor="end"))
     # grid
     for r, pitch in enumerate(rows):
@@ -280,6 +336,8 @@ def render(state: dict, theme: Theme) -> str:
     for c, step in enumerate(state["steps"]):
         x = GRID_X + c * (CELL_W + GAP) + CELL_W / 2
         parts.append(text(x, GRID_Y + grid_h + 18, str(c + 1), theme.muted, 10, anchor="center"))
+    parts.append(cauldron(state, theme, GRID_Y + grid_h + 84, loop_s))
+    parts.append(brew_notes(state, theme, GRID_Y + grid_h + 92, loop_s))
     # footer
     fy = HEIGHT - 26
     filled = sum(1 for s in state["steps"] if s["pitch"])
