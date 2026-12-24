@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Cauldron, a visitor brew · Marie-Lynne Block</title>
-<meta name="description" content="Mix a brew for Marie-Lynne Block's GitHub banner: preview it, hear it, and send it to the README.">
+<meta name="description" content="Mix a brew for Marie-Lynne Block's GitHub banner: preview it and send it to the README.">
 <style>
   :root {
     --bg: #0B1020; --panel: #1A2240; --grid: #2B3660; --text: #EFE6D0; --muted: #B9BAC6;
@@ -41,7 +41,6 @@
   button.ctl:hover:not(:disabled), a.ctl:hover { border-color: var(--accent); }
   button.ctl:disabled { opacity: .45; cursor: default; }
   button.ctl:focus-visible, a.ctl:focus-visible, .jar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  #play { min-width: 104px; }
   #submit { background: var(--accent); color: var(--bg); border-color: transparent; }
   #submit[aria-disabled="true"] { opacity: .45; pointer-events: none; }
 
@@ -57,7 +56,6 @@
   .slots { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 14px 0; }
   .slots li { border: 1px solid var(--grid); border-left: 5px solid var(--c); border-radius: 6px; padding: 4px 10px; font-size: 12px; }
   .slots li.mine { background: var(--panel); font-weight: bold; }
-  .slots li.now { border-color: var(--c); box-shadow: 0 0 10px var(--c); }
   .rule { height: 3px; border-radius: 2px; background: var(--aurora); opacity: .7; margin: 14px 0; }
   #status { min-height: 1.5em; }
   #status.warn { color: var(--warn); }
@@ -77,7 +75,6 @@
   </header>
 
   <div class="bar">
-    <button class="ctl" id="play" type="button">▶ listen</button>
     <button class="ctl" id="reset" type="button" disabled>↺ start over</button>
     <a class="ctl" id="submit" aria-disabled="true" target="_blank" rel="noopener">send to the README →</a>
   </div>
@@ -91,7 +88,6 @@
   <h2>how it works</h2>
   <ol class="muted">
     <li>Click a jar to drop it in. The banner changes straight away, but only for you.</li>
-    <li>Press listen (or the space bar) to hear the pot. Each ingredient has its own note.</li>
     <li>Happy? “Send to the README” opens a pre-filled GitHub issue. Submit it and a workflow redraws the real banner.</li>
   </ol>
   <p class="muted" style="margin-top:10px">Up to <span id="max">3</span> ingredients at a time. The pot holds <span id="size">7</span>; the oldest boils off first. After you submit, the shared brew can take a few minutes to refresh here.</p>
@@ -108,7 +104,7 @@
     + "redraw the banner, then close this issue. 🫧";
 
   const $ = (id) => document.getElementById(id);
-  const scene = $("scene"), slots = $("slots"), playBtn = $("play"), resetBtn = $("reset"), submit = $("submit"), status = $("status");
+  const scene = $("scene"), slots = $("slots"), resetBtn = $("reset"), submit = $("submit"), status = $("status");
   const light = matchMedia("(prefers-color-scheme: light)");
 
   function say(message, warn = false) {
@@ -217,103 +213,11 @@
         return;
       }
       mine.push(item.key);
-      audio();
-      playNote(item.midi, ctx.currentTime + 0.12);
-      plop(ctx.currentTime + 0.01);
       paint();
     });
     $("shelf").append(jar);
   }
   resetBtn.addEventListener("click", () => { mine.length = 0; paint(); });
-
-  // ---------------------------------------------------------------- audio
-  const STEP = 0.42;
-  let ctx = null, bus = null;
-
-  function audio() {
-    if (!ctx) {
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
-      bus = ctx.createGain();
-      const out = ctx.createGain(), delay = ctx.createDelay(2), feedback = ctx.createGain();
-      out.gain.value = 0.3;
-      delay.delayTime.value = STEP * 1.5;
-      feedback.gain.value = 0.38;
-      bus.connect(out);
-      bus.connect(delay).connect(feedback).connect(delay);
-      delay.connect(feedback).connect(out);
-      out.connect(ctx.destination);
-    }
-    if (ctx.state !== "running") ctx.resume();
-  }
-
-  function tone(freq, level, when, length, glideTo) {
-    const osc = ctx.createOscillator(), amp = ctx.createGain();
-    osc.frequency.setValueAtTime(freq, when);
-    if (glideTo) osc.frequency.exponentialRampToValueAtTime(glideTo, when + length);
-    amp.gain.setValueAtTime(0.0001, when);
-    amp.gain.exponentialRampToValueAtTime(level, when + 0.012);
-    amp.gain.exponentialRampToValueAtTime(0.0001, when + length);
-    osc.connect(amp).connect(bus);
-    osc.start(when);
-    osc.stop(when + length + 0.02);
-  }
-  const hertz = (midi) => 440 * 2 ** ((midi - 69) / 12);
-  function playNote(midi, when) {
-    [[1, 0.5], [2, 0.16], [3, 0.06]].forEach(([harmonic, level]) => tone(hertz(midi) * harmonic, level, when, 1.3));
-  }
-  // A bubble is a short sine that slides upwards.
-  function plop(when) {
-    const freq = 160 + Math.random() * 260;
-    tone(freq, 0.22, when, 0.09, freq * 2.4);
-  }
-
-  // Look-ahead scheduler: the timer queues sound slightly early on the audio clock.
-  let playing = false, timer = 0, step = 0, nextTime = 0;
-  const queue = [];
-  function schedule() {
-    while (nextTime < ctx.currentTime + 0.15) {
-      const keys = pot(), index = step % (rules.potSize + 1); // one beat of rest per round
-      if (index < keys.length) playNote(byKey.get(keys[index]).midi, nextTime);
-      if (index === 0 && keys.length) tone(hertz(byKey.get(keys[0]).midi - 24), 0.35, nextTime, STEP * rules.potSize);
-      for (let i = 0; i < 2; i++) if (Math.random() < 0.45) plop(nextTime + Math.random() * STEP);
-      queue.push({ index, time: nextTime });
-      step++;
-      nextTime += STEP;
-    }
-  }
-  function highlight(index) {
-    [...slots.children].forEach((li, i) => li.classList.toggle("now", i === index));
-  }
-  function frame() {
-    if (!playing) return;
-    while (queue.length && queue[0].time <= ctx.currentTime) highlight(queue.shift().index);
-    requestAnimationFrame(frame);
-  }
-  function start() {
-    audio();
-    playing = true;
-    step = 0;
-    nextTime = ctx.currentTime + 0.06;
-    schedule();
-    timer = setInterval(schedule, 25);
-    requestAnimationFrame(frame);
-    playBtn.textContent = "■ stop";
-  }
-  function stop() {
-    playing = false;
-    clearInterval(timer);
-    queue.length = 0;
-    highlight(-1);
-    playBtn.textContent = "▶ listen";
-  }
-  const toggle = () => (playing ? stop() : start());
-  playBtn.addEventListener("click", toggle);
-  document.addEventListener("keydown", (e) => {
-    if (e.code !== "Space" || e.target.closest("button, a, input")) return;
-    e.preventDefault();
-    toggle();
-  });
-  document.addEventListener("visibilitychange", () => { if (document.hidden && playing) stop(); });
 
   // ---------------------------------------------------------------- start
   let offline = false;
@@ -324,7 +228,7 @@
   } catch (err) {
     offline = true;
   }
-  const redraw = () => loadScene().catch(() => { paint(); say("The banner preview did not load. You can still mix and listen.", true); });
+  const redraw = () => loadScene().catch(() => { paint(); say("The banner preview did not load. You can still mix a brew and send it.", true); });
   light.addEventListener("change", redraw);
   await redraw();
   if (offline) say("Could not load the shared brew, so the pot starts empty. You can still mix your own.", true);

@@ -39,18 +39,17 @@ class Ingredient:
     colour: str
     adjective: str  # used when it is the runner-up in the pot
     essence: str    # used when it dominates the pot
-    midi: int       # its voice on the live page: C minor pentatonic, so any mix is consonant
 
 
 INGREDIENTS = (
-    Ingredient("stardust", "Stardust", "more stars", NORD13, "Glittering", "Fallen Stars", 79),
-    Ingredient("moonwater", "Moonwater", "low mist", NORD8, "Moonlit", "Still Waters", 72),
-    Ingredient("nightshade", "Nightshade", "bats", NORD15, "Midnight", "Velvet Wings", 63),
-    Ingredient("ember", "Ember", "sparks and fire", NORD12, "Smouldering", "Dragon's Breath", 60),
-    Ingredient("toadstool", "Toadstool", "toadstools", NORD11, "Bewildering", "Little Red Hats", 67),
-    Ingredient("fern", "Fern", "undergrowth", NORD14, "Whispering", "the Old Forest", 65),
-    Ingredient("whisker", "Cat's whisker", "watching eyes", NORD9, "Nine-Lived", "Curious Cats", 70),
-    Ingredient("rune", "Rune", "floating glyphs", NORD7, "Recursive", "Unspoken Code", 75),
+    Ingredient("stardust", "Stardust", "more stars", NORD13, "Glittering", "Fallen Stars"),
+    Ingredient("moonwater", "Moonwater", "low mist", NORD8, "Moonlit", "Still Waters"),
+    Ingredient("nightshade", "Nightshade", "bats", NORD15, "Midnight", "Velvet Wings"),
+    Ingredient("ember", "Ember", "sparks and fire", NORD12, "Smouldering", "Dragon's Breath"),
+    Ingredient("toadstool", "Toadstool", "toadstools", NORD11, "Bewildering", "Little Red Hats"),
+    Ingredient("fern", "Fern", "undergrowth", NORD14, "Whispering", "the Old Forest"),
+    Ingredient("whisker", "Cat's whisker", "watching eyes", NORD9, "Nine-Lived", "Curious Cats"),
+    Ingredient("rune", "Rune", "floating glyphs", NORD7, "Recursive", "Unspoken Code"),
 )
 BY_KEY = {i.key: i for i in INGREDIENTS}
 # Indexed by the number of different ingredients in the pot.
