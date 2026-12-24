@@ -3,8 +3,8 @@ import unittest
 import xml.etree.ElementTree as ET
 from datetime import date
 
+from generators.library import library  # first: puts generators/ on sys.path
 from nord import THEMES
-from generators.library import library
 import grimoire
 
 README = library.ASSETS.parent / "README.md"
