@@ -18,8 +18,7 @@
    "effect": "more stars",
    "colour": "#EBCB8B",
    "adjective": "Glittering",
-   "essence": "Fallen Stars",
-   "midi": 79
+   "essence": "Fallen Stars"
   },
   {
    "key": "moonwater",
@@ -27,8 +26,7 @@
    "effect": "low mist",
    "colour": "#88C0D0",
    "adjective": "Moonlit",
-   "essence": "Still Waters",
-   "midi": 72
+   "essence": "Still Waters"
   },
   {
    "key": "nightshade",
@@ -36,8 +34,7 @@
    "effect": "bats",
    "colour": "#B48EAD",
    "adjective": "Midnight",
-   "essence": "Velvet Wings",
-   "midi": 63
+   "essence": "Velvet Wings"
   },
   {
    "key": "ember",
@@ -45,8 +42,7 @@
    "effect": "sparks and fire",
    "colour": "#D08770",
    "adjective": "Smouldering",
-   "essence": "Dragon's Breath",
-   "midi": 60
+   "essence": "Dragon's Breath"
   },
   {
    "key": "toadstool",
@@ -54,8 +50,7 @@
    "effect": "toadstools",
    "colour": "#BF616A",
    "adjective": "Bewildering",
-   "essence": "Little Red Hats",
-   "midi": 67
+   "essence": "Little Red Hats"
   },
   {
    "key": "fern",
@@ -63,8 +58,7 @@
    "effect": "undergrowth",
    "colour": "#A3BE8C",
    "adjective": "Whispering",
-   "essence": "the Old Forest",
-   "midi": 65
+   "essence": "the Old Forest"
   },
   {
    "key": "whisker",
@@ -72,8 +66,7 @@
    "effect": "watching eyes",
    "colour": "#81A1C1",
    "adjective": "Nine-Lived",
-   "essence": "Curious Cats",
-   "midi": 70
+   "essence": "Curious Cats"
   },
   {
    "key": "rune",
@@ -81,8 +74,7 @@
    "effect": "floating glyphs",
    "colour": "#8FBCBB",
    "adjective": "Recursive",
-   "essence": "Unspoken Code",
-   "midi": 75
+   "essence": "Unspoken Code"
   }
  ]
 }

@@ -59,7 +59,7 @@ class DrawingTests(unittest.TestCase):
                 three = banner.render(state_with(*[item.key] * 3), THEMES[0])
                 self.assertEqual(ranks(one, item.key), ["1"])
                 self.assertEqual(ranks(three, item.key), ["1", "2", "3"])
-                drawings = [banner.layers({**banner.BEHIND, **banner.IN_FRONT},
+                drawings = [banner.layers({**banner.AT_POT, **banner.SKY, **banner.ON_LINE},
                                           brew.counts([item.key] * n), THEMES[0]) for n in range(brew.POT_SIZE + 1)]
                 sizes = [len(d) for d in drawings]
                 self.assertEqual(sizes, sorted(set(sizes)))
@@ -94,6 +94,17 @@ class DrawingTests(unittest.TestCase):
                     ET.fromstring(expected)
                     self.assertTrue(path.read_text(encoding="utf-8") == expected, "stale; run python generators/brew/brew.py")
         self.assertEqual(brew.PAGE_DATA.read_text(encoding="utf-8"), brew.page_data())
+
+
+    def test_pop_colour_is_readable(self):
+        def luminance(colour):
+            channels = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            channels = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in channels]
+            return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2]
+
+        for theme in THEMES:
+            high, low = sorted((luminance(banner.POP[theme.name]), luminance(theme.bg)), reverse=True)
+            self.assertGreaterEqual((high + .05) / (low + .05), 4.5)
 
 
 class ReadmeTests(unittest.TestCase):
