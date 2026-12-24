@@ -128,7 +128,7 @@ def run(title: str, actor: str, number: int | None, now: float) -> str:
         f"The cauldron now holds a **{brew.potion_name(brew.pot(state))}**.\n\n"
         f"![the banner, freshly brewed](https://raw.githubusercontent.com/{OWNER}/{OWNER}/master/assets/header/brew-dark.svg?v={stamp})\n\n"
         f"That is the banner on [the profile](https://github.com/{OWNER}) now; give GitHub a minute to fetch it. "
-        f"You can also [hear your brew]({LIVE_URL}).\n\n"
+        f"You can also [try another recipe]({LIVE_URL}).\n\n"
         "_Closing this issue — it did its job._"
     )
 

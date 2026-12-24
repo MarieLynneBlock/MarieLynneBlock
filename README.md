@@ -1,8 +1,8 @@
 <a href="https://themunchkinalgorithm.world">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=45a9c8f44b68993d">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=a4d5ce2980396335">
-    <img alt="Marie-Lynne Block. A cauldron simmers in a night forest, its steam coloured by the ingredients visitors added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=45a9c8f44b68993d" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=ed2b02295e21cb59">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=68351d7104a19577">
+    <img alt="Marie-Lynne Block. A cauldron simmers beside the name, its steam coloured by the ingredients visitors added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=ed2b02295e21cb59" width="100%">
   </picture>
 </a>
 
@@ -174,8 +174,8 @@ later your ingredient is in the banner. The oldest one boils off to make room, s
 </p>
 
 <p align="center">
-  <a href="https://marielynneblock.github.io/MarieLynneBlock/"><strong>▶ Try a recipe first, with sound</strong></a><br>
-  <sub>mix, preview the banner and hear your brew in the browser, then send it here</sub>
+  <a href="https://marielynneblock.github.io/MarieLynneBlock/"><strong>Try a recipe first</strong></a><br>
+  <sub>mix a brew and preview the banner in your browser, then send it here</sub>
 </p>
 
 <details>
@@ -187,9 +187,6 @@ later your ingredient is in the banner. The oldest one boils off to make room, s
   two strongest. The moon is not up for a vote: it shows tonight's real phase, checked nightly.
 
   The jars are just issue titles, so you can write your own recipe of up to three: `brew: nightshade ember rune`.
-
-  GitHub does not play sound inside a README, so the music lives on the [live page](docs/index.html). There each
-  ingredient has its own note in C minor pentatonic, a scale without semitone clashes, which is why no recipe can sound wrong.
 
   Source: [`brew.py`](generators/brew/brew.py) for the rules, [`banner.py`](generators/brew/banner.py) for the scene and
   [`jars.py`](generators/brew/jars.py) for the shelf.
