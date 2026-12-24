@@ -26,7 +26,6 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE / "garden"))
 sys.path.insert(0, str(HERE / "brew"))
 
-import banner  # noqa: E402
 import brew  # noqa: E402
 from generators.garden import forest  # noqa: E402
 from nord import REPO_ROOT  # noqa: E402
