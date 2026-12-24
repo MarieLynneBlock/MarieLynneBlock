@@ -9,6 +9,7 @@ from unittest.mock import patch
 from generators import playground  # first: puts generators/ and generators/brew on sys.path
 import banner
 import brew
+import cauldron
 import jars
 from nord import THEMES
 
@@ -59,7 +60,7 @@ class DrawingTests(unittest.TestCase):
                 three = banner.render(state_with(*[item.key] * 3), THEMES[0])
                 self.assertEqual(ranks(one, item.key), ["1"])
                 self.assertEqual(ranks(three, item.key), ["1", "2", "3"])
-                drawings = [banner.layers({**banner.AT_POT, **banner.SKY, **banner.ON_LINE},
+                drawings = [banner.layers({**banner.AT_FLASK, **banner.SKY, **banner.ON_LINE},
                                           brew.counts([item.key] * n), THEMES[0]) for n in range(brew.POT_SIZE + 1)]
                 sizes = [len(d) for d in drawings]
                 self.assertEqual(sizes, sorted(set(sizes)))
@@ -67,9 +68,9 @@ class DrawingTests(unittest.TestCase):
     def test_any_pot_is_valid_svg_and_respects_reduced_motion(self):
         for theme in THEMES:
             for keys in ([], ["rune"], ["rune"] * 7, [i.key for i in brew.INGREDIENTS][:7]):
-                svg = banner.render(state_with(*keys), theme)
-                ET.fromstring(svg)
-                self.assertIn("prefers-reduced-motion", svg)
+                for svg in (banner.render(state_with(*keys), theme), cauldron.render(state_with(*keys), theme)):
+                    ET.fromstring(svg)
+                    self.assertIn("prefers-reduced-motion", svg)
 
     def test_preview_draws_the_same_layers_as_the_banner(self):
         for theme in THEMES:
@@ -86,6 +87,7 @@ class DrawingTests(unittest.TestCase):
         for theme in THEMES:
             files = {
                 banner.OUT_STEM.with_name(f"brew-{theme.name}.svg"): banner.render(state, theme),
+                cauldron.OUT_STEM.with_name(f"cauldron-{theme.name}.svg"): cauldron.render(state, theme),
                 banner.PREVIEW_STEM.with_name(f"banner-{theme.name}.svg"): banner.render_preview(theme),
                 **{jars.OUT_DIR / f"{i.key}-{theme.name}.svg": jars.render(i, theme) for i in brew.INGREDIENTS},
             }
@@ -110,11 +112,13 @@ class DrawingTests(unittest.TestCase):
 class ReadmeTests(unittest.TestCase):
     readme = banner.README_PATH.read_text(encoding="utf-8")
 
-    def test_banner_links_carry_the_current_version(self):
-        links = re.findall(r"assets/header/(brew-\w+\.svg)\?v=(\w+)", self.readme)
-        self.assertEqual([name for name, _ in links], ["brew-dark.svg", "brew-light.svg", "brew-dark.svg"])
-        for name, version in links:
-            self.assertEqual(hashlib.sha256((banner.OUT_STEM.parent / name).read_bytes()).hexdigest()[:16], version)
+    def test_banner_and_cauldron_links_carry_the_current_version(self):
+        for stem in (banner.OUT_STEM, cauldron.OUT_STEM):
+            links = re.findall(rf"assets/{stem.parent.name}/{stem.name}-(\w+)\.svg\?v=(\w+)", self.readme)
+            self.assertEqual([theme for theme, _ in links], ["dark", "light", "dark"])
+            for theme, version in links:
+                path = stem.with_name(f"{stem.name}-{theme}.svg")
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest()[:16], version)
 
     def test_every_ingredient_has_a_jar_that_opens_a_readable_issue(self):
         titles = re.findall(r"issues/new\?title=brew%3A%20(\w+)&", self.readme)
