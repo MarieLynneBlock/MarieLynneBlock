@@ -1,7 +1,7 @@
 name: playground
 
-# Sequencer visitors interact through pre-filled issues.
-# Nightly runs refresh public commit history and rebuild the tree.
+# Visitors add ingredients to the brew through pre-filled issues.
+# Nightly runs refresh public commit history and rebuild the tree and the banner (for the moon).
 
 on:
   issues:
@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       title:
-        description: "Simulated issue title, e.g. 'sequencer: G4'"
+        description: "Simulated issue title, e.g. 'brew: stardust'"
         required: false
-        default: "sequencer: G4"
+        default: "brew: stardust"
 
 permissions:
   contents: write
@@ -27,7 +27,7 @@ jobs:
   play:
     if: >-
       github.event_name != 'issues' ||
-      startsWith(github.event.issue.title, 'sequencer:')
+      startsWith(github.event.issue.title, 'brew:')
     runs-on: ubuntu-latest
     env:
       EVENT_NAME: ${{ github.event_name }}
@@ -76,7 +76,7 @@ jobs:
           if [ "$EVENT_NAME" = "issues" ]; then
             msg="playground: $ISSUE_TITLE (#$ISSUE_NUMBER by @$ISSUE_AUTHOR)"
           else
-            msg="chore(garden): refresh commit tree"
+            msg="chore(garden): refresh commit tree and moon"
           fi
           git commit -m "$msg"
           for attempt in 1 2 3; do

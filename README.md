@@ -1,14 +1,14 @@
 <a href="https://themunchkinalgorithm.world">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/waveform-dark.svg?v=7e2d1fa65a752b0a">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/waveform-light.svg?v=1ceaab38beeb153b">
-    <img alt="Marie-Lynne Block. Audio-reactive header rendered from the visitor sequencer below" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/waveform-dark.svg?v=7e2d1fa65a752b0a" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=45a9c8f44b68993d">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=a4d5ce2980396335">
+    <img alt="Marie-Lynne Block. A cauldron simmers in a night forest, its steam coloured by the ingredients visitors added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=45a9c8f44b68993d" width="100%">
   </picture>
 </a>
 
 <p align="center">
   <sub>
-    ↑ The header is not a picture. It is the waveform of the loop <em>you</em> can edit further down; redrawn every time someone adds a note to the sequencer.
+    ↑ That cauldron is really brewing. Everything around it comes from what visitors threw in; <a href="#iii-carmen">add something yourself</a> and the scene changes.
   </sub>
 </p>
 
@@ -21,7 +21,7 @@ a story. Through hands-on workshops, I help curious humans become makers.
 For me, technology is a tool; human connection is the goal. The best algorithms have a heartbeat.
 
 Inspired by [my website](https://themunchkinalgorithm.world), this profile follows one rule: **no static pixels**.
-Wander into the forest, take a book off the shelf, drop a note in the cauldron, and make yourself at home in the code.
+Wander into the forest, take a book off the shelf, drop something in the cauldron, and make yourself at home in the code.
 
 <p align="center">
   <sub><strong>Professional &amp; creative code</strong></sub><br>
@@ -153,66 +153,46 @@ above it shows the phase it really had that night. The cats are supervising.
 
 *Latin for a song, and also for a spell*
 
-Sixteen steps, **C minor pentatonic** over two octaves, 120 BPM. Pick a note and it lands on the next free step
-(then wraps around and overwrites). A workflow re-renders the piano roll, synthesises a **WAV** and a **MIDI** file,
-and redraws the header from the new audio.
+The cauldron at the top of this page holds **seven ingredients**. Pick a jar, submit the issue it opens, and about a minute
+later your ingredient is in the banner. The oldest one boils off to make room, so the brew is never finished.
 
 <p align="center">
-  <a href="https://marielynneblock.github.io/MarieLynneBlock/"><strong>▶ Stir the cauldron live</strong></a><br>
-  <sub>hear the loop in your browser, try your own notes, then send them here</sub>
+  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20stardust&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/stardust-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/stardust-light.svg"><img src="./assets/brew/stardust-dark.svg" alt="Add stardust: more stars" width="23%"></picture></a>
+  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20moonwater&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/moonwater-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/moonwater-light.svg"><img src="./assets/brew/moonwater-dark.svg" alt="Add moonwater: low mist" width="23%"></picture></a>
+  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20nightshade&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/nightshade-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/nightshade-light.svg"><img src="./assets/brew/nightshade-dark.svg" alt="Add nightshade: bats" width="23%"></picture></a>
+  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20ember&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/ember-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/ember-light.svg"><img src="./assets/brew/ember-dark.svg" alt="Add ember: sparks and fire" width="23%"></picture></a>
+  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20toadstool&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/toadstool-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/toadstool-light.svg"><img src="./assets/brew/toadstool-dark.svg" alt="Add toadstool: toadstools" width="23%"></picture></a>
+  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20fern&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/fern-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/fern-light.svg"><img src="./assets/brew/fern-dark.svg" alt="Add fern: undergrowth" width="23%"></picture></a>
+  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20whisker&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/whisker-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/whisker-light.svg"><img src="./assets/brew/whisker-dark.svg" alt="Add cat's whisker: watching eyes" width="23%"></picture></a>
+  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20rune&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/rune-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/rune-light.svg"><img src="./assets/brew/rune-dark.svg" alt="Add rune: floating glyphs" width="23%"></picture></a>
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/sequencer/sequencer-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/sequencer/sequencer-light.svg">
-    <img alt="The cauldron: a visitor step-sequencer. Every note in the grid sends a bubble up from the pot in its own colour." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/sequencer/sequencer-dark.svg" width="900">
-  </picture>
+<!-- BREW:CREDITS:START -->
+<strong>Now brewing: Smouldering Panacea of Fallen Stars</strong><br><sub>in the pot: stardust · nightshade · ember · toadstool · fern · cat's whisker · rune</sub><br><sub>recent brewers: <em>nobody yet — be the first!</em></sub>
+<!-- BREW:CREDITS:END -->
 </p>
 
-<table align="center">
-  <tr>
-    <td align="center"><a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=sequencer%3A%20C4&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20add%20this%20note%20to%20the%20sequencer%2C%20re-render%20the%20piano%20roll%2C%20WAV%2C%20MIDI%20and%20header%2C%20then%20close%20this%20issue.%20%F0%9F%8E%9B%EF%B8%8F"><strong>♪ C4</strong></a></td>
-    <td align="center"><a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=sequencer%3A%20Eb4&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20add%20this%20note%20to%20the%20sequencer%2C%20re-render%20the%20piano%20roll%2C%20WAV%2C%20MIDI%20and%20header%2C%20then%20close%20this%20issue.%20%F0%9F%8E%9B%EF%B8%8F"><strong>♪ E♭4</strong></a></td>
-    <td align="center"><a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=sequencer%3A%20F4&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20add%20this%20note%20to%20the%20sequencer%2C%20re-render%20the%20piano%20roll%2C%20WAV%2C%20MIDI%20and%20header%2C%20then%20close%20this%20issue.%20%F0%9F%8E%9B%EF%B8%8F"><strong>♪ F4</strong></a></td>
-    <td align="center"><a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=sequencer%3A%20G4&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20add%20this%20note%20to%20the%20sequencer%2C%20re-render%20the%20piano%20roll%2C%20WAV%2C%20MIDI%20and%20header%2C%20then%20close%20this%20issue.%20%F0%9F%8E%9B%EF%B8%8F"><strong>♪ G4</strong></a></td>
-    <td align="center"><a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=sequencer%3A%20Bb4&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20add%20this%20note%20to%20the%20sequencer%2C%20re-render%20the%20piano%20roll%2C%20WAV%2C%20MIDI%20and%20header%2C%20then%20close%20this%20issue.%20%F0%9F%8E%9B%EF%B8%8F"><strong>♪ B♭4</strong></a></td>
-    <td align="center"><a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=sequencer%3A%20rest&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20add%20this%20note%20to%20the%20sequencer%2C%20re-render%20the%20piano%20roll%2C%20WAV%2C%20MIDI%20and%20header%2C%20then%20close%20this%20issue.%20%F0%9F%8E%9B%EF%B8%8F"><strong>𝄽 rest</strong></a></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=sequencer%3A%20C5&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20add%20this%20note%20to%20the%20sequencer%2C%20re-render%20the%20piano%20roll%2C%20WAV%2C%20MIDI%20and%20header%2C%20then%20close%20this%20issue.%20%F0%9F%8E%9B%EF%B8%8F"><strong>♪ C5</strong></a></td>
-    <td align="center"><a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=sequencer%3A%20Eb5&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20add%20this%20note%20to%20the%20sequencer%2C%20re-render%20the%20piano%20roll%2C%20WAV%2C%20MIDI%20and%20header%2C%20then%20close%20this%20issue.%20%F0%9F%8E%9B%EF%B8%8F"><strong>♪ E♭5</strong></a></td>
-    <td align="center"><a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=sequencer%3A%20F5&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20add%20this%20note%20to%20the%20sequencer%2C%20re-render%20the%20piano%20roll%2C%20WAV%2C%20MIDI%20and%20header%2C%20then%20close%20this%20issue.%20%F0%9F%8E%9B%EF%B8%8F"><strong>♪ F5</strong></a></td>
-    <td align="center"><a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=sequencer%3A%20G5&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20add%20this%20note%20to%20the%20sequencer%2C%20re-render%20the%20piano%20roll%2C%20WAV%2C%20MIDI%20and%20header%2C%20then%20close%20this%20issue.%20%F0%9F%8E%9B%EF%B8%8F"><strong>♪ G5</strong></a></td>
-    <td align="center"><a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=sequencer%3A%20Bb5&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20add%20this%20note%20to%20the%20sequencer%2C%20re-render%20the%20piano%20roll%2C%20WAV%2C%20MIDI%20and%20header%2C%20then%20close%20this%20issue.%20%F0%9F%8E%9B%EF%B8%8F"><strong>♪ B♭5</strong></a></td>
-    <td align="center"><a href="https://marielynneblock.github.io/MarieLynneBlock/"><strong>▶ play live</strong></a> · <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/raw/master/assets/sequencer/sequence.wav"><strong>⬇ WAV</strong></a> · <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/raw/master/assets/sequencer/sequence.mid"><strong>⬇ MIDI</strong></a></td>
-  </tr>
-</table>
-
 <p align="center">
-<!-- SEQUENCER:CREDITS:START -->
-<strong>12/16 steps filled</strong> · next free step: 4 · 3 notes placed by visitors<br><sub>recent composers: <a href="https://github.com/MarieLynneBlock">@MarieLynneBlock</a></sub><br><sub>latest: @MarieLynneBlock placed Bb5 on step 3</sub>
-<!-- SEQUENCER:CREDITS:END -->
+  <a href="https://marielynneblock.github.io/MarieLynneBlock/"><strong>▶ Try a recipe first, with sound</strong></a><br>
+  <sub>mix, preview the banner and hear your brew in the browser, then send it here</sub>
 </p>
 
 <details>
-  <summary><sub>why does it always sound fine?</sub></summary>
+  <summary><sub>what is in this potion?</sub></summary>
   <br>
 
-  Pentatonic scales have no semitone clashes, so any combination of these ten pitches is consonant —
-  it is the same trick behind the black keys on a piano and most crowd-sourced music toys. The audio is
-  synthesised with NumPy (a sine with two harmonics, an exponential envelope and a dotted-eighth delay),
-  written with the standard-library `wave` module, and the MIDI file is hand-rolled bytes. No audio libraries, no services.
-  Source: [`generators/sequencer/sequencer.py`](generators/sequencer/sequencer.py) ·
-  header: [`generators/waveform/waveform.py`](generators/waveform/waveform.py).
+  Every ingredient owns one layer of the scene. More of the same means more of its effect: one nightshade sends out
+  a couple of bats, seven send out a colony. The steam takes the colours of all seven, and the potion is named after the
+  two strongest. The moon is not up for a vote: it shows tonight's real phase, checked nightly.
 
-  The [live page](docs/index.html) rebuilds the same synth with the Web Audio API and reads the same `state.json`.
+  The jars are just issue titles, so you can write your own recipe of up to three: `brew: nightshade ember rune`.
 
-  The buttons are just issue titles, so you can write your own: `sequencer: 7=G4` puts a note on step 7,
-  `sequencer: C4 Eb4 rest G4` writes a phrase from the next free step, and `sequencer: 3=C4 9=rest` changes
-  several steps at once (up to eight notes per issue).
-  Source: [`generators/sequencer/sequencer.py`](generators/sequencer/sequencer.py) ·
-  header: [`generators/waveform/waveform.py`](generators/waveform/waveform.py).
+  GitHub does not play sound inside a README, so the music lives on the [live page](docs/index.html). There each
+  ingredient has its own note in C minor pentatonic, a scale without semitone clashes, which is why no recipe can sound wrong.
+
+  Source: [`brew.py`](generators/brew/brew.py) for the rules, [`banner.py`](generators/brew/banner.py) for the scene and
+  [`jars.py`](generators/brew/jars.py) for the shelf.
 </details>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
@@ -260,7 +240,7 @@ my keyboard and two feline QA engineers who sleep on it.
   <summary><sub>a few more things</sub></summary>
   <br>
 
-  - **Theme purist** — I cannot look at an unstyled Matplotlib plot. Nord on everything (yes, even here: the notes, leaves and icons are Nord, steeped in ink).
+  - **Theme purist** — I cannot look at an unstyled Matplotlib plot. Nord on everything (yes, even here: the potions, leaves and icons are Nord, steeped in ink).
   - **Live coding** — I would love to perform live-coded music more often. Encouragement and tips from fellow algoravers welcome.
   - **Teaching** — I learn fastest when I have to explain it; workshops are my favourite excuse.
   - **Most of the code here is me monkeying around 🐒** — experiments, courses, hobby projects. A glimpse into my exploration 🧪, not a testament to my day job 🦸.
@@ -353,24 +333,24 @@ I'm always up for learning something new, collaborating on odd projects or talki
 
   | piece | source | trigger |
   |---|---|---|
-  | header waveform | [`generators/waveform/waveform.py`](generators/waveform/waveform.py) | whenever the sequencer changes |
+  | banner | [`generators/brew/banner.py`](generators/brew/banner.py) | visitor issues, and nightly for the moon |
   | social buttons | [`generators/social.py`](generators/social.py) | manually: `python generators/social.py` |
   | commit tree | [`generators/garden/forest.py`](generators/garden/forest.py) · [`tree.py`](generators/garden/tree.py) · [`lsystem.py`](generators/garden/lsystem.py) · [`forest_floor.py`](generators/garden/forest_floor.py) | nightly history sync |
   | bookshelf and moon rule | [`generators/library/library.py`](generators/library/library.py) | manually: `python generators/library/library.py` |
-  | step-sequencer (SVG, WAV, MIDI) | [`generators/sequencer/sequencer.py`](generators/sequencer/sequencer.py) | visitor issues |
-  | live sequencer page | [`docs/index.html`](docs/index.html) | GitHub Pages, reads the sequencer state |
+  | ingredient jars and live-page files | [`generators/brew/brew.py`](generators/brew/brew.py) · [`jars.py`](generators/brew/jars.py) | manually: `python generators/brew/brew.py` |
+  | live brew page | [`docs/index.html`](docs/index.html) | GitHub Pages, reads the brew state |
   | toolbox | [`generators/toolbox/toolbox.py`](generators/toolbox/toolbox.py) | on push to its config |
   | metrics | [lowlighter/metrics](https://github.com/lowlighter/metrics) | daily |
   | glue | [`generators/playground.py`](generators/playground.py) · [`.github/workflows/`](.github/workflows) | — |
 
   Every SVG exists in a dark and a light variant, picked with `<picture>` and `prefers-color-scheme`.
-  The header and tree generators update their image URL versions whenever their SVGs change, avoiding stale caches.
+  The banner and tree generators update their image URL versions whenever their SVGs change, avoiding stale caches.
   Ink, parchment and copper are set in [`nord.py`](generators/nord.py); the serif, the ringed emblem and the moon maths
   in [`grimoire.py`](generators/grimoire.py). Book covers are the exception to the light and dark rule: a book is a book.
   When the social buttons' artwork changes, bump `EDITION` in `social.py` and the README paths to avoid stale image caches;
   older assets remain available for existing links.
   Fork it, change the owner in `forest.py` and `playground.py`, refresh the history, and customise
-  `toolbox.yaml`, `BOOKS` in `library.py` and the sequencer `state.json` for your own living README.
+  `toolbox.yaml`, `BOOKS` in `library.py` and the brew `state.json` for your own living README.
 </details>
 
 <p align="center"><sub>Created with 🫀 and 🧠 by Marie-Lynne Block · ©2026 · nothing on this page is a static image</sub></p>

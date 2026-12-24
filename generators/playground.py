@@ -1,11 +1,11 @@
 """Entry point for the playground workflow.
 
-Reads a sequencer issue request, re-renders the dependent assets, updates the
+Reads a brew issue request, re-renders the dependent assets, updates the
 README credit markers and writes the comment the workflow posts back on the issue.
 
 Usage:
     python generators/playground.py --event "$GITHUB_EVENT_PATH"
-    python generators/playground.py --title "sequencer: G4" --actor someone --number 12
+    python generators/playground.py --title "brew: stardust" --actor someone --number 12
     python generators/playground.py --render-only      # rebuild assets from cached state
     python generators/playground.py --refresh-history --render-only  # nightly history sync
 """
@@ -24,11 +24,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE / "garden"))
-sys.path.insert(0, str(HERE / "sequencer"))
-sys.path.insert(0, str(HERE / "waveform"))
+sys.path.insert(0, str(HERE / "brew"))
 
-import sequencer  # noqa: E402
-import waveform  # noqa: E402
+import banner  # noqa: E402
+import brew  # noqa: E402
 from generators.garden import forest  # noqa: E402
 from nord import REPO_ROOT  # noqa: E402
 
@@ -37,24 +36,22 @@ OWNER = "MarieLynneBlock"
 RATE_LIMIT = 10           # actions per user per 24 h
 RATE_WINDOW = 24 * 3600
 RATE_FILE = HERE / "ratelimit.json"
-MAX_PLACEMENTS = 8        # notes one visitor may place per issue (half the pattern)
 LIVE_URL = f"https://{OWNER.lower()}.github.io/{OWNER}/"
 
-TITLE_RE = re.compile(r"^\s*sequencer\s*:\s*(.+?)\s*$", re.IGNORECASE)
+TITLE_RE = re.compile(r"^\s*brew\s*:\s*(.+?)\s*$", re.IGNORECASE)
 
 
 class Refusal(Exception):
     """Raised when the request is valid syntax but not allowed."""
 
 
-def parse_title(title: str) -> tuple[str, str]:
+def parse_title(title: str) -> str:
     m = TITLE_RE.match(title or "")
     if not m:
         raise ValueError(
-            "I could not read that title. Use a sequencer button in the README — "
-            "titles look like `sequencer: G4` or `sequencer: 7=G4`."
+            "I could not read that title. Click a jar in the README — titles look like `brew: stardust`."
         )
-    return "sequencer", m.group(1)
+    return m.group(1)
 
 
 def check_rate_limit(actor: str, now: float) -> None:
@@ -63,7 +60,7 @@ def check_rate_limit(actor: str, now: float) -> None:
     if len(recent) >= RATE_LIMIT and actor != OWNER:
         raise Refusal(
             f"@{actor} has already made {RATE_LIMIT} changes in the last 24 hours — "
-            "thank you for the enthusiasm! Come back tomorrow and add another note. 🌙"
+            "thank you for the enthusiasm! Come back tomorrow and stir again. 🌙"
         )
     recent.append(now)
     data[actor] = recent
@@ -85,62 +82,54 @@ def handles(names: list[str]) -> str:
     return " · ".join(f'<a href="https://github.com/{n}">@{n}</a>' for n in names) if names else "<em>nobody yet — be the first!</em>"
 
 
-def refresh_readme(seq_state: dict) -> None:
+def refresh_readme(state: dict) -> None:
     g_credit = (
         f"<strong>{forest.summary(forest.load_history())}</strong><br>"
         "<sub>Grown from public commit history · refreshed nightly</sub>"
     )
     update_readme_marker("GARDEN:CREDITS", g_credit)
-    s_last = seq_state.get("last_action", {})
-    filled = sum(1 for s in seq_state["steps"] if s["pitch"])
-    s_credit = (
-        f"<strong>{filled}/{sequencer.STEPS} steps filled</strong> · next free step: {seq_state['cursor'] % sequencer.STEPS + 1} · "
-        f"{seq_state.get('notes_added', 0)} notes placed by visitors<br><sub>recent composers: {handles(seq_state.get('composers', []))}</sub>"
+    keys = brew.pot(state)
+    inside = " · ".join(
+        i.label.lower() + (f" ×{keys.count(i.key)}" if keys.count(i.key) > 1 else "")
+        for i in brew.INGREDIENTS if i.key in keys
     )
-    if s_last.get("actor"):
-        if s_last.get("verb") == "clear":
-            s_credit += f"<br><sub>latest: @{s_last['actor']} cleared the sequence — a blank canvas!</sub>"
-        elif s_last.get("count", 1) > 1:
-            where = ", ".join(str(i + 1) for i in s_last.get("steps", []))
-            s_credit += f"<br><sub>latest: @{s_last['actor']} placed {s_last['count']} notes on steps {where}</sub>"
-        else:
-            s_credit += f"<br><sub>latest: @{s_last['actor']} placed {s_last['verb']} on step {s_last.get('step', 0) + 1}</sub>"
-    update_readme_marker("SEQUENCER:CREDITS", s_credit)
+    b_credit = (
+        f"<strong>Now brewing: {brew.potion_name(keys)}</strong><br><sub>in the pot: {inside}</sub>"
+        f"<br><sub>recent brewers: {handles(state.get('brewers', []))}</sub>"
+    )
+    last = state.get("last")
+    if last:
+        b_credit += f"<br><sub>latest: @{last['by']} added {brew.describe(last['ingredients'])}</sub>"
+    update_readme_marker("BREW:CREDITS", b_credit)
 
 
-def render_everything(seq_state: dict) -> None:
+def render_everything(state: dict) -> None:
     forest.render_all()
-    sequencer.render_all(seq_state)
-    sequencer.save_state(seq_state)
-    waveform.render_all()
-    refresh_readme(seq_state)
+    brew.render_all(state)
+    brew.save_state(state)
+    refresh_readme(state)
 
 
 def run(title: str, actor: str, number: int | None, now: float) -> str:
-    seq_state = sequencer.load_state()
-    _, verb = parse_title(title)
-    verb_l = verb.lower()
-
-    if verb_l == "clear":
-        if actor != OWNER:
-            raise Refusal("Only the owner can clear the sequence — but you can overwrite steps one note at a time. 🎹")
-    elif len(sequencer.parse_request(verb)) > MAX_PLACEMENTS and actor != OWNER:
+    state = brew.load_state()
+    keys = brew.parse_request(parse_title(title))
+    if len(keys) > brew.MAX_PER_ISSUE and actor != OWNER:
         raise Refusal(
-            f"That is more than {MAX_PLACEMENTS} notes in one go — leave some steps for the next composer. "
-            "Trim the phrase and try again. 🎹"
+            f"That is more than {brew.MAX_PER_ISSUE} ingredients in one go — the cauldron would boil over. "
+            "Pick your favourites and try again. 🫧"
         )
     check_rate_limit(actor, now)
-    message = sequencer.apply_verb(seq_state, verb if verb_l != "clear" else "clear", actor)
-    render_everything(seq_state)
+    added = brew.add(state, keys, actor)
+    render_everything(state)
     stamp = number or int(now)
+    effects = ", ".join(dict.fromkeys(brew.BY_KEY[k].effect for k in keys))
     return (
-        f"🎛️ Thank you, @{actor}! You {message}.\n\n"
-        f"![sequencer](https://raw.githubusercontent.com/{OWNER}/{OWNER}/master/assets/sequencer/sequencer-dark.svg?v={stamp})\n\n"
-        f"▶ [Play the new loop live]({LIVE_URL}) · "
-        f"⬇ [WAV](https://github.com/{OWNER}/{OWNER}/raw/master/assets/sequencer/sequence.wav) · "
-        f"⬇ [MIDI](https://github.com/{OWNER}/{OWNER}/raw/master/assets/sequencer/sequence.mid)\n\n"
-        "_The header waveform at the top of the README is rendered from this very audio, so you just changed that too. "
-        "Closing this issue — it did its job._"
+        f"🫧 Thank you, @{actor}! You added {added} ({effects}). "
+        f"The cauldron now holds a **{brew.potion_name(brew.pot(state))}**.\n\n"
+        f"![the banner, freshly brewed](https://raw.githubusercontent.com/{OWNER}/{OWNER}/master/assets/header/brew-dark.svg?v={stamp})\n\n"
+        f"That is the banner on [the profile](https://github.com/{OWNER}) now; give GitHub a minute to fetch it. "
+        f"You can also [hear your brew]({LIVE_URL}).\n\n"
+        "_Closing this issue — it did its job._"
     )
 
 
@@ -159,7 +148,7 @@ def main() -> int:
     if args.refresh_history:
         forest.refresh_history()
     if args.render_only:
-        render_everything(sequencer.load_state())
+        render_everything(brew.load_state())
         gh_out = os.environ.get("GITHUB_OUTPUT")
         if gh_out:
             with open(gh_out, "a", encoding="utf-8") as f:

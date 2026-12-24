@@ -460,7 +460,7 @@ class ForestTests(unittest.TestCase):
                 self.assertTrue(all(path.exists() for path in paths))
                 self.assertEqual(lsystem.render(THEMES[0]), paths[0].read_text())
                 with patch.object(playground, "update_readme_marker") as marker:
-                    playground.refresh_readme(playground.sequencer.load_state())
+                    playground.refresh_readme(playground.brew.load_state())
                 credit = marker.call_args_list[0].args[1]
                 self.assertIn("17 public commit contributions", credit)
                 self.assertIn("refreshed nightly", credit)
@@ -468,9 +468,9 @@ class ForestTests(unittest.TestCase):
                 self.assertNotIn("gardener", credit)
 
     def test_garden_action_titles_are_not_accepted(self):
-        with self.assertRaisesRegex(ValueError, "sequencer button"):
+        with self.assertRaisesRegex(ValueError, "Click a jar"):
             playground.parse_title("garden: grow")
-        self.assertEqual(playground.parse_title("sequencer: G4"), ("sequencer", "G4"))
+        self.assertEqual(playground.parse_title("brew: stardust"), "stardust")
 
     def test_render_only_reports_success_for_nightly_workflow(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -485,14 +485,14 @@ class ForestTests(unittest.TestCase):
 
     def test_nightly_refresh_rebuilds_tree_and_readme_from_history(self):
         history, _ = self.collect_fixture()
-        state = {"steps": [{"pitch": None} for _ in range(playground.sequencer.STEPS)], "cursor": 0}
+        state = {"pot": [], "moon": 0}
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             readme, cache, output = root / "README.md", root / "history.json", root / "github-output"
             readme.write_text(
                 GARDEN_README
                 + "\n<!-- GARDEN:CREDITS:START -->old<!-- GARDEN:CREDITS:END -->"
-                + "\n<!-- SEQUENCER:CREDITS:START -->old<!-- SEQUENCER:CREDITS:END -->",
+                + "\n<!-- BREW:CREDITS:START -->old<!-- BREW:CREDITS:END -->",
                 encoding="utf-8",
             )
             stem = root / "garden"
@@ -504,10 +504,9 @@ class ForestTests(unittest.TestCase):
                 patch.object(forest, "OUT_STEM", stem),
                 patch.object(forest, "README_PATH", readme),
                 patch.object(playground, "README", readme),
-                patch.object(playground.sequencer, "load_state", return_value=state),
-                patch.object(playground.sequencer, "render_all"),
-                patch.object(playground.sequencer, "save_state"),
-                patch.object(playground.waveform, "render_all"),
+                patch.object(playground.brew, "load_state", return_value=state),
+                patch.object(playground.brew, "render_all"),
+                patch.object(playground.brew, "save_state"),
             ):
                 self.assertEqual(playground.main(), 0)
                 collect.assert_called_once_with()
@@ -518,7 +517,7 @@ class ForestTests(unittest.TestCase):
                 self.assert_garden_versions(updated, stem)
                 self.assertEqual(output.read_text(), "status=ok\n")
 
-    def test_sequencer_issue_does_not_change_tree_history_or_rendering(self):
+    def test_brew_issue_does_not_change_tree_history_or_rendering(self):
         history, _ = self.collect_fixture()
         snapshot = copy.deepcopy(history)
         with tempfile.TemporaryDirectory() as directory:
@@ -530,13 +529,12 @@ class ForestTests(unittest.TestCase):
                 patch.object(forest, "OUT_STEM", Path(directory) / "garden"),
                 patch.object(forest, "README_PATH", readme),
                 patch.object(playground, "check_rate_limit"),
-                patch.object(playground.sequencer, "render_all"),
-                patch.object(playground.sequencer, "save_state"),
-                patch.object(playground.waveform, "render_all"),
+                patch.object(playground.brew, "render_all"),
+                patch.object(playground.brew, "save_state"),
                 patch.object(playground, "update_readme_marker"),
             ):
-                comment = playground.run("sequencer: G4", "visitor", 7, 1000)
-                self.assertIn("sequencer", comment)
+                comment = playground.run("brew: stardust", "visitor", 7, 1000)
+                self.assertIn("stardust", comment)
                 self.assertTrue((Path(directory) / "garden-dark.svg").exists())
                 refresh.assert_not_called()
                 self.assertEqual(
