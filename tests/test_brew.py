@@ -11,7 +11,7 @@ import banner
 import brew
 import cauldron
 import jars
-from nord import THEMES
+from nord import THEMES, contrast
 
 
 def state_with(*keys: str) -> dict:
@@ -98,7 +98,7 @@ class DrawingTests(unittest.TestCase):
         for theme in THEMES:
             for item in brew.INGREDIENTS:
                 with self.subTest(theme=theme.name, ingredient=item.key):
-                    self.assertGreaterEqual(banner.contrast(banner.accent(item.key, theme), theme.bg), 4.5)
+                    self.assertGreaterEqual(contrast(banner.accent(item.key, theme), theme.bg), 4.5)
 
 
 class ReadmeTests(unittest.TestCase):
