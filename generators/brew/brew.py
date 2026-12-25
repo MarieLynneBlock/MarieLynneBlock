@@ -1,7 +1,7 @@
 """The visitor brew: what is in the pot, and what it does to the banner.
 
 The pot holds seven ingredients. A new one goes in on top and the oldest boils
-off, so every visitor changes the scene and nobody has to clean the cauldron.
+off, so every visitor changes the potion and nobody has to clean the cauldron.
 
 A request is one to three ingredient names separated by spaces or commas:
     stardust
@@ -35,21 +35,21 @@ MAX_PER_ISSUE = 3
 class Ingredient:
     key: str
     label: str
-    effect: str   # what it adds to the banner, shown on the jar
+    effect: str   # the colour it gives the banner, shown on the jar
     colour: str
     adjective: str  # used when it is the runner-up in the pot
     essence: str    # used when it dominates the pot
 
 
 INGREDIENTS = (
-    Ingredient("stardust", "Stardust", "more stars", NORD13, "Glittering", "Fallen Stars"),
-    Ingredient("moonwater", "Moonwater", "low mist", NORD8, "Moonlit", "Still Waters"),
-    Ingredient("nightshade", "Nightshade", "bats", NORD15, "Midnight", "Velvet Wings"),
-    Ingredient("ember", "Ember", "sparks and fire", NORD12, "Smouldering", "Dragon's Breath"),
-    Ingredient("toadstool", "Toadstool", "toadstools", NORD11, "Bewildering", "Little Red Hats"),
-    Ingredient("fern", "Fern", "undergrowth", NORD14, "Whispering", "the Old Forest"),
-    Ingredient("whisker", "Cat's whisker", "watching eyes", NORD9, "Nine-Lived", "Curious Cats"),
-    Ingredient("rune", "Rune", "floating glyphs", NORD7, "Recursive", "Unspoken Code"),
+    Ingredient("stardust", "Stardust", "starlight gold", NORD13, "Glittering", "Fallen Stars"),
+    Ingredient("moonwater", "Moonwater", "icy blue", NORD8, "Moonlit", "Still Waters"),
+    Ingredient("nightshade", "Nightshade", "dusky violet", NORD15, "Midnight", "Velvet Wings"),
+    Ingredient("ember", "Ember", "ember orange", NORD12, "Smouldering", "Dragon's Breath"),
+    Ingredient("toadstool", "Toadstool", "toadstool red", NORD11, "Bewildering", "Little Red Hats"),
+    Ingredient("fern", "Fern", "moss green", NORD14, "Whispering", "the Old Forest"),
+    Ingredient("whisker", "Cat's whisker", "twilight blue", NORD9, "Nine-Lived", "Curious Cats"),
+    Ingredient("rune", "Rune", "runic teal", NORD7, "Recursive", "Unspoken Code"),
 )
 BY_KEY = {i.key: i for i in INGREDIENTS}
 # Indexed by the number of different ingredients in the pot.
@@ -75,13 +75,18 @@ def counts(keys: list[str]) -> dict[str, int]:
     return {i.key: keys.count(i.key) for i in INGREDIENTS}
 
 
+def ranked(keys: list[str]) -> list[str]:
+    """Different ingredients, strongest first; ties go to the newest."""
+    return sorted(set(keys), key=lambda k: (-keys.count(k), keys[::-1].index(k)))
+
+
 def potion_name(keys: list[str]) -> str:
-    """Name the brew after its two strongest ingredients; ties go to the newest."""
-    ranked = sorted(set(keys), key=lambda k: (-keys.count(k), keys[::-1].index(k)))
-    if not ranked:
+    """Name the brew after its two strongest ingredients."""
+    top = ranked(keys)
+    if not top:
         return "Plain Water"
-    name = f"{VESSELS[len(ranked)]} of {BY_KEY[ranked[0]].essence}"
-    return f"{BY_KEY[ranked[1]].adjective} {name}" if len(ranked) > 1 else name
+    name = f"{VESSELS[len(top)]} of {BY_KEY[top[0]].essence}"
+    return f"{BY_KEY[top[1]].adjective} {name}" if len(top) > 1 else name
 
 
 def moon_index(now: datetime | None = None) -> int:
@@ -119,11 +124,14 @@ def describe(keys: list[str]) -> str:
 
 def page_data() -> str:
     """Everything the live page needs to know, so the rules live only here."""
+    from banner import accent
+    from nord import THEMES
+
     return json.dumps({
         "potSize": POT_SIZE,
         "maxPerIssue": MAX_PER_ISSUE,
         "vessels": VESSELS,
-        "ingredients": [vars(i) for i in INGREDIENTS],
+        "ingredients": [{**vars(i), "accent": {t.name: accent(i.key, t) for t in THEMES}} for i in INGREDIENTS],
     }, indent=1, ensure_ascii=False) + "\n"
 
 

@@ -1,14 +1,14 @@
 <a href="https://themunchkinalgorithm.world">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=db13000a02d12d1d">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=04b5c90beb54787d">
-    <img alt="Marie-Lynne Block. A flask simmers beside the name, its potion and steam coloured by the ingredients visitors added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=db13000a02d12d1d" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=acecc066c46e5c0c">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=bc89999d0a9be061">
+    <img alt="Marie-Lynne Block. A flask simmers beside the name, its colour set by the last ingredient a visitor added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=acecc066c46e5c0c" width="100%">
   </picture>
 </a>
 
 <p align="center">
   <sub>
-    ↑ That potion is really brewing. Its colours, and every small thing around my name, come from <a href="#iii-carmen">the cauldron further down</a>. Add something and watch it change.
+    ↑ That potion is really brewing. Its colour comes from <a href="#iii-carmen">the cauldron further down</a>. Add something and watch it change.
   </sub>
 </p>
 
@@ -154,7 +154,7 @@ above it shows the phase it really had that night. The cats are supervising.
 *Latin for a song, and also for a spell*
 
 This cauldron holds **seven ingredients**. Pick a jar, submit the issue it opens, and about a minute
-later your ingredient shows up in the banner at the top of this page. The oldest one boils off to make room, so the brew is never finished.
+later your ingredient colours the flask at the top of this page. The oldest one boils off to make room, so the brew is never finished.
 
 <p align="center">
   <picture>
@@ -165,14 +165,14 @@ later your ingredient shows up in the banner at the top of this page. The oldest
 </p>
 
 <p align="center">
-  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20stardust&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/stardust-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/stardust-light.svg"><img src="./assets/brew/stardust-dark.svg" alt="Add stardust: more stars" width="23%"></picture></a>
-  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20moonwater&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/moonwater-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/moonwater-light.svg"><img src="./assets/brew/moonwater-dark.svg" alt="Add moonwater: low mist" width="23%"></picture></a>
-  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20nightshade&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/nightshade-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/nightshade-light.svg"><img src="./assets/brew/nightshade-dark.svg" alt="Add nightshade: bats" width="23%"></picture></a>
-  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20ember&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/ember-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/ember-light.svg"><img src="./assets/brew/ember-dark.svg" alt="Add ember: sparks and fire" width="23%"></picture></a>
-  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20toadstool&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/toadstool-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/toadstool-light.svg"><img src="./assets/brew/toadstool-dark.svg" alt="Add toadstool: toadstools" width="23%"></picture></a>
-  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20fern&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/fern-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/fern-light.svg"><img src="./assets/brew/fern-dark.svg" alt="Add fern: undergrowth" width="23%"></picture></a>
-  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20whisker&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/whisker-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/whisker-light.svg"><img src="./assets/brew/whisker-dark.svg" alt="Add cat's whisker: watching eyes" width="23%"></picture></a>
-  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20rune&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/rune-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/rune-light.svg"><img src="./assets/brew/rune-dark.svg" alt="Add rune: floating glyphs" width="23%"></picture></a>
+  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20stardust&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/stardust-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/stardust-light.svg"><img src="./assets/brew/stardust-dark.svg" alt="Add stardust: starlight gold" width="23%"></picture></a>
+  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20moonwater&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/moonwater-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/moonwater-light.svg"><img src="./assets/brew/moonwater-dark.svg" alt="Add moonwater: icy blue" width="23%"></picture></a>
+  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20nightshade&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/nightshade-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/nightshade-light.svg"><img src="./assets/brew/nightshade-dark.svg" alt="Add nightshade: dusky violet" width="23%"></picture></a>
+  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20ember&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/ember-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/ember-light.svg"><img src="./assets/brew/ember-dark.svg" alt="Add ember: ember orange" width="23%"></picture></a>
+  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20toadstool&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/toadstool-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/toadstool-light.svg"><img src="./assets/brew/toadstool-dark.svg" alt="Add toadstool: toadstool red" width="23%"></picture></a>
+  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20fern&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/fern-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/fern-light.svg"><img src="./assets/brew/fern-dark.svg" alt="Add fern: moss green" width="23%"></picture></a>
+  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20whisker&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/whisker-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/whisker-light.svg"><img src="./assets/brew/whisker-dark.svg" alt="Add cat's whisker: twilight blue" width="23%"></picture></a>
+  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20rune&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/rune-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/rune-light.svg"><img src="./assets/brew/rune-dark.svg" alt="Add rune: runic teal" width="23%"></picture></a>
 </p>
 
 <p align="center">
@@ -190,9 +190,9 @@ later your ingredient shows up in the banner at the top of this page. The oldest
   <summary><sub>what is in this potion?</sub></summary>
   <br>
 
-  Every ingredient owns one layer of the scene. More of the same means more of its effect: one nightshade sends out
-  a couple of bats, seven send out a colony. The steam takes the colours of all seven, and the potion is named after the
-  two strongest. The moon is not up for a vote: it shows tonight's real phase, checked nightly.
+  Every ingredient has its own colour, and the newest one sets the accent of the whole banner: the potion, its vapour and
+  my last name. The cauldron shows all seven, and the potion is named after the two strongest. The moon is not up for a
+  vote: it shows tonight's real phase, checked nightly.
 
   The jars are just issue titles, so you can write your own recipe of up to three: `brew: nightshade ember rune`.
 

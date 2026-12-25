@@ -18,8 +18,9 @@ def state_with(*keys: str) -> dict:
     return {"pot": [{"ingredient": k, "by": "someone"} for k in keys], "added": 0, "brewers": [], "last": {}, "moon": 4}
 
 
-def ranks(svg: str, key: str) -> list[str]:
-    return re.findall(rf'data-ingredient="{key}" data-rank="(\d)"', svg)
+def without_colours(svg: str) -> str:
+    """The drawing itself, minus the potion's name and colour."""
+    return re.sub(r'aria-label="[^"]*"|<title>.*?</title>|--accent:#\w+', "", svg)
 
 
 class RulesTests(unittest.TestCase):
@@ -53,17 +54,16 @@ class RulesTests(unittest.TestCase):
 
 
 class DrawingTests(unittest.TestCase):
-    def test_each_ingredient_changes_the_banner_and_more_of_it_adds_to_it(self):
-        for item in brew.INGREDIENTS:
-            with self.subTest(ingredient=item.key):
-                one = banner.render(state_with(item.key), THEMES[0])
-                three = banner.render(state_with(*[item.key] * 3), THEMES[0])
-                self.assertEqual(ranks(one, item.key), ["1"])
-                self.assertEqual(ranks(three, item.key), ["1", "2", "3"])
-                drawings = [banner.layers({**banner.AT_FLASK, **banner.SKY, **banner.ON_LINE},
-                                          brew.counts([item.key] * n), THEMES[0]) for n in range(brew.POT_SIZE + 1)]
-                sizes = [len(d) for d in drawings]
-                self.assertEqual(sizes, sorted(set(sizes)))
+    def test_brew_changes_only_the_accent_of_the_banner(self):
+        for theme in THEMES:
+            svgs = [banner.render(state_with(i.key), theme) for i in brew.INGREDIENTS]
+            self.assertEqual(len({without_colours(svg) for svg in svgs}), 1)
+            self.assertEqual(len({re.search(r"--accent:[^\"]*", svg).group() for svg in svgs}), len(svgs))
+
+    def test_newest_ingredient_sets_the_accent(self):
+        for theme in THEMES:
+            svg = banner.render(state_with("ember", "ember", "fern"), theme)
+            self.assertIn(f'--accent:{banner.accent("fern", theme)}"', svg)
 
     def test_any_pot_is_valid_svg_and_respects_reduced_motion(self):
         for theme in THEMES:
@@ -72,14 +72,10 @@ class DrawingTests(unittest.TestCase):
                     ET.fromstring(svg)
                     self.assertIn("prefers-reduced-motion", svg)
 
-    def test_preview_draws_the_same_layers_as_the_banner(self):
+    def test_preview_has_the_accent_and_every_moon(self):
         for theme in THEMES:
             preview = banner.render_preview(theme)
-            for item in brew.INGREDIENTS:
-                self.assertEqual(len(ranks(preview, item.key)), brew.POT_SIZE)
-            svg = banner.render(state_with("rune", "ember", "ember"), theme)
-            for layer in re.findall(r'<g data-ingredient=.*?(?=<g data-ingredient=|</g></g>)', svg):
-                self.assertIn(layer, preview)
+            self.assertIn("--accent:", preview)
             self.assertEqual(preview.count("data-moon="), 8)
 
     def test_published_files_are_current(self):
@@ -98,15 +94,11 @@ class DrawingTests(unittest.TestCase):
         self.assertEqual(brew.PAGE_DATA.read_text(encoding="utf-8"), brew.page_data())
 
 
-    def test_pop_colour_is_readable(self):
-        def luminance(colour):
-            channels = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-            channels = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in channels]
-            return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2]
-
+    def test_accents_are_readable(self):
         for theme in THEMES:
-            high, low = sorted((luminance(banner.POP[theme.name]), luminance(theme.bg)), reverse=True)
-            self.assertGreaterEqual((high + .05) / (low + .05), 4.5)
+            for item in brew.INGREDIENTS:
+                with self.subTest(theme=theme.name, ingredient=item.key):
+                    self.assertGreaterEqual(banner.contrast(banner.accent(item.key, theme), theme.bg), 4.5)
 
 
 class ReadmeTests(unittest.TestCase):
@@ -140,7 +132,7 @@ class RequestTests(unittest.TestCase):
 
     def test_visitor_is_told_what_changed(self):
         comment, state = self.run_request("brew: nightshade", "visitor")
-        self.assertIn("nightshade (bats)", comment)
+        self.assertIn("nightshade (dusky violet)", comment)
         self.assertIn(brew.potion_name(["fern", "nightshade"]), comment)
         self.assertEqual(state["last"], {"by": "visitor", "ingredients": ["nightshade"]})
         json.dumps(state)
