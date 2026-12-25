@@ -1,13 +1,12 @@
-"""The banner: a ringed flask beside the name, with steam and small details from the pot.
+"""The banner: a ringed alchemy flask beside the name.
 
-Each ingredient owns one layer with POT_SIZE ranks; one more in the pot reveals one
-more rank. Positions never depend on the pot, so the live page can load the preview
-(every rank drawn) and simply hide what has not been brewed yet.
+The composition never changes. A brew only sets the one accent colour, through
+a CSS variable that the live page sets as well.
 """
 
 from __future__ import annotations
 
-import random
+import colorsys
 import re
 import sys
 from dataclasses import replace
@@ -20,7 +19,7 @@ sys.path.insert(0, str(HERE.parent))
 import brew  # noqa: E402
 import grimoire  # noqa: E402
 from nord import (  # noqa: E402
-    ASSETS, NORD11, NORD12, NORD13, REPO_ROOT, Theme, esc, svg_open, text, update_readme_asset_links,
+    ASSETS, REPO_ROOT, Theme, esc, svg_open, text, update_readme_asset_links,
 )
 
 OUT_STEM = ASSETS / "header" / "brew"
@@ -30,14 +29,12 @@ LINK_RE = re.compile(r"assets/header/brew-(?:dark|light)\.svg(?:[?#][^\"'<>\s]*)
 
 WIDTH, HEIGHT = 1200, 300
 EMBLEM_X, EMBLEM_Y, EMBLEM_R = 154, 150, 108
-LINE_Y = 250                     # the hairline small things stand on
-MOUTH_Y = EMBLEM_Y - 56           # the flask is drawn around the centre of the ring
-FLAME_Y = 80                     # below that centre
-# One pop colour, from the violet light in the profile photo; deeper on parchment to stay readable.
-POP = {"dark": "#D07BEB", "light": "#8A22A8"}
+FLASK_Y, FLASK_SCALE = 14, .88     # sits low in the ring, leaving room for the vapour
+MOUTH_Y = FLASK_Y - 66 * FLASK_SCALE   # relative to the centre of the ring
+ACCENT = "var(--accent)"   # the single colour of the banner, set by the newest ingredient
 FIRST, LAST = "Marie-Lynne", "Block"
 NAME = f"{FIRST} {LAST}"
-TEXT_X = 296
+TEXT_X = 312
 TAGLINES = [
     "AI Expert · Technology Coach",
     "Music Technologist",
@@ -46,30 +43,17 @@ TAGLINES = [
     "Humanising the AI era, one commit at a time",
 ]
 TAGLINE_S = 4
-GLYPHS = ("λ", "{ }", "ᚱ", "</>", "ᛗ", ";", "ᛒ", "∞", "ᛉ", "&&", "ᚨ", "π", "ᛟ", "01")
-RANKS = range(1, brew.POT_SIZE + 1)
+# Fixed stars in the quiet right-hand side: x, y, radius.
+STARS = ((1034, 222, 6), (1084, 148, 10), (1136, 206, 5))
 
 CSS = (
-    "@keyframes sway{from{transform:rotate(-.7deg)}to{transform:rotate(.9deg)}}"
-    f".sway{{animation:sway 9s ease-in-out infinite alternate;transform-origin:{EMBLEM_X}px {MOUTH_Y}px}}"
+    "@keyframes puff{0%{transform:translate(0,8px) scale(.38);opacity:0}20%{opacity:.7}60%{opacity:.4}"
+    "100%{transform:translate(var(--x),-80px) scale(1.3);opacity:0}}"
+    ".puff{opacity:0;animation:puff 9s linear infinite}"
+    "@keyframes escape{0%{transform:translateY(10px);opacity:0}15%{opacity:.9}50%{transform:translate(var(--x),-24px)}"
+    "88%{transform:translate(calc(var(--x)*-.4),-50px);opacity:.8}100%{transform:translate(calc(var(--x)*-.4),-54px) scale(1.9);opacity:0}}"
+    ".escape{opacity:0;animation:escape 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}"
     "@keyframes twinkle{50%{opacity:.25}}.twinkle{animation:twinkle 4s ease-in-out infinite}"
-    "@keyframes shoot{0%,88%{transform:none;opacity:0}90%{opacity:1}97%,100%{transform:translate(-190px,62px);opacity:0}}"
-    ".shoot{opacity:0;animation:shoot 13s linear infinite}"
-    "@keyframes drift{from{transform:translateX(-34px)}to{transform:translateX(34px)}}"
-    ".drift{animation:drift 14s ease-in-out infinite alternate}"
-    "@keyframes fly{0%,100%{transform:none}25%{transform:translate(-46px,-16px)}50%{transform:translate(-84px,6px)}"
-    "75%{transform:translate(-32px,18px)}}.fly{animation:fly 15s ease-in-out infinite}"
-    "@keyframes flap{50%{transform:scaleY(.35)}}.flap{animation:flap .42s ease-in-out infinite}"
-    "@keyframes spark{0%{transform:none;opacity:0}12%{opacity:1}100%{transform:translate(var(--dx),-100px);opacity:0}}"
-    ".spark{animation:spark 4s ease-out infinite}"
-    "@keyframes flame{50%{transform:scaleY(.7)}}"
-    ".flame{animation:flame 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}"
-    "@keyframes blink{0%,44%,48%,100%{transform:none}46%{transform:scaleY(.06)}}"
-    ".blink{animation:blink 7s linear infinite;transform-box:fill-box;transform-origin:center}"
-    "@keyframes bob{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}"
-    ".bob{animation:bob 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}"
-    "@keyframes rise{0%{transform:translateY(26px);opacity:0}25%,70%{opacity:.95}100%{transform:translateY(-34px);opacity:0}}"
-    ".rise{animation:rise 9s ease-in-out infinite}"
     "@keyframes slide{to{transform:translateX(40px)}}.liquid{animation:slide 3.2s linear infinite}"
     "@keyframes bubble{0%{transform:none;opacity:0}15%{opacity:1}55%{transform:translate(var(--x),-62px)}85%{opacity:.9}"
     "100%{transform:translate(var(--x),-104px);opacity:0}}.bubble{animation:bubble 4.6s ease-in infinite}"
@@ -79,143 +63,8 @@ CSS = (
 )
 
 
-def delay(rng: random.Random, longest: float) -> str:
-    """A negative delay, so everything is already moving when the image loads."""
-    return f'style="animation-delay:-{rng.uniform(0, longest):.1f}s"'
-
-
-# ----------------------------------------------------------------------------- ingredient layers
-# Each returns the markup one more helping adds. `n` runs from 1 to POT_SIZE.
-
-def stardust(n: int, rng: random.Random, theme: Theme) -> str:
-    parts = []
-    for i in range(4):
-        x, y, r = rng.uniform(300, WIDTH - 20), rng.uniform(14, 92), rng.uniform(3.5, 9 if i < 1 else 5.5)
-        parts.append(
-            f'<path class="twinkle" {delay(rng, 4)} d="M{x:.0f} {y - r:.1f}q0 {r:.1f} {r:.1f} {r:.1f}q-{r:.1f} 0 -{r:.1f} {r:.1f}'
-            f'q0 -{r:.1f} -{r:.1f} -{r:.1f}q{r:.1f} 0 {r:.1f} -{r:.1f}Z"/>'
-        )
-    if n % 2 == 0:
-        x, y = rng.uniform(560, 1000), rng.uniform(16, 40)
-        parts.append(
-            f'<path class="shoot" {delay(rng, 13)} d="M{x:.0f} {y:.0f}l70 -23" fill="none" '
-            'stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
-        )
-    return "".join(parts)
-
-
-def moonwater(n: int, rng: random.Random, theme: Theme) -> str:
-    return "".join(
-        f'<ellipse class="drift" {delay(rng, 28)} cx="{rng.uniform(420, WIDTH - 120):.0f}" cy="{rng.uniform(LINE_Y - 8, LINE_Y + 4):.0f}" '
-        f'rx="{rng.uniform(110, 200):.0f}" ry="{rng.uniform(5, 10):.0f}" fill="url(#mist)"/>'
-        for _ in range(3)
-    )
-
-
 BAT = ("M0 -3L2 -6L3 -2Q10 -11 24 -8Q18 -4 18 3Q12 -1 9 4Q5 1 0 7"
-       "Q-5 1 -9 4Q-12 -1 -18 3Q-18 -4 -24 -8Q-10 -11 -3 -2L-2 -6Z")
-
-
-def nightshade(n: int, rng: random.Random, theme: Theme) -> str:
-    parts = []
-    for lo, hi in ((930, 1050), (1050, 1170)):
-        x, y = rng.uniform(lo, hi), rng.uniform(104, 206)
-        parts.append(
-            f'<g transform="translate({x:.0f} {y:.0f}) scale({rng.uniform(.5, .95):.2f})">'
-            f'<g class="fly" {delay(rng, 15)}><path class="flap" {delay(rng, .4)} d="{BAT}"/></g></g>'
-        )
-    return "".join(parts)
-
-
-def ember(n: int, rng: random.Random, theme: Theme) -> str:
-    side = 1 if n % 2 else -1
-    x, h = side * (n // 2) * 9, 24 - n * 1.5
-    flame = (
-        f'<path class="flame" {delay(rng, 1)} fill="{(NORD11, NORD12, NORD13)[n % 3]}" '
-        f'd="M{x} {FLAME_Y}q-7 -7 0 -{h:g}q7 {h - 7:g} 0 {h:g}Z"/>'
-    )
-    sparks = "".join(
-        f'<circle class="spark" cx="{s * rng.uniform(38, 58):.0f}" cy="{rng.uniform(44, 62):.0f}" '
-        f'r="{rng.uniform(1.2, 2.2):.1f}" style="--dx:{s * rng.uniform(4, 24):.0f}px;animation-delay:-{rng.uniform(0, 4):.1f}s"/>'
-        for s in (-1, 1)
-    )
-    return flame + sparks
-
-
-def toadstool(n: int, rng: random.Random, theme: Theme) -> str:
-    parts = []
-    for slot in (n - 1, n + 6):
-        x, s = 330 + slot * 5 % 14 * 60 + rng.uniform(-3, 3), rng.uniform(.5, .85)
-        parts.append(
-            f'<g transform="translate({x:.0f} {LINE_Y}) scale({s:.2f})">'
-            f'<path d="M-4 0Q-2 -10 -4 -17H4Q2 -10 4 0Z" fill="{theme.text if theme.name == "dark" else theme.muted}"/>'
-            f'<path d="M-15 -15Q-13 -32 0 -32T15 -15Q0 -10 -15 -15Z"/>'
-            f'<g fill="{cream(theme)}"><circle cx="-6" cy="-20" r="2.4"/><circle cx="3" cy="-26" r="2"/>'
-            '<circle cx="8" cy="-18" r="1.8"/></g></g>'
-        )
-    return "".join(parts)
-
-
-def fern(n: int, rng: random.Random, theme: Theme) -> str:
-    parts = []
-    for slot in (n - 1, n + 6):
-        x = 350 + slot * 5 % 14 * 60 + rng.uniform(-3, 3)
-        fronds = []
-        for lean in (-1, -.35, .4, 1):
-            height, reach = rng.uniform(16, 27), lean * rng.uniform(7, 11)
-            fronds.append(f"M0 0Q{reach * .2:.1f} {-height * .7:.1f} {reach:.1f} {-height:.1f}")
-            for t in (.35, .5, .65, .8):
-                px = 2 * t * (1 - t) * reach * .2 + t * t * reach
-                py = -(2 * t * (1 - t) * height * .7 + t * t * height)
-                size = 6 * (1.1 - t)
-                fronds.append(f"M{px:.1f} {py:.1f}l{size:.1f} {-size * .5:.1f}M{px:.1f} {py:.1f}l{-size:.1f} {-size * .5:.1f}")
-        parts.append(
-            f'<g transform="translate({x:.0f} {LINE_Y})"><path class="bob" {delay(rng, 8)} '
-            f'd="{"".join(fronds)}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></g>'
-        )
-    return "".join(parts)
-
-
-def whisker(n: int, rng: random.Random, theme: Theme) -> str:
-    parts = []
-    for slot in (n - 1, n + 6):
-        x, y, s = 373 + slot * 5 % 14 * 60 + rng.uniform(-2, 2), LINE_Y - 9, rng.uniform(.75, 1.05)
-        eyes = "".join(
-            f'<path d="M{e - 6} 0Q{e} -7 {e + 6} 0Q{e} 6 {e - 6} 0Z"/>'
-            f'<ellipse cx="{e}" cy="-.4" rx="1.3" ry="3.2" fill="{theme.bg}"/>' for e in (-9, 9)
-        )
-        parts.append(f'<g transform="translate({x:.0f} {y:.0f}) scale({s:.2f})"><g class="blink" {delay(rng, 7)}>{eyes}</g></g>')
-    return "".join(parts)
-
-
-def rune(n: int, rng: random.Random, theme: Theme) -> str:
-    parts = []
-    for i in (n - 1, n + 6):
-        x, y = 965 + (i * 5 % 14) * 15, rng.uniform(112, 208)
-        parts.append(
-            f'<text class="rise" {delay(rng, 9)} x="{x:.0f}" y="{y:.0f}" font-size="{rng.uniform(15, 22):.0f}" '
-            f'font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">{esc(GLYPHS[i])}</text>'
-        )
-    return "".join(parts)
-
-
-# Back to front.
-AT_FLASK = {"ember": ember}   # relative to the centre of the ring
-SKY = {"stardust": stardust, "nightshade": nightshade, "rune": rune}
-ON_LINE = {"whisker": whisker, "fern": fern, "toadstool": toadstool, "moonwater": moonwater}
-
-
-def layers(group: dict, amounts: dict[str, int], theme: Theme) -> str:
-    parts = []
-    for key, draw in group.items():
-        colour = tint(brew.BY_KEY[key].colour, theme)
-        ranks = "".join(
-            f'<g data-ingredient="{key}" data-rank="{n}">{draw(n, random.Random(f"{key}-{n}"), theme)}</g>'
-            for n in RANKS if n <= amounts[key]
-        )
-        if ranks:
-            parts.append(f'<g fill="{colour}" color="{colour}">{ranks}</g>')
-    return "".join(parts)
+       "Q-5 1 -9 4Q-12 -1 -18 3Q-18 -4 -24 -8Q-10 -11 -3 -2L-2 -6Z")   # for the nightshade jar
 
 
 def cream(theme: Theme) -> str:
@@ -233,99 +82,116 @@ def tint(colour: str, theme: Theme) -> str:
 # ----------------------------------------------------------------------------- the scene itself
 
 def moon(moons: tuple[int, ...], theme: Theme) -> str:
-    lit = theme.text if theme.name == "dark" else theme.accent
     return "".join(
-        f'<g data-moon="{m}">{grimoire.moon(WIDTH - 52, 48, 17, m / 8, lit, lit)}</g>' for m in moons
+        f'<g data-moon="{m}">{grimoire.moon(WIDTH - 64, 60, 17, m / 8, theme.text, theme.text)}</g>' for m in moons
     )
 
 
-def steam() -> str:
-    """One fine line per ingredient, in its colour, from the flask out over the name."""
-    lines = []
-    for i in range(brew.POT_SIZE):
-        o, x = (i - 3) * 7, EMBLEM_X + (i - 3) * 2.6
-        wave = 15 + i * 2
-        lines.append(
-            f'<path class="sway" style="animation-duration:{8 + i * 1.3:.1f}s;animation-delay:-{i * 2.7:.1f}s;stroke:var(--c{i})" '
-            f'd="M{x:.1f} {MOUTH_Y - 1}C{x - 2:.1f} 58 {218 + o} {52 + o} {330 + o} {54 + o}S{500 + o} {54 + o + wave} {620 + o} {52 + o}'
-            f'S{800 + o} {52 + o - wave} {920 + o} {54 + o}S{1080 + o} {54 + o + wave} 1230 {46 + o}"/>'
-        )
-    return f'<g mask="url(#fade)" fill="none" stroke-width="2" stroke-linecap="round" opacity=".8">{"".join(lines)}</g>'
+def stars(theme: Theme) -> str:
+    return f'<g fill="{theme.text}" opacity=".5">' + "".join(
+        f'<path class="twinkle" style="animation-delay:-{i * 1.4:.1f}s" '
+        f'd="M{x} {y - r}q0 {r} {r} {r}q-{r} 0 -{r} {r}q0 -{r} -{r} -{r}q{r} 0 {r} -{r}Z"/>'
+        for i, (x, y, r) in enumerate(STARS)
+    ) + "</g>"
+
+
+def vapour() -> str:
+    """Soft puffs in the accent colour, and a few bubbles that slip out and pop."""
+    puffs = "".join(
+        f'<circle class="puff" r="{r}" fill="url(#puff)" style="--x:{x}px;animation-delay:-{i * .6:.1f}s"/>'
+        for i, (x, r) in enumerate((
+            (-6, 24), (2, 22), (9, 25), (14, 22), (15, 24), (11, 22), (4, 25), (-3, 22),
+            (-10, 24), (-15, 22), (-16, 25), (-14, 22), (-11, 24), (-9, 22), (-7, 25),
+        ))
+    )
+    bubbles = "".join(
+        f'<circle class="escape" cx="{x}" r="{r}" style="--x:{drift}px;animation-delay:-{i * 2}s"/>'
+        for i, (x, r, drift) in enumerate(((-4, 2.6, -9), (3, 3.4, 11), (0, 2, -6)))
+    )
+    return (
+        '<defs><radialGradient id="puff"><stop stop-color="var(--accent)" stop-opacity=".6"/>'
+        '<stop offset=".5" stop-color="var(--accent)" stop-opacity=".22"/>'
+        '<stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></radialGradient></defs>'
+        f'<g transform="translate(0 {MOUTH_Y:.1f})">{puffs}'
+        f'<g fill="none" stroke="{ACCENT}" stroke-width="1.4">{bubbles}</g></g>'
+    )
 
 
 def flask(theme: Theme) -> str:
     """Round flask centred on the origin; its liquid is a travelling sine wave."""
     # Two periods of 40 units on either side, so sliding by one period loops seamlessly.
-    surface = "M-80 4" + "".join(f"q10 {-9 if i % 2 == 0 else 9} 20 0" for i in range(8)) + "V60H-80Z"
-    outline = "M-11 -56V-19A41 41 0 1 0 11 -19V-56"
+    surface = "M-80 6" + "".join(f"q10 {-7 if i % 2 == 0 else 7} 20 0" for i in range(8)) + "V70H-80Z"
+    outline = "M-12 -66V-26A47 47 0 1 0 12 -26V-66"
     bubbles = "".join(
-        f'<circle class="bubble" cx="{x}" cy="44" r="{r}" style="--x:{-x * .8:g}px;animation-delay:-{d}s"/>'
-        for x, r, d in ((-14, 3, 0), (9, 4, 1.3), (-3, 2.4, 2.4), (17, 2.6, 3.2), (3, 2, 3.9))
+        f'<circle class="bubble" cx="{x}" cy="50" r="{r}" style="--x:{-x * .8:g}px;animation-delay:-{d}s"/>'
+        for x, r, d in ((-14, 3, 0), (10, 3.6, 1.6), (2, 2.2, 3.1))
     )
     return (
         f'<clipPath id="flask"><path d="{outline}Z"/></clipPath>'
-        f'<g clip-path="url(#flask)"><path class="liquid" d="{surface}" fill="url(#liquid)" opacity=".9"/></g>'
+        f'<g clip-path="url(#flask)"><path class="liquid" d="{surface}" fill="{ACCENT}"/></g>'
         f'<g fill="none" stroke="{theme.text}" stroke-width="1.4">{bubbles}</g>'
-        f'<g fill="none" stroke="{theme.text}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
-        f'<path d="{outline}"/><path d="M-17 -56H17"/><path d="M-27 8A30 30 0 0 1 -18 -5" opacity=".6"/></g>'
+        f'<g fill="none" stroke="{theme.text}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
+        f'<path d="{outline}"/><path d="M-19 -66H19"/><path d="M-34 6A36 36 0 0 1 -23 -13" opacity=".6"/></g>'
     )
 
 
 def lettering(theme: Theme) -> str:
     title = (
-        f'<text x="{TEXT_X}" y="164" fill="{theme.text}" font-family="{grimoire.SERIF}" font-size="78">'
+        f'<text x="{TEXT_X}" y="160" fill="{theme.text}" font-family="{grimoire.SERIF}" font-size="84">'
         f'{esc(FIRST)} <tspan font-style="italic" fill="{theme.accent}">{esc(LAST)}</tspan></text>'
     )
     lines = "".join(
-        f'<g class="line line-{i}" style="animation-delay:{i * TAGLINE_S}s">'
-        f'{text(TEXT_X + 4, 205, line, theme.text, 20)}</g>'
+        f'<g class="line line-{i}" style="animation-delay:{i * TAGLINE_S - .4:g}s">'
+        f'{text(TEXT_X + 4, 204, line, theme.text, 20)}</g>'
         for i, line in enumerate(TAGLINES)
     )
     return title + lines
 
 
-def slot_colours(keys: list[str], theme: Theme) -> str:
-    """CSS variables --c0 (oldest) to --c6; an underfilled pot repeats what it has."""
-    colours = [tint(brew.BY_KEY[k].colour, theme) for k in keys] or [theme.muted]
-    return ";".join(f"--c{i}:{colours[i % len(colours)]}" for i in range(brew.POT_SIZE))
+def contrast(a: str, b: str) -> float:
+    """WCAG contrast ratio."""
+    def luminance(colour: str) -> float:
+        channels = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        channels = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in channels]
+        return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2]
+
+    high, low = sorted((luminance(a), luminance(b)), reverse=True)
+    return (high + .05) / (low + .05)
 
 
-def slot_stops() -> str:
-    return "".join(
-        f'<stop offset="{i / (brew.POT_SIZE - 1):.3f}" style="stop-color:var(--c{i})"/>' for i in range(brew.POT_SIZE)
-    )
+def accent(key: str, theme: Theme) -> str:
+    """The ingredient's colour, a little livelier, and light or deep enough to write a name in."""
+    rgb = [int(brew.BY_KEY[key].colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    hue, light, saturation = colorsys.rgb_to_hls(*rgb)
+    saturation, step = min(1, saturation * 1.4), .01 if theme.name == "dark" else -.01
+    while True:
+        channels = colorsys.hls_to_rgb(hue, light, saturation)
+        colour = "#" + "".join(f"{round(c * 255):02X}" for c in channels)
+        if contrast(colour, theme.bg) >= 4.6 or not 0 < light < 1:
+            return colour
+        light += step
 
 
-def scene(keys: list[str], amounts: dict[str, int], moons: tuple[int, ...], theme: Theme) -> str:
-    theme = replace(theme, accent=POP[theme.name])
-    mist = brew.BY_KEY["moonwater"].colour
+def scene(keys: list[str], moons: tuple[int, ...], theme: Theme) -> str:
+    colour = accent(keys[-1], theme) if keys else theme.muted
+    theme = replace(theme, accent=ACCENT)
     return (
-        svg_open(WIDTH, HEIGHT, theme, f"{NAME}. Now brewing: {brew.potion_name(keys)}", f'style="{slot_colours(keys, theme)}"')
+        svg_open(WIDTH, HEIGHT, theme, f"{NAME}. Now brewing: {brew.potion_name(keys)}", f'style="--accent:{colour}"')
         + f"<defs><style>{grimoire.font_css('roman', 'italic')}{grimoire.RING_CSS}{CSS}</style>"
-        f'<clipPath id="card"><rect width="{WIDTH}" height="{HEIGHT}" rx="12"/></clipPath>'
-        f'<linearGradient id="liquid" x1="0" y1="1" x2="0" y2="0">{slot_stops()}</linearGradient>'
-        f'<radialGradient id="mist"><stop stop-color="{mist}" stop-opacity=".5"/><stop offset="1" stop-color="{mist}" stop-opacity="0"/></radialGradient>'
-        f'<linearGradient id="thin" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{WIDTH}" y2="0">'
-        '<stop stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".75"/><stop offset=".93" stop-color="#fff" stop-opacity="0"/></linearGradient>'
-        f'<mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="{WIDTH}" height="{HEIGHT}"><rect width="{WIDTH}" height="{HEIGHT}" fill="url(#thin)"/></mask>'
-        '</defs><g clip-path="url(#card)">'
-        + steam() + moon(moons, theme) + layers(SKY, amounts, theme)
-        + f'<g transform="translate({EMBLEM_X} {EMBLEM_Y})">{grimoire.ring(EMBLEM_R, theme.text, theme.accent)}'
-        f'{layers(AT_FLASK, amounts, theme)}{flask(theme)}</g>'
-        + f'<path d="M{TEXT_X + 4} {LINE_Y}H{WIDTH - 40}" stroke="{theme.muted}" opacity=".45"/>'
-        + layers(ON_LINE, amounts, theme) + lettering(theme)
-        + "</g></svg>"
+        "</defs>" + moon(moons, theme) + stars(theme)
+        + f'<g transform="translate({EMBLEM_X} {EMBLEM_Y})">{grimoire.ring(EMBLEM_R, theme.text, theme.accent)}{vapour()}'
+        f'<g transform="translate(0 {FLASK_Y}) scale({FLASK_SCALE})">{flask(theme)}</g></g>'
+        + lettering(theme) + "</svg>"
     )
 
 
 def render(state: dict, theme: Theme) -> str:
-    keys = brew.pot(state)
-    return scene(keys, brew.counts(keys), (state["moon"],), theme)
+    return scene(brew.pot(state), (state["moon"],), theme)
 
 
 def render_preview(theme: Theme) -> str:
-    """Every rank and every moon, for the live page to switch on and off."""
-    return scene([], {i.key: brew.POT_SIZE for i in brew.INGREDIENTS}, tuple(range(8)), theme)
+    """An empty flask with every moon, for the live page to colour in."""
+    return scene([], tuple(range(8)), theme)
 
 
 def update_readme_links(paths: list[Path]) -> None:

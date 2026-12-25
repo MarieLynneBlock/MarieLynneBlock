@@ -15,66 +15,98 @@
   {
    "key": "stardust",
    "label": "Stardust",
-   "effect": "more stars",
+   "effect": "starlight gold",
    "colour": "#EBCB8B",
    "adjective": "Glittering",
-   "essence": "Fallen Stars"
+   "essence": "Fallen Stars",
+   "accent": {
+    "dark": "#FED178",
+    "light": "#906001"
+   }
   },
   {
    "key": "moonwater",
    "label": "Moonwater",
-   "effect": "low mist",
+   "effect": "icy blue",
    "colour": "#88C0D0",
    "adjective": "Moonlit",
-   "essence": "Still Waters"
+   "essence": "Still Waters",
+   "accent": {
+    "dark": "#7AC8DE",
+    "light": "#227289"
+   }
   },
   {
    "key": "nightshade",
    "label": "Nightshade",
-   "effect": "bats",
+   "effect": "dusky violet",
    "colour": "#B48EAD",
    "adjective": "Midnight",
-   "essence": "Velvet Wings"
+   "essence": "Velvet Wings",
+   "accent": {
+    "dark": "#BC86B2",
+    "light": "#945388"
+   }
   },
   {
    "key": "ember",
    "label": "Ember",
-   "effect": "sparks and fire",
+   "effect": "ember orange",
    "colour": "#D08770",
    "adjective": "Smouldering",
-   "essence": "Dragon's Breath"
+   "essence": "Dragon's Breath",
+   "accent": {
+    "dark": "#E37D5D",
+    "light": "#B6431F"
+   }
   },
   {
    "key": "toadstool",
    "label": "Toadstool",
-   "effect": "toadstools",
+   "effect": "toadstool red",
    "colour": "#BF616A",
    "adjective": "Bewildering",
-   "essence": "Little Red Hats"
+   "essence": "Little Red Hats",
+   "accent": {
+    "dark": "#D3525F",
+    "light": "#C53240"
+   }
   },
   {
    "key": "fern",
    "label": "Fern",
-   "effect": "undergrowth",
+   "effect": "moss green",
    "colour": "#A3BE8C",
    "adjective": "Whispering",
-   "essence": "the Old Forest"
+   "essence": "the Old Forest",
+   "accent": {
+    "dark": "#A2C882",
+    "light": "#517433"
+   }
   },
   {
    "key": "whisker",
    "label": "Cat's whisker",
-   "effect": "watching eyes",
+   "effect": "twilight blue",
    "colour": "#81A1C1",
    "adjective": "Nine-Lived",
-   "essence": "Curious Cats"
+   "essence": "Curious Cats",
+   "accent": {
+    "dark": "#74A1CE",
+    "light": "#3A6EA2"
+   }
   },
   {
    "key": "rune",
    "label": "Rune",
-   "effect": "floating glyphs",
+   "effect": "runic teal",
    "colour": "#8FBCBB",
    "adjective": "Recursive",
-   "essence": "Unspoken Code"
+   "essence": "Unspoken Code",
+   "accent": {
+    "dark": "#86C5C4",
+    "light": "#367170"
+   }
   }
  ]
 }
