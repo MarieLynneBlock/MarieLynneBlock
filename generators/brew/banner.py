@@ -6,7 +6,6 @@ a CSS variable that the live page sets as well.
 
 from __future__ import annotations
 
-import colorsys
 import re
 import sys
 from dataclasses import replace
@@ -19,7 +18,7 @@ sys.path.insert(0, str(HERE.parent))
 import brew  # noqa: E402
 import grimoire  # noqa: E402
 from nord import (  # noqa: E402
-    ASSETS, REPO_ROOT, Theme, esc, svg_open, text, update_readme_asset_links,
+    ASSETS, REPO_ROOT, Theme, contrast, esc, legible, svg_open, text, update_readme_asset_links,
 )
 
 OUT_STEM = ASSETS / "header" / "brew"
@@ -31,6 +30,8 @@ WIDTH, HEIGHT = 1200, 300
 EMBLEM_X, EMBLEM_Y, EMBLEM_R = 154, 150, 108
 FLASK_Y, FLASK_SCALE = 14, .88     # sits low in the ring, leaving room for the vapour
 MOUTH_Y = FLASK_Y - 66 * FLASK_SCALE   # relative to the centre of the ring
+# The cover fades from Arcanum purple to Munchkin blue, or from bone to a breath of lilac.
+COVER = {"dark": ("#2C1945", "#1F1A4C", "#1B2558"), "light": ("#F4F0EE", "#EDE9E6", "#E6DFEA")}
 ACCENT = "var(--accent)"   # the single colour of the banner, set by the newest ingredient
 FIRST, LAST = "Marie-Lynne", "Block"
 NAME = f"{FIRST} {LAST}"
@@ -148,28 +149,11 @@ def lettering(theme: Theme) -> str:
     return title + lines
 
 
-def contrast(a: str, b: str) -> float:
-    """WCAG contrast ratio."""
-    def luminance(colour: str) -> float:
-        channels = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-        channels = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in channels]
-        return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2]
-
-    high, low = sorted((luminance(a), luminance(b)), reverse=True)
-    return (high + .05) / (low + .05)
-
-
 def accent(key: str, theme: Theme) -> str:
     """The ingredient's colour, a little livelier, and light or deep enough to write a name in."""
-    rgb = [int(brew.BY_KEY[key].colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-    hue, light, saturation = colorsys.rgb_to_hls(*rgb)
-    saturation, step = min(1, saturation * 1.4), .01 if theme.name == "dark" else -.01
-    while True:
-        channels = colorsys.hls_to_rgb(hue, light, saturation)
-        colour = "#" + "".join(f"{round(c * 255):02X}" for c in channels)
-        if contrast(colour, theme.bg) >= 4.6 or not 0 < light < 1:
-            return colour
-        light += step
+    # Whichever part of the cover is closest to the lettering is the hardest to read against.
+    hardest = min(COVER[theme.name], key=lambda colour: contrast(colour, theme.text))
+    return legible(brew.BY_KEY[key].colour, hardest, 4.6, vivid=1.4)
 
 
 def scene(keys: list[str], moons: tuple[int, ...], theme: Theme) -> str:
@@ -178,7 +162,10 @@ def scene(keys: list[str], moons: tuple[int, ...], theme: Theme) -> str:
     return (
         svg_open(WIDTH, HEIGHT, theme, f"{NAME}. Now brewing: {brew.potion_name(keys)}", f'style="--accent:{colour}"')
         + f"<defs><style>{grimoire.font_css('roman', 'italic')}{grimoire.RING_CSS}{CSS}</style>"
-        "</defs>" + moon(moons, theme) + stars(theme)
+        '<linearGradient id="cover" x2="1" y2=".25">'
+        + "".join(f'<stop offset="{at}" stop-color="{c}"/>' for at, c in zip((0, .55, 1), COVER[theme.name]))
+        + f'</linearGradient></defs><rect width="{WIDTH}" height="{HEIGHT}" rx="12" fill="url(#cover)"/>'
+        + moon(moons, theme) + stars(theme)
         + f'<g transform="translate({EMBLEM_X} {EMBLEM_Y})">{grimoire.ring(EMBLEM_R, theme.text, theme.accent)}{vapour()}'
         f'<g transform="translate(0 {FLASK_Y}) scale({FLASK_SCALE})">{flask(theme)}</g></g>'
         + lettering(theme) + "</svg>"

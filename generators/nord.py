@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import colorsys
 import hashlib
 import html
 import re
@@ -38,13 +39,38 @@ class Theme:
     accent: str
 
 
-# The page itself is a grimoire: midnight ink or parchment, copper details. Nord still colours
-# everything that lives on it (notes, leaves, icons).
-DARK = Theme("dark", bg="#0B1020", panel="#1A2240", grid="#2B3660", text="#EFE6D0", muted="#B9BAC6",
-             accent="#E0925A")
-LIGHT = Theme("light", bg="#F5EEDF", panel="#E8DDC6", grid="#D0C1A2", text="#2A2233", muted="#5C5060",
-              accent="#9A4B1E")
+# The page itself is a grimoire, bound like the books in the library: Arcanum purple with cream
+# and Munchkin pink in the dark, bone with raspberry in the light. Nord still colours everything
+# that lives on it (notes, leaves, icons).
+DARK = Theme("dark", bg="#0F0719", panel="#29173F", grid="#47305F", text="#EFE3C6", muted="#BDB0C4",
+             accent="#F2A7C8")
+LIGHT = Theme("light", bg="#EDE9E6", panel="#DED5DA", grid="#BFB2BC", text="#29173F", muted="#5F5266",
+              accent="#A32B66")
 THEMES = (DARK, LIGHT)
+
+
+def contrast(a: str, b: str) -> float:
+    """WCAG contrast ratio."""
+    def luminance(colour: str) -> float:
+        channels = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        channels = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in channels]
+        return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2]
+
+    high, low = sorted((luminance(a), luminance(b)), reverse=True)
+    return (high + .05) / (low + .05)
+
+
+def legible(colour: str, background: str, ratio: float, vivid: float = 1) -> str:
+    """The colour, moved away from the background until it reaches the contrast ratio."""
+    hue, light, saturation = colorsys.rgb_to_hls(*(int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)))
+    saturation = min(1, saturation * vivid)
+    step = .01 if contrast(background, "#FFFFFF") > contrast(background, "#000000") else -.01
+    while True:
+        channels = colorsys.hls_to_rgb(hue, light, saturation)
+        result = "#" + "".join(f"{round(c * 255):02X}" for c in channels)
+        if contrast(result, background) >= ratio or not 0 < light < 1:
+            return result
+        light += step
 
 
 def esc(text: str) -> str:
