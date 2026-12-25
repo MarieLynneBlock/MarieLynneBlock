@@ -14,7 +14,7 @@ from simpleicons.all import icons
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from nord import ASSETS, Theme, esc, svg_open, text, write_pair  # noqa: E402
+from nord import ASSETS, Theme, esc, legible, svg_open, text, write_pair  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 CONFIG = HERE / "toolbox.yaml"
@@ -64,25 +64,26 @@ def render(placed: list[dict], height: int, theme: Theme) -> str:
     )
     index = 0
     for p in placed:
+        colour = legible(p["colour"], theme.panel, 3)
         if p["kind"] == "category":
-            parts.append(f'<rect x="{p["x"]}" y="{p["y"] - 12}" width="4" height="16" rx="2" fill="{p["colour"]}"/>')
+            parts.append(f'<rect x="{p["x"]}" y="{p["y"] - 12}" width="4" height="16" rx="2" fill="{colour}"/>')
             parts.append(text(p["x"] + 12, p["y"], p["label"], theme.text, 13, weight="bold"))
             continue
         index += 1
         delay = min(index * 0.02, 1.6)
         x, y, w = p["x"], p["y"], p["w"]
         parts.append(f'<g class="c" style="animation-delay:{delay:.2f}s">')
-        parts.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{CHIP_H}" rx="7" fill="{theme.panel}" stroke="{p["colour"]}" stroke-opacity="0.35"/>')
+        parts.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{CHIP_H}" rx="7" fill="{theme.panel}" stroke="{colour}" stroke-opacity="0.35"/>')
         tx = x + 12
         if p["icon"] is not None:
             scale = ICON / 24
             parts.append(
                 f'<path transform="translate({tx:.1f} {y + (CHIP_H - ICON) / 2:.1f}) scale({scale:.4f})" '
-                f'd="{p["icon"].path}" fill="{p["colour"]}"/>'
+                f'd="{p["icon"].path}" fill="{colour}"/>'
             )
             tx += ICON + 8
         else:
-            parts.append(f'<circle cx="{tx + 3:.1f}" cy="{y + CHIP_H / 2:.1f}" r="3" fill="{p["colour"]}"/>')
+            parts.append(f'<circle cx="{tx + 3:.1f}" cy="{y + CHIP_H / 2:.1f}" r="3" fill="{colour}"/>')
             tx += 0  # text chips keep the same left padding, dot is decorative
         parts.append(text(tx + (0 if p["icon"] is not None else 12), y + CHIP_H / 2 + 4.2, p["name"], theme.text, 12))
         parts.append("</g>")

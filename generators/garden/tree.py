@@ -14,7 +14,7 @@ Point = tuple[float, float]
 Palette = tuple[list[str], list[str]]
 
 # Flat wood that stands out against the background, like ink on paper.
-WOOD = {"dark": "#A3AEC4", "light": "#2E3440"}
+WOOD = {"dark": "#B4A9C6", "light": "#3A2A4C"}
 # The highest the crown may reach, leaving clear space below the title.
 CROWN_CEILING = 60
 MONTHS =("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")

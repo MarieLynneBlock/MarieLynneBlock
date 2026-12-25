@@ -5,7 +5,7 @@ from __future__ import annotations
 from nord import ASSETS, DARK, NORD7, NORD8, NORD9, NORD11, NORD12, NORD13, NORD14, NORD15, Theme, esc, text, write_pair
 
 # Bump EDITION and the README paths when the artwork changes to avoid stale caches.
-EDITION = "ink"
+EDITION = "plum"
 BUTTONS = (
     ("website-v2", "website", 116, NORD15),
     ("linkedin", "LinkedIn", 132, NORD9),
