@@ -1,14 +1,14 @@
 <a href="https://themunchkinalgorithm.world">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=ed2b02295e21cb59">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=68351d7104a19577">
-    <img alt="Marie-Lynne Block. A cauldron simmers beside the name, its steam coloured by the ingredients visitors added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=ed2b02295e21cb59" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=6e1a9625a891d6d5">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=661268855b7c5621">
+    <img alt="Marie-Lynne Block. A flask simmers beside the name, its potion and steam coloured by the ingredients visitors added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=6e1a9625a891d6d5" width="100%">
   </picture>
 </a>
 
 <p align="center">
   <sub>
-    ↑ That cauldron is really brewing. Everything around it comes from what visitors threw in; <a href="#iii-carmen">add something yourself</a> and the scene changes.
+    ↑ That potion is really brewing. Its colours, and every small thing around my name, come from <a href="#iii-carmen">the cauldron further down</a>. Add something and watch it change.
   </sub>
 </p>
 
@@ -153,8 +153,16 @@ above it shows the phase it really had that night. The cats are supervising.
 
 *Latin for a song, and also for a spell*
 
-The cauldron at the top of this page holds **seven ingredients**. Pick a jar, submit the issue it opens, and about a minute
-later your ingredient is in the banner. The oldest one boils off to make room, so the brew is never finished.
+This cauldron holds **seven ingredients**. Pick a jar, submit the issue it opens, and about a minute
+later your ingredient shows up in the banner at the top of this page. The oldest one boils off to make room, so the brew is never finished.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=98ae6b238390e997">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-light.svg?v=c0c9bfcd48f11b22">
+    <img alt="A cauldron over a fire, bubbling in the colours of its seven ingredients" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=98ae6b238390e997" width="360">
+  </picture>
+</p>
 
 <p align="center">
   <a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20stardust&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/brew/stardust-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/brew/stardust-light.svg"><img src="./assets/brew/stardust-dark.svg" alt="Add stardust: more stars" width="23%"></picture></a>
@@ -188,7 +196,8 @@ later your ingredient is in the banner. The oldest one boils off to make room, s
 
   The jars are just issue titles, so you can write your own recipe of up to three: `brew: nightshade ember rune`.
 
-  Source: [`brew.py`](generators/brew/brew.py) for the rules, [`banner.py`](generators/brew/banner.py) for the scene and
+  Source: [`brew.py`](generators/brew/brew.py) for the rules, [`banner.py`](generators/brew/banner.py) for the banner,
+  [`cauldron.py`](generators/brew/cauldron.py) for the pot and
   [`jars.py`](generators/brew/jars.py) for the shelf.
 </details>
 
@@ -330,7 +339,7 @@ I'm always up for learning something new, collaborating on odd projects or talki
 
   | piece | source | trigger |
   |---|---|---|
-  | banner | [`generators/brew/banner.py`](generators/brew/banner.py) | visitor issues, and nightly for the moon |
+  | banner and cauldron | [`generators/brew/banner.py`](generators/brew/banner.py) · [`cauldron.py`](generators/brew/cauldron.py) | visitor issues, and nightly for the moon |
   | social buttons | [`generators/social.py`](generators/social.py) | manually: `python generators/social.py` |
   | commit tree | [`generators/garden/forest.py`](generators/garden/forest.py) · [`tree.py`](generators/garden/tree.py) · [`lsystem.py`](generators/garden/lsystem.py) · [`forest_floor.py`](generators/garden/forest_floor.py) | nightly history sync |
   | bookshelf and moon rule | [`generators/library/library.py`](generators/library/library.py) | manually: `python generators/library/library.py` |
