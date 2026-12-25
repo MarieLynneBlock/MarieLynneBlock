@@ -1,8 +1,8 @@
 <a href="https://themunchkinalgorithm.world">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=6e1a9625a891d6d5">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=661268855b7c5621">
-    <img alt="Marie-Lynne Block. A flask simmers beside the name, its potion and steam coloured by the ingredients visitors added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=6e1a9625a891d6d5" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=db13000a02d12d1d">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=04b5c90beb54787d">
+    <img alt="Marie-Lynne Block. A flask simmers beside the name, its potion and steam coloured by the ingredients visitors added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=db13000a02d12d1d" width="100%">
   </picture>
 </a>
 
@@ -158,9 +158,9 @@ later your ingredient shows up in the banner at the top of this page. The oldest
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=98ae6b238390e997">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-light.svg?v=c0c9bfcd48f11b22">
-    <img alt="A cauldron over a fire, bubbling in the colours of its seven ingredients" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=98ae6b238390e997" width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=4b11248f93725655">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-light.svg?v=509f6b9edbbb47f6">
+    <img alt="A cauldron over a fire, bubbling in the colours of its seven ingredients" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=4b11248f93725655" width="360">
   </picture>
 </p>
 
@@ -177,7 +177,7 @@ later your ingredient shows up in the banner at the top of this page. The oldest
 
 <p align="center">
 <!-- BREW:CREDITS:START -->
-<strong>Now brewing: Smouldering Panacea of Fallen Stars</strong><br><sub>in the pot: stardust · nightshade · ember · toadstool · fern · cat's whisker · rune</sub><br><sub>recent brewers: <em>nobody yet — be the first!</em></sub>
+<strong>Now brewing: Glittering Panacea of Still Waters</strong><br><sub>in the pot: stardust · moonwater · nightshade · ember · toadstool · cat's whisker · rune</sub><br><sub>recent brewers: <a href="https://github.com/MarieLynneBlock">@MarieLynneBlock</a></sub><br><sub>latest: @MarieLynneBlock added moonwater</sub>
 <!-- BREW:CREDITS:END -->
 </p>
 
