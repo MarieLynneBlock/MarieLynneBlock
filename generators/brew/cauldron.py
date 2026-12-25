@@ -11,7 +11,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 
 import brew  # noqa: E402
-from banner import README_PATH, slot_colours, slot_stops  # noqa: E402
+from banner import README_PATH, tint  # noqa: E402
 from nord import ASSETS, NORD12, NORD13, Theme, esc, update_readme_asset_links  # noqa: E402
 
 OUT_STEM = ASSETS / "brew" / "cauldron"
@@ -28,6 +28,18 @@ CSS = (
     ".bubble{animation:bubble 3.5s ease-out infinite;transform-box:fill-box;transform-origin:center}"
     "@media(prefers-reduced-motion:reduce){*{animation:none!important}}"
 )
+
+
+def slot_colours(keys: list[str], theme: Theme) -> str:
+    """CSS variables --c0 (oldest) to --c6; an underfilled pot repeats what it has."""
+    colours = [tint(brew.BY_KEY[k].colour, theme) for k in keys] or [theme.muted]
+    return ";".join(f"--c{i}:{colours[i % len(colours)]}" for i in range(brew.POT_SIZE))
+
+
+def slot_stops() -> str:
+    return "".join(
+        f'<stop offset="{i / (brew.POT_SIZE - 1):.3f}" style="stop-color:var(--c{i})"/>' for i in range(brew.POT_SIZE)
+    )
 
 
 def render(state: dict, theme: Theme) -> str:
