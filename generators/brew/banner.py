@@ -6,7 +6,6 @@ a CSS variable that the live page sets as well.
 
 from __future__ import annotations
 
-import colorsys
 import re
 import sys
 from dataclasses import replace
@@ -19,7 +18,7 @@ sys.path.insert(0, str(HERE.parent))
 import brew  # noqa: E402
 import grimoire  # noqa: E402
 from nord import (  # noqa: E402
-    ASSETS, REPO_ROOT, Theme, esc, svg_open, text, update_readme_asset_links,
+    ASSETS, REPO_ROOT, Theme, esc, legible, svg_open, text, update_readme_asset_links,
 )
 
 OUT_STEM = ASSETS / "header" / "brew"
@@ -148,28 +147,9 @@ def lettering(theme: Theme) -> str:
     return title + lines
 
 
-def contrast(a: str, b: str) -> float:
-    """WCAG contrast ratio."""
-    def luminance(colour: str) -> float:
-        channels = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-        channels = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in channels]
-        return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2]
-
-    high, low = sorted((luminance(a), luminance(b)), reverse=True)
-    return (high + .05) / (low + .05)
-
-
 def accent(key: str, theme: Theme) -> str:
     """The ingredient's colour, a little livelier, and light or deep enough to write a name in."""
-    rgb = [int(brew.BY_KEY[key].colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-    hue, light, saturation = colorsys.rgb_to_hls(*rgb)
-    saturation, step = min(1, saturation * 1.4), .01 if theme.name == "dark" else -.01
-    while True:
-        channels = colorsys.hls_to_rgb(hue, light, saturation)
-        colour = "#" + "".join(f"{round(c * 255):02X}" for c in channels)
-        if contrast(colour, theme.bg) >= 4.6 or not 0 < light < 1:
-            return colour
-        light += step
+    return legible(brew.BY_KEY[key].colour, theme.bg, 4.6, vivid=1.4)
 
 
 def scene(keys: list[str], moons: tuple[int, ...], theme: Theme) -> str:

@@ -1,8 +1,8 @@
 <a href="https://themunchkinalgorithm.world">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=500a5860d598c5cf">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=8323d239fc1c6dce">
-    <img alt="Marie-Lynne Block. A flask simmers beside the name, its colour set by the last ingredient a visitor added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=500a5860d598c5cf" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=911f5fc3fd256b70">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=8afabe061497a939">
+    <img alt="Marie-Lynne Block. A flask simmers beside the name, its colour set by the last ingredient a visitor added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=911f5fc3fd256b70" width="100%">
   </picture>
 </a>
 
@@ -98,9 +98,9 @@ above it shows the phase it really had that night. The cats are supervising.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=6a7858557eefdcc5">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-light.svg?v=09fe2aeedc91b049">
-    <img alt="A commit tree with one limb per active season-year, oldest at the roots and newest in the crown. Seasonal foliage shows winter, spring, summer and autumn; empty years are knots." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=6a7858557eefdcc5" width="900">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=349b7afc53b5d397">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-light.svg?v=285eed856fb5ff3f">
+    <img alt="A commit tree with one limb per active season-year, oldest at the roots and newest in the crown. Seasonal foliage shows winter, spring, summer and autumn; empty years are knots." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=349b7afc53b5d397" width="900">
   </picture>
 </p>
 
@@ -158,9 +158,9 @@ later your ingredient colours the flask at the top of this page. The oldest one 
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=8d0b83490204da15">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-light.svg?v=80ed54f022c4a533">
-    <img alt="A cauldron over a fire, bubbling in the colours of its seven ingredients" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=8d0b83490204da15" width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=92fdba66f016b050">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-light.svg?v=19902feb083253f4">
+    <img alt="A cauldron over a fire, bubbling in the colours of its seven ingredients" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=92fdba66f016b050" width="360">
   </picture>
 </p>
 
@@ -351,7 +351,7 @@ I'm always up for learning something new, collaborating on odd projects or talki
 
   Every SVG exists in a dark and a light variant, picked with `<picture>` and `prefers-color-scheme`.
   The banner and tree generators update their image URL versions whenever their SVGs change, avoiding stale caches.
-  Ink, parchment and copper are set in [`nord.py`](generators/nord.py); the serif, the ringed emblem and the moon maths
+  The purple, bone and pink, borrowed from the books, are set in [`nord.py`](generators/nord.py); the serif, the ringed emblem and the moon maths
   in [`grimoire.py`](generators/grimoire.py). Book covers are the exception to the light and dark rule: a book is a book.
   When the social buttons' artwork changes, bump `EDITION` in `social.py` and the README paths to avoid stale image caches;
   older assets remain available for existing links.

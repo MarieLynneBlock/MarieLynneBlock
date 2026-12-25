@@ -54,7 +54,7 @@ def _pines(rng: random.Random, width: int, ground: float, low: float, high: floa
 def backdrop(width: int, base: float, phase: float, theme: Theme) -> str:
     """Everything that stands behind the tree."""
     rng = random.Random(13)
-    lit = "#F1E3BC" if theme.name == "dark" else theme.accent
+    lit = "#F1E3BC" if theme.name == "dark" else theme.muted
     parts = [
         '<defs><filter id="soft" x="-50%" y="-150%" width="200%" height="400%" '
         'color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="14"/></filter></defs>',
