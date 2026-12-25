@@ -42,7 +42,7 @@ ICONS = {
 def render(item: brew.Ingredient, theme: Theme) -> str:
     colour = tint(item.colour, theme)
     icon = ICONS[item.key].replace("{bg}", theme.bg).replace("{cream}", cream(theme))
-    title = f"{item.label}: adds {item.effect} to the banner"
+    title = f"{item.label}: colours the potion {item.effect}"
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" '
         f'role="img" aria-label="{esc(title)}"><title>{esc(title)}</title>'

@@ -87,7 +87,7 @@
 
   <h2>how it works</h2>
   <ol class="muted">
-    <li>Click a jar to drop it in. The banner changes straight away, but only for you.</li>
+    <li>Click a jar to drop it in. The last one sets the colour of the banner straight away, but only for you.</li>
     <li>Happy? “Send to the README” opens a pre-filled GitHub issue. Submit it and a workflow redraws the real banner.</li>
   </ol>
   <p class="muted" style="margin-top:10px">Up to <span id="max">3</span> ingredients at a time. The pot holds <span id="size">7</span>; the oldest boils off first. After you submit, the shared brew can take a few minutes to refresh here.</p>
@@ -133,17 +133,20 @@
   const mine = [];
   const pot = () => [...shared, ...mine].slice(-rules.potSize);
 
-  // Same rule as potion_name() in brew.py: strongest first, ties go to the newest.
-  function potionName(keys) {
+  // Same rules as ranked() and potion_name() in brew.py.
+  function ranked(keys) {
     const count = (k) => keys.filter((x) => x === k).length;
-    const ranked = [...new Set(keys)].sort((a, b) => count(b) - count(a) || keys.lastIndexOf(b) - keys.lastIndexOf(a));
-    if (!ranked.length) return "Plain Water";
-    const name = `${rules.vessels[ranked.length]} of ${byKey.get(ranked[0]).essence}`;
-    return ranked.length > 1 ? `${byKey.get(ranked[1]).adjective} ${name}` : name;
+    return [...new Set(keys)].sort((a, b) => count(b) - count(a) || keys.lastIndexOf(b) - keys.lastIndexOf(a));
+  }
+  function potionName(keys) {
+    const top = ranked(keys);
+    if (!top.length) return "Plain Water";
+    const name = `${rules.vessels[top.length]} of ${byKey.get(top[0]).essence}`;
+    return top.length > 1 ? `${byKey.get(top[1]).adjective} ${name}` : name;
   }
 
   // ---------------------------------------------------------------- banner
-  // The preview holds every layer; showing a brew means hiding the ranks it has not earned.
+  // The drawing never changes; a brew only sets its accent colour.
   let sceneRequest = 0;
   async function loadScene() {
     const request = ++sceneRequest;
@@ -153,22 +156,14 @@
     paint();
   }
 
-  // The light preview steeps colours in ink, so read them from the drawing.
-  function colourOf(key) {
-    const layer = scene.querySelector(`[data-ingredient="${key}"]`);
-    return layer ? layer.parentNode.getAttribute("fill") : byKey.get(key).colour;
-  }
+  const colourOf = (key) => byKey.get(key).accent[light.matches ? "light" : "dark"];
 
   function paint() {
     const keys = pot(), name = potionName(keys);
     const svg = scene.querySelector("svg");
     if (svg) {
-      for (const el of svg.querySelectorAll("[data-rank]")) {
-        const amount = keys.filter((k) => k === el.dataset.ingredient).length;
-        el.style.display = Number(el.dataset.rank) <= amount ? "" : "none";
-      }
       for (const el of svg.querySelectorAll("[data-moon]")) el.style.display = Number(el.dataset.moon) === moon ? "" : "none";
-      if (keys.length) for (let i = 0; i < rules.potSize; i++) svg.style.setProperty(`--c${i}`, colourOf(keys[i % keys.length]));
+      if (keys.length) svg.style.setProperty("--accent", colourOf(keys[keys.length - 1]));
       const title = `Banner preview, now brewing: ${name}`;
       svg.setAttribute("aria-label", title);
       svg.querySelector("title").textContent = title;
