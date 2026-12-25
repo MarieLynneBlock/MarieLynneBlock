@@ -1,8 +1,8 @@
 <a href="https://themunchkinalgorithm.world">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=acecc066c46e5c0c">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=bc89999d0a9be061">
-    <img alt="Marie-Lynne Block. A flask simmers beside the name, its colour set by the last ingredient a visitor added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=acecc066c46e5c0c" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=500a5860d598c5cf">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=8323d239fc1c6dce">
+    <img alt="Marie-Lynne Block. A flask simmers beside the name, its colour set by the last ingredient a visitor added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=500a5860d598c5cf" width="100%">
   </picture>
 </a>
 
@@ -158,9 +158,9 @@ later your ingredient colours the flask at the top of this page. The oldest one 
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=4b11248f93725655">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-light.svg?v=509f6b9edbbb47f6">
-    <img alt="A cauldron over a fire, bubbling in the colours of its seven ingredients" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=4b11248f93725655" width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=8d0b83490204da15">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-light.svg?v=80ed54f022c4a533">
+    <img alt="A cauldron over a fire, bubbling in the colours of its seven ingredients" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=8d0b83490204da15" width="360">
   </picture>
 </p>
 
@@ -177,7 +177,7 @@ later your ingredient colours the flask at the top of this page. The oldest one 
 
 <p align="center">
 <!-- BREW:CREDITS:START -->
-<strong>Now brewing: Glittering Panacea of Still Waters</strong><br><sub>in the pot: stardust · moonwater · nightshade · ember · toadstool · cat's whisker · rune</sub><br><sub>recent brewers: <a href="https://github.com/MarieLynneBlock">@MarieLynneBlock</a></sub><br><sub>latest: @MarieLynneBlock added moonwater</sub>
+<strong>Now brewing: Moonlit Potion of Dragon's Breath</strong><br><sub>in the pot: stardust · moonwater · nightshade · ember ×2 · cat's whisker · rune</sub><br><sub>recent brewers: <a href="https://github.com/MarieLynneBlock">@MarieLynneBlock</a></sub><br><sub>latest: @MarieLynneBlock added ember</sub>
 <!-- BREW:CREDITS:END -->
 </p>
 
