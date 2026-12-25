@@ -12,16 +12,19 @@
   </sub>
 </p>
 
+<br>
+
 ## Hej! I'm Marie-Lynne <img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" width="28px" alt="👋">
 
 I'm an AI expert and technology coach with a long background in data science and software engineering; working with AI since long before
-the hype. I love building intelligent systems, creating playful digital experiences, and designing sound with
-a story. Through hands-on workshops, I help curious humans become makers.
+the hype. I love building intelligent systems, creating playful digital experiences, and designing sound with a story. Through hands-on workshops, I help curious humans become makers.
 
 For me, technology is a tool; human connection is the goal. The best algorithms have a heartbeat.
 
 Inspired by [my website](https://themunchkinalgorithm.world), this profile follows one rule: **no static pixels**.
 Wander into the forest, take a book off the shelf, drop something in the cauldron, and make yourself at home in the code.
+
+<br>
 
 <p align="center">
   <sub><strong>Professional &amp; creative code</strong></sub><br>
@@ -77,6 +80,8 @@ Wander into the forest, take a book off the shelf, drop something in the cauldro
     srcset="./assets/social/instagram-photography-v2-plum-light.svg"><img src="./assets/social/instagram-photography-v2-plum-dark.svg"
     alt="Instagram / Photography" width="250" height="44"></picture></a>
 </p>
+
+<br>
 
 <p align="center">
   <strong>Contents</strong><br>
