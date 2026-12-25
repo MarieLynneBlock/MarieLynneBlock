@@ -141,6 +141,7 @@ above it shows the phase it really had that night. The cats are supervising.
 <p align="center">
   <a href="https://github.com/MarieLynneBlock/arcanum-artifex"><img src="./assets/library/arcanum-artifex.svg" alt="Arcanum Artifex: prompts, skills and agents. Occasionally heretical." width="32%"></a>
   <a href="https://github.com/MarieLynneBlock/bestiarium-artificis"><img src="./assets/library/bestiarium-artificis.svg" alt="Bestiarium Artificis: a bestiary of AI agents. Mostly tame." width="32%"></a>
+  <a href="https://github.com/MarieLynneBlock/familiaris"><img src="./assets/library/familiaris.svg" alt="Familiaris: a personal feedback loop for working with AI. Who is walking whom?" width="32%"></a>
   <a href="https://github.com/MarieLynneBlock/sonic-alchemy-lab"><img src="./assets/library/sonic-alchemy-lab.svg" alt="Sonic Alchemy Lab: notebooks for sound analysis. Sound, distilled." width="32%"></a>
   <a href="https://github.com/MarieLynneBlock/claude-lab"><img src="./assets/library/claude-lab.svg" alt="Claude Lab: notes on Claude Code. Tested, verified, opinionated." width="32%"></a>
   <a href="https://github.com/MarieLynneBlock/MarieLynneBlock.github.io"><img src="./assets/library/harmony.svg" alt="Harmony in Algorithmic Beauty: bachelor thesis on L-systems. Plants you can hear." width="32%"></a>
@@ -276,6 +277,7 @@ my keyboard and two feline QA engineers who sleep on it.
 
   - 🧙🏻‍♀️ [**arcanum-artifex**](https://github.com/MarieLynneBlock/arcanum-artifex) — prompts, skills and agents that survive contact with real workflows. No vendor loyalty. Occasionally heretical.
   - 🐾 [**bestiarium-artificis**](https://github.com/MarieLynneBlock/bestiarium-artificis) — a bestiary of AI agents: what each creature does, how it fails and what it must never do. Mostly tame.
+  - 🌙 [**familiaris**](https://github.com/MarieLynneBlock/familiaris) — a personal feedback loop for working with AI: one change at a time, and a check on what I still know a month later. Who is walking whom?
   - 📖 [**claude-lab**](https://github.com/MarieLynneBlock/claude-lab) — everything I actually know about Claude Code; tested, verified, opinionated.
   - 🔍 [**LearnLab_OCR**](https://github.com/MarieLynneBlock/LearnLab_OCR) — material to teach basic OCR concepts.
   - 🏥 [**AI-in-healthcare_KULeuvenX**](https://github.com/MarieLynneBlock/AI-in-healthcare_KULeuvenX) · 🧠 [**nanodegree_generative-AI**](https://github.com/MarieLynneBlock/nanodegree_generative-AI) · 📦 [**nanodegree_AI-product-management**](https://github.com/MarieLynneBlock/nanodegree_AI-product-management)
