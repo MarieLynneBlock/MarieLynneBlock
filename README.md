@@ -1,8 +1,8 @@
 <a href="https://themunchkinalgorithm.world">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=911f5fc3fd256b70">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=8afabe061497a939">
-    <img alt="Marie-Lynne Block. A flask simmers beside the name, its colour set by the last ingredient a visitor added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=911f5fc3fd256b70" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=093594f90a1efba1">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=96774cb2fb49ddf9">
+    <img alt="Marie-Lynne Block. A flask simmers beside the name, its colour set by the last ingredient a visitor added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=093594f90a1efba1" width="100%">
   </picture>
 </a>
 

@@ -21,7 +21,7 @@
    "essence": "Fallen Stars",
    "accent": {
     "dark": "#FED178",
-    "light": "#8B5D01"
+    "light": "#865901"
    }
   },
   {
@@ -33,7 +33,7 @@
    "essence": "Still Waters",
    "accent": {
     "dark": "#7AC8DE",
-    "light": "#216F85"
+    "light": "#206B81"
    }
   },
   {
@@ -45,7 +45,7 @@
    "essence": "Velvet Wings",
    "accent": {
     "dark": "#BC86B2",
-    "light": "#905185"
+    "light": "#8A4D7F"
    }
   },
   {
@@ -57,7 +57,7 @@
    "essence": "Dragon's Breath",
    "accent": {
     "dark": "#E37D5D",
-    "light": "#B1421E"
+    "light": "#A93E1D"
    }
   },
   {
@@ -68,8 +68,8 @@
    "adjective": "Bewildering",
    "essence": "Little Red Hats",
    "accent": {
-    "dark": "#D24E5B",
-    "light": "#C1313F"
+    "dark": "#DB737D",
+    "light": "#B52E3B"
    }
   },
   {
@@ -81,7 +81,7 @@
    "essence": "the Old Forest",
    "accent": {
     "dark": "#A2C882",
-    "light": "#4E7031"
+    "light": "#49692E"
    }
   },
   {
@@ -93,7 +93,7 @@
    "essence": "Curious Cats",
    "accent": {
     "dark": "#74A1CE",
-    "light": "#386B9F"
+    "light": "#346493"
    }
   },
   {
@@ -105,7 +105,7 @@
    "essence": "Unspoken Code",
    "accent": {
     "dark": "#86C5C4",
-    "light": "#367170"
+    "light": "#336B69"
    }
   }
  ]

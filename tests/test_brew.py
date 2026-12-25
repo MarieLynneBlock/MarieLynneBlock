@@ -98,7 +98,8 @@ class DrawingTests(unittest.TestCase):
         for theme in THEMES:
             for item in brew.INGREDIENTS:
                 with self.subTest(theme=theme.name, ingredient=item.key):
-                    self.assertGreaterEqual(contrast(banner.accent(item.key, theme), theme.bg), 4.5)
+                    for cover in banner.COVER[theme.name]:
+                        self.assertGreaterEqual(contrast(banner.accent(item.key, theme), cover), 4.5)
 
 
 class ReadmeTests(unittest.TestCase):
