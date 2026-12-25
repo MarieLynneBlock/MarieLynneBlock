@@ -33,6 +33,7 @@ class Book:
     light: str
     accent: str
     emblem: str         # name of the drawing function below
+    one_word: bool = False  # roman and italic are halves of one word, set on one line
 
 
 BOOKS = (
@@ -40,6 +41,8 @@ BOOKS = (
          "#0F0719", "#29173F", "#6FC07C", "eye"),
     Book("bestiarium-artificis", "Bestiarium", "Artificis", ("Mostly ", "tame", "."),
          "#08140D", "#1B3625", "#D8B054", "pangolin"),
+    Book("familiaris", "Famili", "aris", ("Who is walking ", "whom", "?"),
+         "#031115", "#0D3B47", "#C9B4FF", "tracks", one_word=True),
     Book("sonic-alchemy-lab", "Sonic", "Alchemy Lab", ("Sound, ", "distilled", "."),
          "#04141B", "#0E3442", "#7FD1E0", "spectrum"),
     Book("claude-lab", "Claude", "Lab", ("Tested, verified, ", "opinionated", "."),
@@ -111,6 +114,35 @@ def pangolin(book: Book) -> str:
         f'<path d="M12 -54C20 -60 28 -57 35 -50C43 -43 51 -33 56 -21C50 -24 38 -29 27 -28" fill="{book.light}"/>'
         f'<ellipse class="blink" cx="37" cy="-41" rx="2.6" ry="2.6" fill="{book.accent}" stroke="none"/></g>'
         f'<circle r="4" fill="{book.accent}" stroke="none"/>'
+    )
+
+
+def tracks(book: Book) -> str:
+    """Paws and shoes walking each other round the moon, as on the familiaris banner."""
+    paw = (
+        '<ellipse cy="6" rx="9.5" ry="7.5"/><ellipse cx="-4" cy="-10" rx="3.7" ry="5.4"/>'
+        '<ellipse cx="4" cy="-10" rx="3.7" ry="5.4"/>'
+        '<ellipse cx="-11" cy="-4" rx="3.6" ry="5" transform="rotate(-25 -11 -4)"/>'
+        '<ellipse cx="11" cy="-4" rx="3.6" ry="5" transform="rotate(25 11 -4)"/>'
+    )
+    shoe = '<path d="M-7 3C-9 -5 -10 -18 -1 -20C8 -20 9 -8 6 3ZM-6 7H6C7 15 5 19 0 19C-5 19 -7 15 -6 7Z"/>'
+    prints = []
+    for index in range(8):
+        angle = -67.5 + index * 45
+        radius = 53 if index % 2 else 44
+        x, y = radius * math.cos(math.radians(angle)), radius * math.sin(math.radians(angle))
+        is_paw = index < 4
+        scale = .9 if is_paw else .8
+        mirror = -scale if index % 2 == 0 else scale  # left and right foot
+        prints.append(
+            f'<g class="step" fill="{book.accent if is_paw else CREAM}" style="animation-delay:{index * .6 - 4.8:.1f}s" '
+            f'transform="translate({x:.1f} {y:.1f}) rotate({angle + 180:g}) scale({mirror:g} {scale:g})">'
+            f'{paw if is_paw else shoe}</g>'
+        )
+    return (
+        "<style>@keyframes step{0%,100%{opacity:.35}12%,45%{opacity:1}}.step{animation:step 4.8s linear infinite}</style>"
+        f'<g stroke="none">{"".join(prints)}'
+        f'<path d="M4.5 -15.7A16.3 16.3 0 1 0 14.6 6.7A13.5 13.5 0 0 1 4.5 -15.7Z" fill="{CREAM}"/></g>'
     )
 
 
@@ -188,15 +220,28 @@ def jellyfish(book: Book) -> str:
     )
 
 
-EMBLEMS = {f.__name__: f for f in (eye, pangolin, spectrum, candle, plant, jellyfish)}
+EMBLEMS = {f.__name__: f for f in (eye, pangolin, tracks, spectrum, candle, plant, jellyfish)}
 
 
 # ------------------------------------------------------------------ covers and rule
 
+def lettering(book: Book) -> str:
+    if book.one_word:
+        return (
+            f'<text x="{CENTRE:g}" y="308" fill="{CREAM}" font-family="{grimoire.SERIF}" font-size="46" '
+            f'text-anchor="middle">{esc(book.roman)}<tspan fill="{book.accent}" font-style="italic">'
+            f'{esc(book.italic)}</tspan></text>'
+        )
+    size = 36 if max(len(book.roman), len(book.italic)) <= 11 else 30
+    return (
+        grimoire.serif(CENTRE, 284, book.roman, CREAM, size, anchor="middle")
+        + grimoire.serif(CENTRE, 284 + size * 1.08, book.italic, book.accent, size, italic=True, anchor="middle")
+    )
+
+
 def render(book: Book) -> str:
     before, word, after = book.tagline
-    title = f"{book.roman} {book.italic}. {before}{word}{after}"
-    size = 36 if max(len(book.roman), len(book.italic)) <= 11 else 30
+    title = f"{book.roman}{'' if book.one_word else ' '}{book.italic}. {before}{word}{after}"
     corners = "".join(
         f'<path d="M0 22V0H22M5 16A11 11 0 0 0 16 5" transform="translate({x} {y}) scale({sx} {sy})"/>'
         for x, y, sx, sy in (
@@ -220,8 +265,7 @@ def render(book: Book) -> str:
         f'<g fill="none" stroke="{book.accent}" stroke-width="1.3" opacity=".85">{corners}</g>'
         f'<g transform="translate({CENTRE:g} 138)">{grimoire.ring(88, CREAM, book.accent)}'
         f'<g fill="none" stroke="{CREAM}" stroke-width="1.6" stroke-linejoin="round">{EMBLEMS[book.emblem](book)}</g></g>'
-        + grimoire.serif(CENTRE, 284, book.roman, CREAM, size, anchor="middle")
-        + grimoire.serif(CENTRE, 284 + size * 1.08, book.italic, book.accent, size, italic=True, anchor="middle")
+        + lettering(book)
         + f'<text x="{CENTRE:g}" y="364" fill="{CREAM}" font-family="{FONT}" font-size="12.5" text-anchor="middle">'
         f'{esc(before)}<tspan fill="{book.accent}" font-weight="bold" font-style="italic">{esc(word)}</tspan>{esc(after)}</text>'
         "</svg>"
