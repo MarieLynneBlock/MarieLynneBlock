@@ -1,6 +1,6 @@
 {
   "login": "MarieLynneBlock",
-  "through": "2026-12-24",
+  "through": "2026-12-25",
   "source": "GitHub public commit contributions",
   "years": [
     {
@@ -344,9 +344,10 @@
       "year": 2027,
       "seasons": {
         "winter": {
-          "commits": 5,
+          "commits": 30,
           "repositories": {
-            "MarieLynneBlock/bestiarium-artificis": 5
+            "MarieLynneBlock/MarieLynneBlock": 22,
+            "MarieLynneBlock/bestiarium-artificis": 8
           }
         },
         "spring": {
