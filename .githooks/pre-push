@@ -1,0 +1,22 @@
+#!/bin/sh
+# Stops a push when a commit would list an AI tool as a contributor.
+# Checks authors, committers and attribution lines. A commit may still mention a tool.
+tools='claude|copilot|anthropic'
+none=$(git hash-object --stdin </dev/null | tr '0-9a-f' '0')
+bad=0
+while read -r _ new _ old; do
+    [ "$new" = "$none" ] && continue
+    if [ "$old" != "$none" ] && git cat-file -e "$old" 2>/dev/null; then
+        commits=$(git rev-list "$old..$new") || exit 1
+    else
+        commits=$(git rev-list "$new" --not --remotes) || exit 1
+    fi
+    for commit in $commits; do
+        if git show -s --format='%an <%ae>%n%cn <%ce>' "$commit" | grep -Eiq "$tools" ||
+            git show -s --format=%B "$commit" | grep -Eiq "^[^a-z]*((co-authored|signed-off|assisted|generated)-by:|(co-authored|generated) (by|with)).*($tools)"; then
+            echo "AI attribution in $(git show -s --format='%h %s' "$commit")" >&2
+            bad=1
+        fi
+    done
+done
+[ "$bad" = 0 ] || { echo "Push stopped. Rewrite these commits without the attribution." >&2; exit 1; }
