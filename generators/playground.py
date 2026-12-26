@@ -81,6 +81,18 @@ def handles(names: list[str]) -> str:
     return " · ".join(f'<a href="https://github.com/{n}">@{n}</a>' for n in names) if names else "<em>nobody yet — be the first!</em>"
 
 
+def brewer_credit(state: dict) -> str:
+    """The newest brewer and what they added, then the earlier brewers if there are any."""
+    last, brewers = state.get("last"), state.get("brewers", [])
+    if not last:
+        return f"<br><sub>recent brewers: {handles(brewers)}</sub>"
+    credit = f"<br><sub>latest: {handles([last['by']])} added {brew.describe(last['ingredients'])}</sub>"
+    earlier = [b for b in brewers if b != last["by"]]
+    if earlier:
+        credit += f"<br><sub>before that: {handles(earlier)}</sub>"
+    return credit
+
+
 def refresh_readme(state: dict) -> None:
     history = forest.load_history()
     g_credit = f"<strong>{forest.summary(history)}</strong>" + "".join(
@@ -92,13 +104,7 @@ def refresh_readme(state: dict) -> None:
         i.label.lower() + (f" ×{keys.count(i.key)}" if keys.count(i.key) > 1 else "")
         for i in brew.INGREDIENTS if i.key in keys
     )
-    b_credit = (
-        f"<strong>Now brewing: {brew.potion_name(keys)}</strong><br><sub>in the pot: {inside}</sub>"
-        f"<br><sub>recent brewers: {handles(state.get('brewers', []))}</sub>"
-    )
-    last = state.get("last")
-    if last:
-        b_credit += f"<br><sub>latest: @{last['by']} added {brew.describe(last['ingredients'])}</sub>"
+    b_credit = f"<strong>Now brewing: {brew.potion_name(keys)}</strong><br><sub>in the pot: {inside}</sub>{brewer_credit(state)}"
     update_readme_marker("BREW:CREDITS", b_credit)
 
 

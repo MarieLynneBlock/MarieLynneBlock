@@ -159,6 +159,17 @@ class RequestTests(unittest.TestCase):
         self.assertEqual(state["last"], {"by": "visitor", "ingredients": ["nightshade"]})
         json.dumps(state)
 
+    def test_the_latest_brewer_is_credited_once(self):
+        state = {"brewers": ["visitor"], "last": {"by": "visitor", "ingredients": ["ember"]}}
+        credit = playground.brewer_credit(state)
+        self.assertEqual(credit.count("@visitor"), 1)
+        self.assertNotIn("before that", credit)
+
+        state["brewers"].append("earlier")
+        credit = playground.brewer_credit(state)
+        self.assertEqual(credit.count("@visitor"), 1)
+        self.assertIn("@earlier", credit.split("before that")[1])
+
     def test_only_the_owner_can_overfill_the_ladle(self):
         recipe = "brew: " + " ".join(["ember"] * (brew.MAX_PER_ISSUE + 1))
         with self.assertRaisesRegex(playground.Refusal, "more than"):
