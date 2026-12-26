@@ -214,13 +214,13 @@ moons between the chapters glow in it.
 
 <p align="center">
 <!-- BREW:CREDITS:START -->
-<strong>Now brewing: Moonlit Potion of Dragon's Breath</strong><br><sub>in the pot: stardust · moonwater · nightshade · ember ×2 · cat's whisker · rune</sub><br><sub>recent brewers: <a href="https://github.com/MarieLynneBlock">@MarieLynneBlock</a></sub><br><sub>latest: @MarieLynneBlock added ember</sub>
+<strong>Now brewing: Moonlit Potion of Dragon's Breath</strong><br><sub>in the pot: stardust · moonwater · nightshade · ember ×2 · cat's whisker · rune</sub><br><sub>latest: <a href="https://github.com/MarieLynneBlock">@MarieLynneBlock</a> added ember</sub>
 <!-- BREW:CREDITS:END -->
 </p>
 
 <p align="center">
   <a href="https://marielynneblock.github.io/MarieLynneBlock/"><strong>Try a recipe first</strong></a><br>
-  <sub>mix a brew and preview the banner in your browser, then send it here</sub>
+  mix a brew and preview the banner in your browser, then send it here
 </p>
 
 <details>
@@ -228,14 +228,17 @@ moons between the chapters glow in it.
   <br>
 
   Every ingredient has its own colour, and the newest one sets the accent of the whole banner: the potion, its vapour and
-  my last name. The cauldron shows all seven, and the potion is named after the two strongest. The moon is not up for a
-  vote: it shows tonight's real phase, checked nightly.
+  my last name. In the room above it colours the title, the candles, the steam and the notes that rise from the spell book.
+  The cauldron shows all seven, in the liquid, the bubbles and the drips down its side, and the potion is named after the
+  two strongest. The moon is not up for a vote: it shows tonight's real phase, checked nightly.
+
+  *Carmen* means both song and spell, which is why the book sings. Nobody has checked what is in the cat's whisker jar.
 
   The jars are just issue titles, so you can write your own recipe of up to three: `brew: nightshade ember rune`.
 
   Source: [`brew.py`](generators/brew/brew.py) for the rules, [`banner.py`](generators/brew/banner.py) for the banner,
-  [`cauldron.py`](generators/brew/cauldron.py) for the pot and
-  [`jars.py`](generators/brew/jars.py) for the shelf.
+  [`cauldron.py`](generators/brew/cauldron.py) for the hearth and
+  [`jars.py`](generators/brew/jars.py) for the jars and their shelves.
 </details>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-light.svg?v=d432ce667689829c"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
