@@ -359,17 +359,7 @@ my keyboard and two feline QA engineers who sleep on it.
   <p align="center"><sub>rendered daily by <a href="https://github.com/lowlighter/metrics">lowlighter/metrics</a> running in this repo's Actions — self-hosted, so it does not vanish when a free service does.</sub></p>
 </details>
 
-### Let's connect
-
-I'm always up for learning something new, collaborating on odd projects or talking shop about sound, AI and everything in between.
-
-<p align="center">
-  <a href="https://themunchkinalgorithm.world">🪼 Website</a> ·
-  <a href="https://www.linkedin.com/in/marielynneblock/">💼 LinkedIn</a> ·
-  <a href="https://huggingface.co/MarieLynneBlock">🤗 Hugging Face</a> ·
-  <a href="https://bandcamp.com/marielynneblock">🎧 Bandcamp</a> ·
-  <a href="https://steamcommunity.com/id/KaptajnNord">🎮 Steam</a>
-</p>
+<br>
 
 <p align="center">
   <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2FMarieLynneBlock">
@@ -406,4 +396,4 @@ I'm always up for learning something new, collaborating on odd projects or talki
   `toolbox.yaml`, `BOOKS` in `library.py` and the brew `state.json` for your own living README.
 </details>
 
-<p align="center"><sub>Created with 🫀 and 🧠 by Marie-Lynne Block · ©2026 · nothing on this page is a static image</sub></p>
+<p align="center"><sub>Created with 🫀 and 🧠 by Marie-Lynne Block · ©2027</sub></p>
