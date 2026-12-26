@@ -7,16 +7,25 @@ A cover is an object with its own colours, so it has no light and dark variants.
 from __future__ import annotations
 
 import math
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "brew"))
 
+import banner  # noqa: E402
+import brew  # noqa: E402
 import grimoire  # noqa: E402
-from nord import ASSETS, FONT, Theme, esc, write_pair  # noqa: E402
+from nord import (  # noqa: E402
+    ASSETS, COVER, FONT, Theme, esc, legible, update_readme_asset_links, write_pair,
+)
 
 OUT_DIR = ASSETS / "library"
+RULE_STEM = OUT_DIR / "moons"
+RULE_LINK_RE = re.compile(r"assets/library/moons-(?:dark|light)\.svg(?:[?#][^\"'<>\s]*)?(?=[\"'])")
+GITHUB_DARK = "#22272E"  # the dimmed theme, the lightest of GitHub's dark pages
 WIDTH, HEIGHT = 300, 420
 SPINE = 22
 CENTRE = SPINE + (WIDTH - SPINE - 8) / 2
@@ -272,20 +281,45 @@ def render(book: Book) -> str:
     )
 
 
-def render_rule(theme: Theme) -> str:
-    """Seven moons on a line; the light passes along them."""
-    width, height, middle = 900, 44, 22
-    moons = "".join(
-        f'<g class="moon" style="animation-delay:{index * .7:.1f}s">'
-        f'{grimoire.moon(450 + (index - 3) * 38, middle, 11 if index == 3 else 8, phase, theme.accent, theme.accent)}</g>'
-        for index, phase in enumerate((.09, .2, .3, .5, .7, .8, .91))
-    )
+def rule_colours(theme: Theme) -> list[str]:
+    """The banner's night purples and blue, lifted in the dark until they show on GitHub's page."""
+    night = COVER["dark"]
+    return [legible(colour, GITHUB_DARK, 2.6) for colour in night] if theme.name == "dark" else list(night)
+
+
+def render_rule(theme: Theme, ingredient: str | None = None) -> str:
+    """Seven moons on a line; light in the colour of the newest ingredient passes along them."""
+    key = ingredient or (brew.pot(brew.load_state()) or [None])[-1]
+    glow = banner.accent(key, theme) if key else theme.accent
+    width, height = 900, 84
+    middle = height // 2
+    moons = lights = ""
+    for index, phase in enumerate((.09, .2, .3, .5, .7, .8, .91)):
+        x, r = 450 + (index - 3) * 38, 11 if index == 3 else 8
+        moons += grimoire.moon(x, middle, r, phase, "url(#night)", "url(#night)")
+        lights += (
+            f'<g class="light" style="animation-delay:{index * .7:.1f}s">'
+            f'<circle cx="{x}" cy="{middle}" r="{r * 2.2:g}" fill="url(#halo)"/>'
+            f"{grimoire.moon(x, middle, r, phase, glow, glow)}</g>"
+        )
+    # In user space, because a horizontal line has no height for a gradient to be measured against.
+    stops = "".join(f'<stop offset="{at}" stop-color="{c}"/>' for at, c in zip((0, .55, 1), rule_colours(theme)))
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">'
-        "<style>@keyframes wax{0%,40%,100%{opacity:.45}12%{opacity:1}}.moon{animation:wax 4.9s ease-in-out infinite}"
-        "@media(prefers-reduced-motion:reduce){.moon{animation:none}}</style>"
-        f'<path d="M20 {middle}H306M594 {middle}H880" stroke="{theme.accent}" opacity=".5"/>{moons}</svg>'
+        "<style>@keyframes wax{0%,40%,100%{opacity:0}12%{opacity:1}}"
+        ".light{opacity:0;animation:wax 4.9s ease-in-out infinite}"
+        "@media(prefers-reduced-motion:reduce){.light{animation:none}.light:nth-child(4){opacity:1}}</style>"
+        f'<defs><linearGradient id="night" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="880" y2="0">{stops}</linearGradient>'
+        f'<radialGradient id="halo"><stop offset=".3" stop-color="{glow}" stop-opacity=".4"/>'
+        f'<stop offset="1" stop-color="{glow}" stop-opacity="0"/></radialGradient></defs>'
+        f'<path d="M20 {middle}H306M594 {middle}H880" stroke="url(#night)"/>{moons}<g>{lights}</g></svg>'
     )
+
+
+def render_rules(ingredient: str | None = None) -> list[Path]:
+    paths = write_pair(RULE_STEM, lambda theme: render_rule(theme, ingredient))
+    update_readme_asset_links(paths, banner.README_PATH, RULE_LINK_RE, "moon rule")
+    return paths
 
 
 def render_all() -> list[Path]:
@@ -295,7 +329,7 @@ def render_all() -> list[Path]:
         path = OUT_DIR / f"{book.key}.svg"
         path.write_text(render(book), encoding="utf-8")
         paths.append(path)
-    return paths + write_pair(OUT_DIR / "moons", render_rule)
+    return paths + render_rules()
 
 
 if __name__ == "__main__":
