@@ -136,8 +136,7 @@ def flask(theme: Theme) -> str:
 
 def lettering(theme: Theme) -> str:
     title = (
-        f'<text x="{TEXT_X}" y="160" fill="{theme.text}" font-family="{grimoire.SERIF}" font-size="84">'
-        f'{esc(FIRST)} <tspan font-style="italic" fill="{theme.accent}">{esc(LAST)}</tspan></text>'
+        grimoire.heading(TEXT_X, 156, f"{FIRST} ", theme.text, 66, second=LAST, second_fill=theme.accent)
     )
     lines = "".join(
         f'<g class="line line-{i}" style="animation-delay:{i * TAGLINE_S - .4:g}s">'
@@ -159,7 +158,7 @@ def scene(keys: list[str], moons: tuple[int, ...], theme: Theme) -> str:
     theme = replace(theme, accent=ACCENT)
     return (
         svg_open(WIDTH, HEIGHT, theme, f"{NAME}. Now brewing: {brew.potion_name(keys)}", f'style="--accent:{colour}"')
-        + f"<defs><style>{grimoire.font_css('roman', 'italic')}{grimoire.RING_CSS}{CSS}</style>"
+        + f"<defs><style>{grimoire.font_css('display')}{grimoire.RING_CSS}{CSS}</style>"
         + cover_gradient(theme) + f'</defs><rect width="{WIDTH}" height="{HEIGHT}" rx="12" fill="url(#cover)"/>'
         + moon(moons, theme) + stars(theme)
         + f'<g transform="translate({EMBLEM_X} {EMBLEM_Y})">{grimoire.ring(EMBLEM_R, theme.text, theme.accent)}{vapour()}'

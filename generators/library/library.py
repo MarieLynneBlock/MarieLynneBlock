@@ -1,7 +1,9 @@
 """Bind the README's bookshelf: python generators/library/library.py.
 
-One animated cover per book in BOOKS, plus the moon-phase rule between chapters.
-A cover is an object with its own colours, so it has no light and dark variants.
+One animated cover and one spine per book in BOOKS, a stand on which the books take turns
+showing their covers, and the moon-phase rule between chapters. To add a book, add it to BOOKS
+and run this file: it also rewrites the shelf in the README.
+A book is an object with its own colours, so it has no light and dark variants.
 """
 
 from __future__ import annotations
@@ -19,7 +21,7 @@ import banner  # noqa: E402
 import brew  # noqa: E402
 import grimoire  # noqa: E402
 from nord import (  # noqa: E402
-    ASSETS, COVER, FONT, Theme, esc, legible, update_readme_asset_links, write_pair,
+    ASSETS, COVER, Theme, esc, legible, update_readme_asset_links, write_pair,
 )
 
 OUT_DIR = ASSETS / "library"
@@ -31,35 +33,53 @@ SPINE = 22
 CENTRE = SPINE + (WIDTH - SPINE - 8) / 2
 CREAM = "#EFE3C6"
 
+# The shelf, in the same units as the covers. Spine images stand edge to edge in the README,
+# so each one carries its own piece of the board and the shelf grows by wrapping.
+SHELF_SCALE = .75
+SHELF_HEIGHT = 448
+BOARD = 428         # top of the board
+SPINE_HEIGHT = 412
+STAND_WIDTH = 340
+TURN = 6.4          # seconds each book spends on the stand
+
 
 @dataclass(frozen=True)
 class Book:
     key: str
-    roman: str          # first title line
-    italic: str         # second title line, in the accent colour
+    first: str          # first title line
+    second: str         # second title line, in the accent colour
     tagline: tuple[str, str, str]  # before, the joke word, after
     dark: str
     light: str
     accent: str
     emblem: str         # name of the drawing function below
-    one_word: bool = False  # roman and italic are halves of one word, set on one line
+    about: str          # what the book holds, for the alt text
+    url: str
+    one_word: bool = False  # first and second are halves of one word, set on one line
 
 
 BOOKS = (
     Book("arcanum-artifex", "Arcanum", "Artifex", ("Occasionally ", "heretical", "."),
-         "#0F0719", "#29173F", "#6FC07C", "eye"),
+         "#0F0719", "#29173F", "#6FC07C", "eye",
+         "prompts, skills and agents", "https://github.com/MarieLynneBlock/arcanum-artifex"),
     Book("bestiarium-artificis", "Bestiarium", "Artificis", ("Mostly ", "tame", "."),
-         "#08140D", "#1B3625", "#D8B054", "pangolin"),
+         "#08140D", "#1B3625", "#D8B054", "pangolin",
+         "a bestiary of AI agents", "https://github.com/MarieLynneBlock/bestiarium-artificis"),
     Book("familiaris", "Famili", "aris", ("Who is walking ", "whom", "?"),
-         "#031115", "#0D3B47", "#C9B4FF", "tracks", one_word=True),
+         "#031115", "#0D3B47", "#C9B4FF", "tracks",
+         "a personal feedback loop for working with AI", "https://github.com/MarieLynneBlock/familiaris", one_word=True),
     Book("sonic-alchemy-lab", "Sonic", "Alchemy Lab", ("Sound, ", "distilled", "."),
-         "#04141B", "#0E3442", "#7FD1E0", "spectrum"),
+         "#04141B", "#0E3442", "#7FD1E0", "spectrum",
+         "notebooks for sound analysis", "https://github.com/MarieLynneBlock/sonic-alchemy-lab"),
     Book("claude-lab", "Claude", "Lab", ("Tested, verified, ", "opinionated", "."),
-         "#1A0808", "#43191A", "#F0A070", "candle"),
+         "#1A0808", "#43191A", "#F0A070", "candle",
+         "notes on Claude Code", "https://github.com/MarieLynneBlock/claude-lab"),
     Book("harmony", "Harmony in", "Algorithmic Beauty", ("Plants you can ", "hear", "."),
-         "#14140A", "#35341A", "#C6D67A", "plant"),
+         "#14140A", "#35341A", "#C6D67A", "plant",
+         "bachelor thesis on L-systems", "https://github.com/MarieLynneBlock/MarieLynneBlock.github.io"),
     Book("munchkin", "The Munchkin", "Algorithm", ("No ", "static", " pixels."),
-         "#0A0F2C", "#1F2A60", "#F2A7C8", "jellyfish"),
+         "#0A0F2C", "#1F2A60", "#F2A7C8", "jellyfish",
+         "my website", "https://themunchkinalgorithm.world"),
 )
 
 CSS = (
@@ -232,25 +252,42 @@ def jellyfish(book: Book) -> str:
 EMBLEMS = {f.__name__: f for f in (eye, pangolin, tracks, spectrum, candle, plant, jellyfish)}
 
 
-# ------------------------------------------------------------------ covers and rule
+# ------------------------------------------------------------------ covers
 
 def lettering(book: Book) -> str:
+    room = WIDTH - SPINE - 40
     if book.one_word:
-        return (
-            f'<text x="{CENTRE:g}" y="308" fill="{CREAM}" font-family="{grimoire.SERIF}" font-size="46" '
-            f'text-anchor="middle">{esc(book.roman)}<tspan fill="{book.accent}" font-style="italic">'
-            f'{esc(book.italic)}</tspan></text>'
-        )
-    size = 36 if max(len(book.roman), len(book.italic)) <= 11 else 30
+        size = min(36, room / grimoire.width(title(book), 1, "display"))
+        return grimoire.heading(CENTRE, 306, book.first, CREAM, size, anchor="middle",
+                                second=book.second, second_fill=book.accent)
+    size = min(30, room / max(grimoire.width(line, 1, "display") for line in (book.first, book.second)))
     return (
-        grimoire.serif(CENTRE, 284, book.roman, CREAM, size, anchor="middle")
-        + grimoire.serif(CENTRE, 284 + size * 1.08, book.italic, book.accent, size, italic=True, anchor="middle")
+        grimoire.heading(CENTRE, 284, book.first, CREAM, size, anchor="middle")
+        + grimoire.heading(CENTRE, 284 + size * 1.25, book.second, book.accent, size, anchor="middle")
     )
 
 
-def render(book: Book) -> str:
+def title(book: Book) -> str:
+    return f"{book.first}{'' if book.one_word else ' '}{book.second}"
+
+
+def tagline(book: Book, x: float, y: float, size: float) -> str:
     before, word, after = book.tagline
-    title = f"{book.roman}{'' if book.one_word else ' '}{book.italic}. {before}{word}{after}"
+    return (
+        f'<text x="{x:g}" y="{y:g}" fill="{CREAM}" font-family="{grimoire.TEXT}" font-size="{size:g}" text-anchor="middle">'
+        f'{esc(before)}<tspan fill="{book.accent}" font-style="italic">{esc(word)}</tspan>{esc(after)}</text>'
+    )
+
+
+def svg(width: float, height: float, label: str, css: str, body: str, scale: float = 1) -> str:
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width * scale:g}" height="{height * scale:g}" '
+        f'viewBox="0 0 {width:g} {height:g}" role="img" aria-label="{esc(label)}"><title>{esc(label)}</title>'
+        f'<style>{grimoire.font_css("display", "text", "text-italic")}{CSS}{css}</style>{body}</svg>'
+    )
+
+
+def cover(book: Book) -> str:
     corners = "".join(
         f'<path d="M0 22V0H22M5 16A11 11 0 0 0 16 5" transform="translate({x} {y}) scale({sx} {sy})"/>'
         for x, y, sx, sy in (
@@ -259,27 +296,216 @@ def render(book: Book) -> str:
         )
     )
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
-        f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label="{esc(title)}"><title>{esc(title)}</title>'
-        f'<style>{grimoire.font_css("roman", "italic")}{CSS}</style>'
-        f'<defs><radialGradient id="cover" cx=".5" cy=".36" r=".75"><stop stop-color="{book.light}"/>'
+        f'<defs><radialGradient id="cover-{book.key}" cx=".5" cy=".36" r=".75"><stop stop-color="{book.light}"/>'
         f'<stop offset="1" stop-color="{book.dark}"/></radialGradient></defs>'
         # page block peeking out behind the cover
         f'<rect x="8" y="6" width="{WIDTH - 9}" height="{HEIGHT - 7}" rx="6" fill="#D9CBA8"/>'
         f'<path d="M12 {HEIGHT - 5}H{WIDTH - 4}M{WIDTH - 4.5} 12V{HEIGHT - 6}" stroke="#A8976F" stroke-width="1" fill="none"/>'
-        f'<rect width="{WIDTH - 6}" height="{HEIGHT - 8}" rx="7" fill="url(#cover)"/>'
+        f'<rect width="{WIDTH - 6}" height="{HEIGHT - 8}" rx="7" fill="url(#cover-{book.key})"/>'
         f'<path d="M7 0H{SPINE}V{HEIGHT - 8}H7A7 7 0 0 1 0 {HEIGHT - 15}V7A7 7 0 0 1 7 0Z" fill="{book.dark}"/>'
         f'<g stroke="{book.accent}" stroke-width="2" opacity=".8"><path d="M0 52H{SPINE}M0 58H{SPINE}'
         f'M0 {HEIGHT - 66}H{SPINE}M0 {HEIGHT - 60}H{SPINE}"/></g>'
         f'<g fill="none" stroke="{book.accent}" stroke-width="1.3" opacity=".85">{corners}</g>'
         f'<g transform="translate({CENTRE:g} 138)">{grimoire.ring(88, CREAM, book.accent)}'
         f'<g fill="none" stroke="{CREAM}" stroke-width="1.6" stroke-linejoin="round">{EMBLEMS[book.emblem](book)}</g></g>'
-        + lettering(book)
-        + f'<text x="{CENTRE:g}" y="364" fill="{CREAM}" font-family="{FONT}" font-size="12.5" text-anchor="middle">'
-        f'{esc(before)}<tspan fill="{book.accent}" font-weight="bold" font-style="italic">{esc(word)}</tspan>{esc(after)}</text>'
-        "</svg>"
+        + lettering(book) + tagline(book, CENTRE, 366, 18)
     )
 
+
+def label(book: Book) -> str:
+    return f"{title(book)}. {''.join(book.tagline)}"
+
+
+def render(book: Book) -> str:
+    return svg(WIDTH, HEIGHT, label(book), "", cover(book))
+
+
+# ------------------------------------------------------------------ spines, stand and shelf
+
+def spine_lines(book: Book) -> tuple[bool, float]:
+    """Whether the title fits on one line of the spine, and its type size."""
+    def fit(largest: float, *lines: str) -> float:
+        return min(largest, 258 / max(grimoire.width(line, 1, "display") for line in lines))
+
+    single = fit(28, title(book))
+    if book.one_word or single >= 21:
+        return True, single
+    return False, fit(25, book.first, book.second)
+
+
+def thickness(book: Book) -> int:
+    return 80 if spine_lines(book)[0] else 104
+
+
+def spine(book: Book) -> str:
+    """The back of a book, SPINE_HEIGHT tall: emblem at the head, title and tagline reading downwards."""
+    width, middle = thickness(book), 253
+    single, size = spine_lines(book)
+    if single:
+        lines = grimoire.heading(
+            middle, 0, book.first + ("" if book.one_word else " "), CREAM, size, anchor="middle",
+            second=book.second, second_fill=book.accent,
+        ) + tagline(book, middle, 25, 18.5)
+    else:
+        lines = (
+            grimoire.heading(middle, -17, book.first, CREAM, size, anchor="middle")
+            + grimoire.heading(middle, 12, book.second, book.accent, size, anchor="middle")
+            + tagline(book, middle, 37, 18.5)
+        )
+    bands = "".join(
+        f'<rect y="{y}" width="{width}" height="9" fill="{book.light}"/><path d="M0 {y}H{width}M0 {y + 9}H{width}"/>'
+        for y in (12, 106, SPINE_HEIGHT - 21)
+    )
+    return (
+        f'<defs><linearGradient id="spine-{book.key}"><stop stop-color="{book.dark}"/><stop offset=".4" stop-color="{book.light}"/>'
+        f'<stop offset="1" stop-color="{book.dark}"/></linearGradient></defs>'
+        f'<rect width="{width}" height="{SPINE_HEIGHT}" rx="5" fill="url(#spine-{book.key})"/>'
+        f'<g stroke="{book.accent}" stroke-width="1.6" opacity=".8">{bands}</g>'
+        f'<g transform="translate({width / 2:g} 64) scale(.5)" fill="none" stroke="{CREAM}" stroke-width="2.6" '
+        f'stroke-linejoin="round">{EMBLEMS[book.emblem](book)}</g>'
+        f'<g transform="translate({width / 2:g} 0) rotate(90)">{lines}</g>'
+    )
+
+
+def board(width: float) -> str:
+    return (
+        f'<rect y="{BOARD}" width="{width:g}" height="16" fill="#3D2A55"/>'
+        f'<rect y="{BOARD}" width="{width:g}" height="3" fill="#7A6096"/>'
+        f'<rect y="{BOARD + 16}" width="{width:g}" height="4" fill="#1C1029"/>'
+    )
+
+
+def spine_size(book: Book) -> tuple[float, int]:
+    """Scale of the book on the shelf, a little different for each, and the width of its image."""
+    scale = (1, .95, .98, .93, .965)[sum(book.key.encode()) % 5]
+    return scale, math.ceil((thickness(book) * scale + 2) / 4) * 4  # a multiple of 4 shows at whole pixels
+
+
+def render_spine(book: Book) -> str:
+    scale, width = spine_size(book)
+    left, top = (width - thickness(book) * scale) / 2, BOARD - SPINE_HEIGHT * scale
+    return svg(
+        width, SHELF_HEIGHT, label(book), "",
+        f'{board(width)}<g transform="translate({left:.2f} {top:.2f}) scale({scale:g})">{spine(book)}</g>', SHELF_SCALE,
+    )
+
+
+def turning(name: str, width: float, count: int) -> str:
+    """Keyframes for a book with a spine of this width: turned from its back to its front, held, and turned back.
+
+    Seen straight on, spine and cover are the two sides of a box: they share an edge, and one narrows
+    with the cosine of the angle while the other widens with its sine.
+    """
+    def percent(seconds: float) -> str:
+        return f"{100 * seconds / (TURN * count):.3f}%"
+
+    steps = []
+    for start, end, opening in ((.6, 1.6, True), (5, 5.8, False)):
+        for index in range(9):
+            t = index / 8
+            eased = t * t * (3 - 2 * t)
+            steps.append((start + (end - start) * t, math.pi / 2 * (eased if opening else 1 - eased)))
+    back, front, dim_back, dim_front = [], [], [], []
+    for seconds, angle in steps:
+        cos, sin = math.cos(angle), math.sin(angle)
+        left = (STAND_WIDTH - width * cos - WIDTH * sin) / 2
+        at = percent(seconds)
+        back.append(f"{at}{{transform:translateX({left:.2f}px) scaleX({cos:.4f})}}")
+        front.append(f"{at}{{transform:translateX({left + width * cos:.2f}px) scaleX({sin:.4f})}}")
+        dim_back.append(f"{at}{{opacity:{.6 * (1 - cos):.3f}}}")
+        dim_front.append(f"{at}{{opacity:{.6 * (1 - sin):.3f}}}")
+
+    def frames(kind: str, rules: list[str]) -> str:
+        # Before the first step and after the last the book stands with its back to us.
+        first, last = (rule[rule.index("{"):] for rule in (rules[0], rules[-1]))
+        return f"@keyframes {kind}-{name}{{0%{first}{''.join(rules)}100%{last}}}"
+
+    return (
+        frames("back", back) + frames("front", front) + frames("dimback", dim_back) + frames("dimfront", dim_front)
+        + "".join(
+            f".{kind}-{name}{{animation-name:{kind}-{name}}}" for kind in ("back", "front", "dimback", "dimfront")
+        )
+    )
+
+
+def render_stand(books: tuple[Book, ...] = ()) -> str:
+    """The books, one after the other, come off the shelf and turn round to show their covers."""
+    books = books or BOOKS
+    count = len(books)
+    height = HEIGHT - 1  # of a closed cover with its pages
+    grow = height / SPINE_HEIGHT
+
+    def percent(seconds: float) -> str:
+        return f"{100 * seconds / (TURN * count):.3f}%"
+
+    widths = sorted({thickness(book) for book in books})
+    css = (
+        f".visit,.visit .t{{animation-duration:{TURN * count:g}s;animation-iteration-count:infinite;animation-timing-function:linear}}"
+        ".visit{visibility:hidden;animation-name:visit}.visit:first-child{visibility:visible}"
+        f"@keyframes visit{{0%{{visibility:visible;opacity:0;transform:translateX(90px)}}"
+        f"{percent(.5)}{{opacity:1;transform:none}}{percent(5.9)}{{opacity:1;transform:none}}"
+        f"{percent(6.35)}{{visibility:visible;opacity:0;transform:translateX(90px)}}"
+        f"{percent(6.39)},100%{{visibility:hidden;opacity:0;transform:translateX(90px)}}}}"
+        + "".join(turning(str(width), width * grow, count) for width in widths)
+        # Without animation the first book simply faces us.
+        + f".back{{transform:scaleX(0)}}.front{{transform:translateX({(STAND_WIDTH - WIDTH) / 2:g}px)}}.dim{{opacity:0}}"
+    )
+    visits = []
+    for index, book in enumerate(books):
+        kind = thickness(book)
+        # Start with the first cover already facing the reader.
+        delay = f'style="animation-delay:{index * TURN - 1.7:.1f}s"'
+        visits.append(
+            f'<g class="visit" {delay}>'
+            f'<g class="t back back-{kind}" {delay}><g transform="scale({grow:.4f})">{spine(book)}'
+            f'<rect class="t dim dimback-{kind}" {delay} width="{kind}" height="{SPINE_HEIGHT}" rx="5"/></g></g>'
+            f'<g class="t front front-{kind}" {delay}>{cover(book)}'
+            f'<rect class="t dim dimfront-{kind}" {delay} width="{WIDTH - 1}" height="{height}" rx="7"/></g></g>'
+        )
+    return svg(
+        STAND_WIDTH, SHELF_HEIGHT, "The books on this shelf, turning round one by one to show their covers", css,
+        f'{board(STAND_WIDTH)}<g transform="translate(0 {BOARD - height})">{"".join(visits)}</g>', SHELF_SCALE,
+    )
+
+
+def shelf_html() -> str:
+    """The stand and the spines. No white space between the images, or the board would show gaps."""
+    tiles = [
+        f'<img src="./assets/library/stand.svg" width="{STAND_WIDTH * SHELF_SCALE:g}" '
+        'alt="A shelf of books. The first one stands face out and keeps changing.">'
+    ] + [
+        f'<a href="{esc(book.url)}"><img src="./assets/library/{book.key}-spine.svg" '
+        f'width="{spine_size(book)[1] * SHELF_SCALE:g}" alt="{esc(alt(book))}"></a>'
+        for book in BOOKS
+    ]
+    # The line breaks sit inside the tags, where they do not count as white space.
+    return '<p align="center">' + "".join(tiles).replace("><img", "\n><img").replace("</a><a ", "</a\n><a ") + "</p>"
+
+
+def covers_html() -> str:
+    links = "\n".join(
+        f'  <a href="{esc(book.url)}"><img src="./assets/library/{book.key}.svg" alt="{esc(alt(book))}" width="32%"></a>'
+        for book in BOOKS
+    )
+    return f'<p align="center">\n{links}\n</p>'
+
+
+def alt(book: Book) -> str:
+    return f"{title(book)}: {book.about}. {''.join(book.tagline)}"
+
+
+def update_shelf() -> None:
+    text = banner.README_PATH.read_text(encoding="utf-8")
+    for marker, content in (("LIBRARY:SHELF", shelf_html()), ("LIBRARY:COVERS", covers_html())):
+        start, end = f"<!-- {marker}:START -->", f"<!-- {marker}:END -->"
+        if start not in text or end not in text:
+            raise RuntimeError(f"The README is missing the {marker} markers")
+        head, rest = text.split(start, 1)
+        text = f"{head}{start}\n{content}\n{end}{rest.split(end, 1)[1]}"
+    banner.README_PATH.write_text(text, encoding="utf-8")
+
+
+# ------------------------------------------------------------------ moon rule
 
 def rule_colours(theme: Theme) -> list[str]:
     """The banner's night purples and blue, lifted in the dark until they show on GitHub's page."""
@@ -326,9 +552,14 @@ def render_all() -> list[Path]:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     paths = []
     for book in BOOKS:
-        path = OUT_DIR / f"{book.key}.svg"
-        path.write_text(render(book), encoding="utf-8")
-        paths.append(path)
+        for name, drawing in ((book.key, render(book)), (f"{book.key}-spine", render_spine(book))):
+            path = OUT_DIR / f"{name}.svg"
+            path.write_text(drawing, encoding="utf-8")
+            paths.append(path)
+    stand = OUT_DIR / "stand.svg"
+    stand.write_text(render_stand(), encoding="utf-8")
+    paths.append(stand)
+    update_shelf()
     return paths + render_rules()
 
 

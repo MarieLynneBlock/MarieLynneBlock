@@ -50,6 +50,21 @@ class GrimoireTests(unittest.TestCase):
                 self.assertEqual((library.OUT_DIR / f"{book.key}.svg").read_text(encoding="utf-8"), rendered)
                 self.assertIn(f"assets/library/{book.key}.svg", readme)
 
+    def test_shelf_and_stand_are_current_and_hold_every_book(self):
+        readme = README.read_text(encoding="utf-8")
+        self.assertIn(library.shelf_html(), readme)
+        self.assertIn(library.covers_html(), readme)
+        self.assertIsNone(re.search(r">\s+<", library.shelf_html()), "white space would show as gaps in the board")
+        stand = library.render_stand()
+        ET.fromstring(stand)
+        self.assertEqual((library.OUT_DIR / "stand.svg").read_text(encoding="utf-8"), stand)
+        for book in library.BOOKS:
+            with self.subTest(book=book.key):
+                rendered = library.render_spine(book)
+                ET.fromstring(rendered)
+                self.assertEqual((library.OUT_DIR / f"{book.key}-spine.svg").read_text(encoding="utf-8"), rendered)
+                self.assertIn(f'id="cover-{book.key}"', stand)
+
     def test_moon_rule_glows_with_the_newest_ingredient(self):
         readme = README.read_text(encoding="utf-8")
         for theme in THEMES:

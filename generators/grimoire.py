@@ -1,4 +1,4 @@
-"""The grimoire look shared by the generators: serif lettering, ringed emblems and moons.
+"""The grimoire look shared by the generators: lettering, ringed emblems and moons.
 
 The ring (ticks, dashed inner circle, accent dot) is the family mark that also
 appears on the banners of arcanum-artifex and bestiarium-artificis.
@@ -7,6 +7,7 @@ appears on the banners of arcanum-artifex and bestiarium-artificis.
 from __future__ import annotations
 
 import base64
+import json
 import math
 from datetime import date
 from pathlib import Path
@@ -14,33 +15,48 @@ from pathlib import Path
 from nord import esc
 
 FONTS = Path(__file__).resolve().parent / "fonts"
-# Newsreader (SIL OFL, see fonts/OFL.txt), subset to basic Latin. GitHub shows SVGs as
-# images, which cannot load external fonts, so the glyphs travel inside each file.
-SERIF = "Grimoire, 'Iowan Old Style', Palatino, Georgia, serif"
+# Titles are set in Metamorphous, the taglines of the books in IM Fell English (both SIL OFL, licences in fonts/).
+# Working text such as buttons and labels keeps the plain code font, FONT in nord.py.
+# They are subset to basic Latin and renamed, as the licence asks of a changed Metamorphous. GitHub shows
+# SVGs as images, which cannot load external fonts, so the glyphs travel inside each file.
+DISPLAY = "'Grimoire Display', 'Iowan Old Style', Palatino, Georgia, serif"
+TEXT = "'Grimoire Text', 'Iowan Old Style', Palatino, Georgia, serif"
+FACES = {
+    "display": ("Grimoire Display", "normal"),  # has no italic: a second colour does that job
+    "text": ("Grimoire Text", "normal"),
+    "text-italic": ("Grimoire Text", "italic"),
+}
+WIDTHS = json.loads((FONTS / "widths.json").read_text(encoding="utf-8"))  # advance of each glyph, in ems
 
 SYNODIC_MONTH = 29.530588
 KNOWN_NEW_MOON = date(2000, 1, 6)
 
 
-def font_css(*styles: str) -> str:
-    """@font-face rules for "roman" and/or "italic"."""
+def font_css(*faces: str) -> str:
+    """@font-face rules for the given FACES."""
     rules = []
-    for style in styles:
-        data = base64.b64encode((FONTS / f"grimoire-{style}.woff2").read_bytes()).decode("ascii")
-        css_style = "italic" if style == "italic" else "normal"
+    for face in faces:
+        family, style = FACES[face]
+        data = base64.b64encode((FONTS / f"grimoire-{face}.woff2").read_bytes()).decode("ascii")
         rules.append(
-            f"@font-face{{font-family:Grimoire;font-style:{css_style};"
+            f"@font-face{{font-family:'{family}';font-style:{style};"
             f"src:url(data:font/woff2;base64,{data}) format('woff2')}}"
         )
     return "".join(rules)
 
 
-def serif(x: float, y: float, content: str, fill: str, size: float, *,
-          italic: bool = False, anchor: str = "start") -> str:
-    style = ' font-style="italic"' if italic else ""
+def width(content: str, size: float, face: str = "text") -> float:
+    """How wide a line is, before kerning."""
+    return size * sum(WIDTHS[face].get(character, .6) for character in content)
+
+
+def heading(x: float, y: float, content: str, fill: str, size: float, *, anchor: str = "start",
+            second: str = "", second_fill: str = "") -> str:
+    """A title in the display face, optionally ending in a second colour."""
+    ending = f'<tspan fill="{second_fill}">{esc(second)}</tspan>' if second else ""
     return (
-        f'<text x="{x:g}" y="{y:g}" fill="{fill}" font-family="{SERIF}" font-size="{size:g}" '
-        f'text-anchor="{anchor}"{style}>{esc(content)}</text>'
+        f'<text x="{x:g}" y="{y:g}" fill="{fill}" font-family="{DISPLAY}" font-size="{size:.4g}" '
+        f'text-anchor="{anchor}">{esc(content)}{ending}</text>'
     )
 
 

@@ -46,7 +46,7 @@ def render(item: brew.Ingredient, theme: Theme) -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" '
         f'role="img" aria-label="{esc(title)}"><title>{esc(title)}</title>'
-        f"<style>{grimoire.font_css('italic')}"
+        f"<style>{grimoire.font_css('display')}"
         "@keyframes slosh{from{transform:translateX(-40px)}to{transform:none}}.slosh{animation:slosh 5s linear infinite}"
         "@keyframes float{from{transform:translateY(3px) rotate(-3deg)}to{transform:translateY(-4px) rotate(3deg)}}"
         ".float{animation:float 3.4s ease-in-out infinite alternate}"
@@ -59,7 +59,7 @@ def render(item: brew.Ingredient, theme: Theme) -> str:
         f'<path d="M54 104V146" stroke="{theme.text}" stroke-width="3" stroke-linecap="round" opacity=".45"/>'
         f'<path d="M78 56L82 34H138L142 56Z" fill="{theme.accent}"/>'
         f'<rect x="66" y="50" width="88" height="10" rx="4" fill="{theme.panel}" stroke="{theme.text}" stroke-width="2.4"/>'
-        + grimoire.serif(110, 211, item.label, theme.text, 27, italic=True, anchor="middle")
+        + grimoire.heading(110, 209, item.label, theme.text, 23, anchor="middle")
         + text(110, 235, item.effect, theme.muted, 14, anchor="middle") + "</svg>"
     )
 
