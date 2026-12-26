@@ -100,11 +100,13 @@ at the roots and the newest in the crown. The leaves follow the seasons, and qui
 
 It grows a little every night, under the moon that was really up there. The cats are supervising.
 
+The berries are merged pull requests, one each. Please don't feed them to the cats.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=aa3b4dba0d6bcce0">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-light.svg?v=00fc45b8a90134c3">
-    <img alt="A commit tree with one limb per active season-year, oldest at the roots and newest in the crown. Seasonal foliage shows winter, spring, summer and autumn; empty years are knots." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=aa3b4dba0d6bcce0" width="900">
+    <img alt="A commit tree with one limb per active season-year, oldest at the roots and newest in the crown. Seasonal foliage shows winter, spring, summer and autumn; empty years are knots. Beside it, one berry bush per year carries a berry for every merged pull request." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=aa3b4dba0d6bcce0" width="900">
   </picture>
 </p>
 
@@ -126,13 +128,16 @@ It grows a little every night, under the moon that was really up there. The cats
   Start with `220`, keep rewriting it (`1 → 21`, `0 → 1[20]20`), then hand the result to a turtle:
   `1` and `2` walk forward and leave wood, `0` is a leaf, `[`/`]` open and close a fork. Turns out algae rules make lovely trees.
 
+  The bushes count merged public pull requests: one bush per calendar year, one berry per merge. Raspberry ones landed in
+  my own repositories, golden ones in someone else's.
+
   The small print, kept small: only public commits that GitHub counts as contributions make it in, so if GitHub
   doesn't see it, neither does the tree. Seasons run on UTC and Northern Hemisphere months, which means December
   already belongs to next year's winter. Leaves are there for the vibes, not one per commit; the real numbers live in
   [`history.json`](generators/garden/history.json).
 
   Curious? Dig into [`forest.py`](generators/garden/forest.py), [`tree.py`](generators/garden/tree.py) and
-  [`lsystem.py`](generators/garden/lsystem.py). The hut, the pines and the cats live in
+  [`lsystem.py`](generators/garden/lsystem.py). The berries grow in [`berries.py`](generators/garden/berries.py). The hut, the pines and the cats live in
   [`forest_floor.py`](generators/garden/forest_floor.py).
 </details>
 
