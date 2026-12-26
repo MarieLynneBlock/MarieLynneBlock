@@ -267,9 +267,9 @@ The cauldron holds seven ingredients. When a new one goes in, the oldest boils o
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/maker/steam-dark.svg?v=21d2cdbc745a5cc8">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/maker/steam-light.svg?v=cb14b7c0623a8462">
-    <img alt="Science, Technology, Engineering, Art and Maths: five ringed emblems showing a microscope, a light bulb, two gears, a palette and a golden spiral, each in a soft glow" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/maker/steam-dark.svg?v=21d2cdbc745a5cc8" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/maker/steam-dark.svg?v=8447c955df2844bf">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/maker/steam-light.svg?v=dc1380d92b55d8cb">
+    <img alt="Science, Technology, Engineering, Art and Maths: five ringed emblems showing a microscope, a light bulb, two gears, a palette and a golden spiral. A black cat naps in the corner below them and now and then looks up" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/maker/steam-dark.svg?v=8447c955df2844bf" width="100%">
   </picture>
   <br>
   <sub>a happy advocate of the full STEAM 💨</sub>

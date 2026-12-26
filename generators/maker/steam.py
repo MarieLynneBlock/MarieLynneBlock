@@ -1,8 +1,8 @@
 """The STEAM emblems of the maker: science, technology, engineering, art and maths, in a warm glow.
 
 Five medallions with the family ring hang on the wall of the study. Like the jars and the chest they
-keep their own colours in both themes. The initials spell STEAM, and a glow in the colour of the
-newest ingredient in the pot passes along them, like the light on the moon rule.
+keep their own colours in both themes. The initials spell STEAM, and the rim of light
+around each medallion has the colour of the newest ingredient in the pot.
 """
 
 from __future__ import annotations
@@ -29,33 +29,43 @@ from nord import (  # noqa: E402
 OUT_STEM = ASSETS / "maker" / "steam"
 LINK_RE = re.compile(r"assets/maker/steam-(?:dark|light)\.svg(?:[?#][^\"'<>\s]*)?(?=[\"'])")
 
-ROOM, HEIGHT = library.ROOM, 236
+ROOM, HEIGHT = library.ROOM, 324
 STEP = 172          # from one medallion to the next
 MIDDLE = 104        # height of their centres
 RING = 58
 DISC = RING + 6
 LABEL = 206
 LABEL_SIZE = 21
+WORD = 270          # baseline of the word under the emblems
+CAT_X, CAT = 54, 1.45  # in the corner, below the line even when it looks up
 CREAM = library.CREAM
-HALO = 112          # radius of the glow behind a disc
+HALO = 82           # radius of the glow behind a disc
 INK = "#1D1130"     # of the discs, as on the lock of the toolbox
 
 CSS = (
     grimoire.RING_CSS
-    + "@keyframes glow{0%,60%,100%{opacity:.45}25%{opacity:1}}.glow{opacity:.45;animation:glow 7s ease-in-out infinite}"
-    "@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}"
-    ".twinkle{animation:twinkle 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}"
+    + "@keyframes breathe{0%,100%{transform:none}42%,50%{transform:scale(1.015,1.11)}}.breathe{animation:breathe 4s ease-in-out infinite}"
+    "@keyframes nod{0%,100%{transform:none}42%,50%{transform:translateY(-1.3px)}}.nod{animation:nod 4s ease-in-out .15s infinite}"
+    # One nap: an ear hears something, the head comes up, looks left and right, blinks slowly and goes down again.
+    "@keyframes twitch{0%,55%,59%,63%,100%{transform:rotate(0)}57%,61%{transform:rotate(15deg)}}"
+    "@keyframes wake{0%,63%,96%,100%{transform:none}69%,73%{transform:translateY(-9px) rotate(-9deg)}"
+    "78%,82%{transform:translateY(-9.5px) rotate(4deg)}88%{transform:translateY(-8px) rotate(-3deg)}}"
+    "@keyframes open{0%,64%,91%,100%{opacity:0;transform:scaleY(.1)}65%{opacity:1;transform:scaleY(.1)}68%,82%{opacity:1;transform:none}"
+    "84%{opacity:1;transform:scaleY(.1)}86%{opacity:1;transform:scaleY(.8)}90%{opacity:1;transform:scaleY(.1)}}"
+    "@keyframes shut{0%,64%,91%,100%{opacity:1}65%,90%{opacity:0}}"
+    ".ear{animation:twitch 16s ease-in-out infinite}.wake{animation:wake 16s ease-in-out infinite}.shut{animation:shut 16s linear infinite}"
+    ".open{opacity:0;animation:open 16s ease-in-out infinite;transform-box:fill-box;transform-origin:center}"
     ".cog{animation:turn 24s linear infinite}.pinion{animation:turn 16s linear infinite reverse}"
     "@keyframes trace{0%{stroke-dashoffset:1}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}"
     ".trace{stroke-dasharray:1;animation:trace 12s ease-in-out infinite}"
-    "@media(prefers-reduced-motion:reduce){*{animation:none!important}.glow{opacity:.75}}"
+    "@media(prefers-reduced-motion:reduce){*{animation:none!important}}"
 )
 
 
-def star(x: float, y: float, r: float, delay: float = 0) -> str:
+def star(x: float, y: float, r: float) -> str:
     q = r * .14
     return (
-        f'<path class="twinkle" style="animation-delay:-{delay:g}s" stroke="none" d="M{x:g} {y - r:g}Q{x + q:g} {y - q:g} {x + r:g} {y:g}'
+        f'<path stroke="none" d="M{x:g} {y - r:g}Q{x + q:g} {y - q:g} {x + r:g} {y:g}'
         f'Q{x + q:g} {y + q:g} {x:g} {y + r:g}Q{x - q:g} {y + q:g} {x - r:g} {y:g}Q{x - q:g} {y - q:g} {x:g} {y - r:g}Z"/>'
     )
 
@@ -83,7 +93,7 @@ def technology(colour: str) -> str:
     return (
         f'<path d="M-8 18C-8 9 -20 6 -20 -8A20 20 0 0 1 20 -8C20 6 8 9 8 18Z" fill="{colour}" fill-opacity=".2"/>'
         '<path d="M-8 23H8M-6 28H6M-2 33H2"/><path d="M-4 18V4L0 0L4 4V18" stroke-width="1.4"/>'
-        f'<path d="{rays}" stroke="{colour}"/><g fill="{colour}">{star(0, -9, 11, 1.2)}</g>'
+        f'<path d="{rays}" stroke="{colour}"/><g fill="{colour}">{star(0, -9, 11)}</g>'
     )
 
 
@@ -118,8 +128,8 @@ def engineering(colour: str) -> str:
 def art(colour: str) -> str:
     """A palette with the Aurora on it, and a brush."""
     paint = "".join(
-        f'<circle class="twinkle" style="animation-delay:-{i * .7:.1f}s" cx="{x}" cy="{y}" r="4.2" fill="{fill}"/>'
-        for i, (x, y, fill) in enumerate(((-19, 5, NORD11), (-16, -8, NORD12), (-4, -15, NORD13), (9, -13, NORD14)))
+        f'<circle cx="{x}" cy="{y}" r="4.2" fill="{fill}"/>'
+        for x, y, fill in ((-19, 5, NORD11), (-16, -8, NORD12), (-4, -15, NORD13), (9, -13, NORD14))
     )
     return (
         f'<path d="M0 -25C-20 -25 -32 -12 -32 3C-32 18 -18 28 -3 28C5 28 6 22 3 17C0 11 4 7 11 8C22 10 31 7 31 -3C31 -17 17 -25 0 -25Z" fill="{colour}" fill-opacity=".25"/>'
@@ -175,12 +185,45 @@ EMBLEMS = (
 TITLE = "Full STEAM: " + ", ".join(emblem.name.lower() for emblem in EMBLEMS)
 
 
+def sleeping_cat(theme: Theme) -> str:
+    """The cat from the forest, curled up on y = 0 with its tail around it. Now and then it looks up."""
+    fur, rim = library.forest_floor._coat(theme)
+    if rim == fur:  # curled up, it needs the line to tell the head and the tail from the rest
+        rim = "#8E7A9E"
+    coat = f'fill="{fur}" stroke="{rim}" stroke-width="1.1" stroke-linejoin="round"'
+    return (
+        f'<g class="breathe"><path d="M-31 0C-35 -15 -23 -26 -7 -26C7 -26 18 -18 21 0Z" {coat}/>'
+        f'<path d="M-28.5 -11C-21 -6 -9 -8.5 3 -8.5C9 -8.5 9 -1.5 4 0" fill="none" stroke="{rim}" stroke-width="1.1" stroke-linecap="round"/></g>'
+        # the chest, hidden behind the head until that comes up
+        f'<path d="M14 0C11 -5 12 -14 18 -14C24 -14 26 -5 23 0Z" {coat}/>'
+        '<g class="nod"><g class="wake" style="transform-origin:17px -6px"><g transform="translate(19.5 20.5) rotate(7 0 -24)">'
+        f'<path class="ear" d="M2 -34L9 -41L9.6 -31Z" {coat} style="transform-origin:6px -33px"/>'
+        f'<path d="M-7 -23C-11 -27 -11 -32 -10 -41L-4 -35H3L9.4 -34C10 -30 9 -26 6 -23C3 -21 -4 -21 -7 -23" {coat}/>'
+        f'<path class="shut" d="M-7 -29.5q2.6 2.6 5.2 0M1.6 -29.5q2.6 2.6 5.2 0" fill="none" stroke="{NORD13}" stroke-width="1.3" stroke-linecap="round"/>'
+        f'<g class="open" fill="{NORD13}"><ellipse cx="-4.4" cy="-29.5" rx="1.9" ry="2.3"/><ellipse cx="3.6" cy="-29.5" rx="1.9" ry="2.3"/></g></g></g></g>'
+    )
+
+
+def word(glow: str, theme: Theme) -> str:
+    """What the initials spell, on a line like the moon rule."""
+    size, spacing = 24, 10
+    letters = "".join(emblem.name[0] for emblem in EMBLEMS)
+    half = (grimoire.width(letters, size, "display") + spacing * (len(letters) - 1)) / 2
+    first, last = (ROOM / 2 + (index - (len(EMBLEMS) - 1) / 2) * STEP for index in (0, len(EMBLEMS) - 1))
+    y = WORD - size * .35
+    return (
+        f'<path d="M{first:g} {y:g}H{ROOM / 2 - half - 24:.1f}M{ROOM / 2 + half + 24:.1f} {y:g}H{last:g}" stroke="{theme.muted}" opacity=".45"/>'
+        f'<text x="{ROOM / 2 - half:.1f}" y="{WORD}" fill="{glow}" font-family="{grimoire.DISPLAY}" font-size="{size}" '
+        f'letter-spacing="{spacing}">{letters}</text>'
+    )
+
+
 def medallion(index: int, emblem: Emblem, theme: Theme) -> str:
     x = ROOM / 2 + (index - (len(EMBLEMS) - 1) / 2) * STEP
     initial = legible(emblem.colour, theme.panel, 4.5)
     return (
         f'<g transform="translate({x:g} {MIDDLE})">'
-        f'<circle class="glow" r="{HALO}" fill="url(#halo)" style="animation-delay:{index * .7 - 7:.1f}s"/><circle r="{DISC}" fill="{INK}"/>'
+        f'<circle r="{HALO}" fill="url(#halo)"/><circle r="{DISC}" fill="{INK}"/>'
         f'<circle r="{RING}" fill="{emblem.colour}" opacity=".08"/>{grimoire.ring(RING, CREAM, emblem.colour)}'
         f'<g fill="none" stroke="{CREAM}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{emblem.draw(emblem.colour)}</g></g>'
         + grimoire.heading(x, LABEL, emblem.name[0], initial, LABEL_SIZE, anchor="middle", second=emblem.name[1:], second_fill=theme.text)
@@ -192,11 +235,12 @@ def render(theme: Theme, ingredient: str | None = None) -> str:
     body = (
         f'<defs><clipPath id="room"><rect width="{ROOM}" height="{HEIGHT}" rx="12"/></clipPath>'
         # brightest where the disc ends
-        f'<radialGradient id="halo"><stop offset="{DISC / HALO:.2f}" stop-color="{glow}" stop-opacity=".6"/>'
-        f'<stop offset=".75" stop-color="{glow}" stop-opacity=".2"/><stop offset="1" stop-color="{glow}" stop-opacity="0"/>'
+        f'<radialGradient id="halo"><stop offset="{DISC / HALO:.2f}" stop-color="{glow}" stop-opacity=".45"/>'
+        f'<stop offset=".87" stop-color="{glow}" stop-opacity=".14"/><stop offset="1" stop-color="{glow}" stop-opacity="0"/>'
         '</radialGradient></defs><g clip-path="url(#room)">'
-        + library.wallpaper(HEIGHT, theme, library.star_grid(HEIGHT - 60))
-        + "".join(medallion(index, emblem, theme) for index, emblem in enumerate(EMBLEMS)) + "</g>"
+        + library.wallpaper(HEIGHT, theme, [])
+        + "".join(medallion(index, emblem, theme) for index, emblem in enumerate(EMBLEMS)) + word(glow, theme)
+        + f'<g transform="translate({CAT_X} {HEIGHT}) scale({CAT})">{sleeping_cat(theme)}</g></g>'
     )
     return library.svg(ROOM, HEIGHT, TITLE, grimoire.font_css("display") + CSS, body)
 
