@@ -195,13 +195,13 @@ The books behind the crystal ball stand on their own. So does the cat.
 
 *Latin for a song, and also for a spell*
 
-This cauldron holds **seven ingredients**. Pick a jar, submit the issue it opens, and about a minute
-later your ingredient colours the flask at the top of this page. The oldest one boils off to make room, so the brew is never finished.
-It also tints [the forest](#capitulum-i--silva): the moonlight, the stars and the smoke from the witch's chimney. Even the
-moons between the chapters glow in it.
+**Pick a jar** and submit the issue it opens. About a minute later, your ingredient colours the potion at the top of this page,
+[the forest](#capitulum-i--silva) and even the moons between the chapters.
+
+The cauldron holds seven ingredients. When a new one goes in, the oldest boils off, so the brew is never finished.
 
 <!-- BREW:SHELF:START -->
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=9db817f7ebd8250c"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-light.svg?v=f57255ce82d51158"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=9db817f7ebd8250c" alt="The Witch Cauldron: a pot over a fire, bubbling in the colours of its seven ingredients. Beside it, a spell book sings and a cat stalks a spark." width="100.000000%" align="top"></picture
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=acc4c7b474b2414d"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-light.svg?v=fba88652e0446faa"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=acc4c7b474b2414d" alt="The Witch Cauldron: a pot over a fire, bubbling in the colours of its seven ingredients. Beside it, a spell book sings and a cat stalks a spark." width="100.000000%" align="top"></picture
 ><a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20stardust&amp;body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/shelf-stardust-dark.svg?v=02c265b005b43e04"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/shelf-stardust-light.svg?v=8d72ae1994c96d45"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/shelf-stardust-dark.svg?v=02c265b005b43e04" alt="Add stardust: starlight gold" width="25.059102%" align="top"></picture></a
 ><a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20moonwater&amp;body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/shelf-moonwater-dark.svg?v=2da7446252bb271f"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/shelf-moonwater-light.svg?v=cc6a8ab80a5b0827"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/shelf-moonwater-dark.svg?v=2da7446252bb271f" alt="Add moonwater: icy blue" width="24.940899%" align="top"></picture></a
 ><a href="https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new?title=brew%3A%20nightshade&amp;body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20%E2%80%94%20a%20workflow%20will%20drop%20this%20into%20the%20cauldron%2C%20redraw%20the%20banner%2C%20then%20close%20this%20issue.%20%F0%9F%AB%A7"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/shelf-nightshade-dark.svg?v=b66576412711bf64"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/shelf-nightshade-light.svg?v=65df9ec4cbcc2f23"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/shelf-nightshade-dark.svg?v=b66576412711bf64" alt="Add nightshade: dusky violet" width="24.940899%" align="top"></picture></a
@@ -220,19 +220,20 @@ moons between the chapters glow in it.
 
 <p align="center">
   <a href="https://marielynneblock.github.io/MarieLynneBlock/"><strong>Try a recipe first</strong></a><br>
-  mix a brew and preview the banner in your browser, then send it here
+  <sub>mix up to three, preview the banner, then send it here</sub>
 </p>
 
 <details>
   <summary><sub>what is in this potion?</sub></summary>
   <br>
 
-  Every ingredient has its own colour, and the newest one sets the accent of the whole banner: the potion, its vapour and
-  my last name. In the room above it colours the title, the candles, the steam and the notes that rise from the spell book.
-  The cauldron shows all seven, in the liquid, the bubbles and the drips down its side, and the potion is named after the
-  two strongest. The moon is not up for a vote: it shows tonight's real phase, checked nightly.
+  The newest ingredient sets the accent: the potion, its vapour and my last name in the banner, and the title, candles,
+  steam and rising notes in the room above.
 
-  *Carmen* means both song and spell, which is why the book sings. Nobody has checked what is in the cat's whisker jar.
+  The cauldron shows all seven, and the two strongest name the potion. The moon is not up for a vote: it shows tonight's
+  real phase.
+
+  The book sings because a *carmen* is both song and spell. Nobody has checked what is in the cat's whisker jar.
 
   The jars are just issue titles, so you can write your own recipe of up to three: `brew: nightshade ember rune`.
 
@@ -254,8 +255,6 @@ moons between the chapters glow in it.
     <img alt="Toolbox: AI & data, audio/DSP, creative coding, languages, platforms, creative tools" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/toolbox/toolbox-dark.svg" width="900">
   </picture>
 </p>
-
-<p align="center"><sub>one SVG, generated from <a href="generators/toolbox/toolbox.yaml">a YAML file</a> — not two hundred badge requests.</sub></p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-light.svg?v=d432ce667689829c"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
 
