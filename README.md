@@ -1,8 +1,8 @@
 <a href="https://themunchkinalgorithm.world">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=093594f90a1efba1">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=96774cb2fb49ddf9">
-    <img alt="Marie-Lynne Block. A flask simmers beside the name, its colour set by the last ingredient a visitor added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=093594f90a1efba1" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=45a599d74dfea322">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=10ecc7e4e4c994a7">
+    <img alt="Marie-Lynne Block. A flask simmers beside the name, its colour set by the last ingredient a visitor added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=45a599d74dfea322" width="100%">
   </picture>
 </a>
 
@@ -103,15 +103,15 @@ above it shows the phase it really had that night. The cats are supervising.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=349b7afc53b5d397">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-light.svg?v=285eed856fb5ff3f">
-    <img alt="A commit tree with one limb per active season-year, oldest at the roots and newest in the crown. Seasonal foliage shows winter, spring, summer and autumn; empty years are knots." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=349b7afc53b5d397" width="900">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=2be44cf63d0c7533">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-light.svg?v=f16368847d66626d">
+    <img alt="A commit tree with one limb per active season-year, oldest at the roots and newest in the crown. Seasonal foliage shows winter, spring, summer and autumn; empty years are knots." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=2be44cf63d0c7533" width="900">
   </picture>
 </p>
 
 <p align="center">
 <!-- GARDEN:CREDITS:START -->
-<strong>1,985 public commit contributions | 2016-2027 season-years</strong><br><sub>Grown from public commit history · refreshed nightly</sub>
+<strong>2,121 public commit contributions | 2016-2027 season-years</strong><br><sub>Grown from public commit history · refreshed nightly</sub>
 <!-- GARDEN:CREDITS:END -->
 </p>
 

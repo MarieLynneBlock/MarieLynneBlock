@@ -1,6 +1,6 @@
 {
   "login": "MarieLynneBlock",
-  "through": "2026-12-25",
+  "through": "2026-12-26",
   "source": "GitHub public commit contributions",
   "years": [
     {
@@ -332,9 +332,9 @@
           }
         },
         "autumn": {
-          "commits": 56,
+          "commits": 95,
           "repositories": {
-            "MarieLynneBlock/MarieLynneBlock": 36,
+            "MarieLynneBlock/MarieLynneBlock": 75,
             "MarieLynneBlock/arcanum-artifex": 20
           }
         }
@@ -344,10 +344,11 @@
       "year": 2027,
       "seasons": {
         "winter": {
-          "commits": 30,
+          "commits": 127,
           "repositories": {
-            "MarieLynneBlock/MarieLynneBlock": 22,
-            "MarieLynneBlock/bestiarium-artificis": 8
+            "MarieLynneBlock/MarieLynneBlock": 110,
+            "MarieLynneBlock/bestiarium-artificis": 8,
+            "MarieLynneBlock/familiaris": 9
           }
         },
         "spring": {
