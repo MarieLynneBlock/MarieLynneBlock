@@ -56,9 +56,10 @@ class GrimoireTests(unittest.TestCase):
             released = self.assertIn if book.url else self.assertNotIn
             released(f'id="cover-{book.key}"', images["stand-dark.svg"])
             released(f'<a href="{book.url or "#"}"><picture><source media="(prefers-color-scheme: dark)" '
-                     f'srcset="./assets/library/{book.key}-spine-dark.svg', library.shelf_html())
+                     f'srcset="{library.IMAGES}/{book.key}-spine-dark.svg', library.shelf_html())
             self.assertEqual("Not available yet." in images[f"{book.key}-spine-dark.svg"], not book.url)
         self.assertNotIn('href=""', library.shelf_html())
+        self.assertNotIn('"./assets/library/', readme, "GitHub drops the version from relative links")
         self.assertIn("prefers-reduced-motion", images["stand-dark.svg"])
 
     def test_books_fit_on_their_boards(self):
