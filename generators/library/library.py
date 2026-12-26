@@ -753,24 +753,47 @@ def layout(books: tuple[Book, ...]) -> list[Slice]:
     return slices
 
 
+# The boards of a shelf: the front, the light along its edge and the shadow below.
+WOOD = {"dark": ("#3D2A55", "#7A6096", "#1C1029"), "light": ("#8E7A9E", "#B7A6C4", "#5F4B72")}
+
+
+def wallpaper(height: float, theme: Theme, stars: list[tuple[int, int]]) -> str:
+    """The wall of a room this tall, with small stars centred on the given points."""
+    pattern = "".join(f"M{x} {y - 5}q1 4 5 5q-4 1 -5 5q-1 -4 -5 -5q4 -1 5 -5Z" for x, y in stars)
+    return (
+        f'<defs>{cover_gradient(theme)}</defs>'
+        f'<rect width="{ROOM}" height="{height}" rx="12" fill="url(#cover)"/>'
+        f'<path d="{pattern}" fill="{theme.grid}" opacity=".35"/>'
+    )
+
+
+def board(base: float, theme: Theme) -> str:
+    """A shelf across the room, 16 thick, with its top at base."""
+    wood, edge, shade = WOOD[theme.name]
+    return (
+        f'<path d="M0 {base}H{ROOM}V{base + 13}H0Z" fill="{wood}"/><path d="M0 {base}H{ROOM}v2.5H0Z" fill="{edge}"/>'
+        f'<path d="M0 {base + 13}H{ROOM}v3H0Z" fill="{shade}"/>'
+    )
+
+
+def star_grid(bottom: float) -> list[tuple[int, int]]:
+    """Where the stars on the wallpaper go, down to this height."""
+    return [
+        (x, y) for line, y in enumerate(range(30, math.ceil(bottom), 44)) for x in range(20 + 22 * (line % 2), ROOM, 44)
+    ]
+
+
 def wall(piece: Slice, rows: int, theme: Theme) -> tuple[float, float, str]:
     """Top and height of a slice, with the wallpaper and the board that run through it."""
     top = BOARD + 16 + STOREY * (piece.row - 1) if piece.row else 0
     base = BOARD + STOREY * piece.row
     bottom = base + (PLINTH if piece.row == rows - 1 else 16)
-    stars = "".join(
-        f"M{x} {y - 5}q1 4 5 5q-4 1 -5 5q-1 -4 -5 -5q4 -1 5 -5Z"
-        for line, y in enumerate(range(30, BOARD + STOREY * (rows - 1), 44)) for x in range(20 + 22 * (line % 2), ROOM, 44)
+    last = BOARD + STOREY * (rows - 1)
+    stars = [
+        (x, y) for x, y in star_grid(last)
         if top - 5 < y < base + 5 and piece.left - 5 < x < piece.left + piece.width + 5
-    )
-    wood, edge, shade = ("#3D2A55", "#7A6096", "#1C1029") if theme.name == "dark" else ("#8E7A9E", "#B7A6C4", "#5F4B72")
-    return top, bottom - top, (
-        f'<defs>{cover_gradient(theme)}</defs>'
-        f'<rect width="{ROOM}" height="{BOARD + STOREY * (rows - 1) + PLINTH}" rx="12" fill="url(#cover)"/>'
-        f'<path d="{stars}" fill="{theme.grid}" opacity=".35"/>'
-        f'<path d="M0 {base}H{ROOM}V{base + 13}H0Z" fill="{wood}"/><path d="M0 {base}H{ROOM}v2.5H0Z" fill="{edge}"/>'
-        f'<path d="M0 {base + 13}H{ROOM}v3H0Z" fill="{shade}"/>'
-    )
+    ]
+    return top, bottom - top, wallpaper(last + PLINTH, theme, stars) + board(base, theme)
 
 
 def window(x: float, phase: float, theme: Theme) -> str:
