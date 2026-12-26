@@ -47,6 +47,17 @@ DARK = Theme("dark", bg="#0F0719", panel="#29173F", grid="#47305F", text="#EFE3C
 LIGHT = Theme("light", bg="#EDE9E6", panel="#DED5DA", grid="#BFB2BC", text="#29173F", muted="#5F5266",
               accent="#A32B66")
 THEMES = (DARK, LIGHT)
+# The cover of the banner and the night sky over the forest: Arcanum purple fading to Munchkin blue,
+# or bone fading to a breath of lilac.
+COVER = {"dark": ("#2C1945", "#1F1A4C", "#1B2558"), "light": ("#F4F0EE", "#EDE9E6", "#E6DFEA")}
+
+
+def cover_gradient(theme: Theme) -> str:
+    return (
+        '<linearGradient id="cover" x2="1" y2=".25">'
+        + "".join(f'<stop offset="{at}" stop-color="{c}"/>' for at, c in zip((0, .55, 1), COVER[theme.name]))
+        + "</linearGradient>"
+    )
 
 
 def contrast(a: str, b: str) -> float:
