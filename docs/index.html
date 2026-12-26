@@ -6,6 +6,7 @@
 <title>The Cauldron, a visitor brew · Marie-Lynne Block</title>
 <meta name="description" content="Mix a brew for Marie-Lynne Block's GitHub banner: preview it and send it to the README.">
 <style>
+  @font-face { font-family: "Grimoire Display"; src: url(fonts/grimoire-display.woff2) format("woff2"); font-display: swap; }
   :root {
     --bg: #0F0719; --panel: #29173F; --grid: #47305F; --text: #EFE3C6; --muted: #BDB0C4;
     --accent: #F2A7C8; --warn: #EBCB8B;
@@ -25,9 +26,9 @@
     font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   }
   main { max-width: 940px; margin: 0 auto; padding: 28px 16px 48px; }
-  h1, h2 { font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif; font-weight: normal; }
+  h1, h2 { font-family: "Grimoire Display", "Iowan Old Style", Palatino, Georgia, serif; font-weight: normal; }
   h1 { font-size: 34px; line-height: 1.1; margin: 0 0 6px; }
-  h1 em { color: var(--accent); }
+  h1 em { color: var(--accent); font-style: normal; }
   p { margin: 0; }
   a { color: var(--accent); }
   .muted { color: var(--muted); font-size: 12px; }
@@ -60,7 +61,7 @@
   #status { min-height: 1.5em; }
   #status.warn { color: var(--warn); }
   ol { padding-left: 20px; margin: 8px 0 0; }
-  h2 { font-size: 21px; font-style: italic; margin: 26px 0 0; }
+  h2 { font-size: 20px; margin: 26px 0 0; }
   @media (max-width: 700px) { .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (prefers-reduced-motion: reduce) { .jar { transition: none; } .jar:hover { transform: none; } }
 </style>

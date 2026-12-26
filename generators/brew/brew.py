@@ -151,12 +151,18 @@ def render_all(state: dict) -> list[Path]:
 
 def main() -> None:
     import banner
+    import grimoire
     import jars
 
     state = load_state()
     paths = render_all(state) + jars.render_all()
     paths += write_pair(banner.PREVIEW_STEM, banner.render_preview)
     PAGE_DATA.write_text(page_data(), encoding="utf-8")
+    # Pages only serves docs/, so the live page needs its own copy of the title font.
+    font = PAGE_DATA.parent / "fonts" / "grimoire-display.woff2"
+    font.parent.mkdir(exist_ok=True)
+    font.write_bytes((grimoire.FONTS / font.name).read_bytes())
+    paths.append(font)
     save_state(state)
     for path in paths + [PAGE_DATA]:
         print(f"wrote {path.relative_to(REPO_ROOT)} ({path.stat().st_size // 1024} KB)")

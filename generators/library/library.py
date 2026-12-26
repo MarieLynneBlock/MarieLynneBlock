@@ -21,7 +21,7 @@ import banner  # noqa: E402
 import brew  # noqa: E402
 import grimoire  # noqa: E402
 from nord import (  # noqa: E402
-    ASSETS, COVER, FONT, Theme, esc, legible, update_readme_asset_links, write_pair,
+    ASSETS, COVER, Theme, esc, legible, update_readme_asset_links, write_pair,
 )
 
 OUT_DIR = ASSETS / "library"
@@ -46,8 +46,8 @@ TURN = 6.4          # seconds each book spends on the stand
 @dataclass(frozen=True)
 class Book:
     key: str
-    roman: str          # first title line
-    italic: str         # second title line, in the accent colour
+    first: str          # first title line
+    second: str         # second title line, in the accent colour
     tagline: tuple[str, str, str]  # before, the joke word, after
     dark: str
     light: str
@@ -55,7 +55,7 @@ class Book:
     emblem: str         # name of the drawing function below
     about: str          # what the book holds, for the alt text
     url: str
-    one_word: bool = False  # roman and italic are halves of one word, set on one line
+    one_word: bool = False  # first and second are halves of one word, set on one line
 
 
 BOOKS = (
@@ -255,28 +255,27 @@ EMBLEMS = {f.__name__: f for f in (eye, pangolin, tracks, spectrum, candle, plan
 # ------------------------------------------------------------------ covers
 
 def lettering(book: Book) -> str:
+    room = WIDTH - SPINE - 40
     if book.one_word:
-        return (
-            f'<text x="{CENTRE:g}" y="308" fill="{CREAM}" font-family="{grimoire.SERIF}" font-size="46" '
-            f'text-anchor="middle">{esc(book.roman)}<tspan fill="{book.accent}" font-style="italic">'
-            f'{esc(book.italic)}</tspan></text>'
-        )
-    size = 36 if max(len(book.roman), len(book.italic)) <= 11 else 30
+        size = min(36, room / grimoire.width(title(book), 1, "display"))
+        return grimoire.heading(CENTRE, 306, book.first, CREAM, size, anchor="middle",
+                                second=book.second, second_fill=book.accent)
+    size = min(30, room / max(grimoire.width(line, 1, "display") for line in (book.first, book.second)))
     return (
-        grimoire.serif(CENTRE, 284, book.roman, CREAM, size, anchor="middle")
-        + grimoire.serif(CENTRE, 284 + size * 1.08, book.italic, book.accent, size, italic=True, anchor="middle")
+        grimoire.heading(CENTRE, 284, book.first, CREAM, size, anchor="middle")
+        + grimoire.heading(CENTRE, 284 + size * 1.25, book.second, book.accent, size, anchor="middle")
     )
 
 
 def title(book: Book) -> str:
-    return f"{book.roman}{'' if book.one_word else ' '}{book.italic}"
+    return f"{book.first}{'' if book.one_word else ' '}{book.second}"
 
 
 def tagline(book: Book, x: float, y: float, size: float) -> str:
     before, word, after = book.tagline
     return (
-        f'<text x="{x:g}" y="{y:g}" fill="{CREAM}" font-family="{FONT}" font-size="{size:g}" text-anchor="middle">'
-        f'{esc(before)}<tspan fill="{book.accent}" font-weight="bold" font-style="italic">{esc(word)}</tspan>{esc(after)}</text>'
+        f'<text x="{x:g}" y="{y:g}" fill="{CREAM}" font-family="{grimoire.TEXT}" font-size="{size:g}" text-anchor="middle">'
+        f'{esc(before)}<tspan fill="{book.accent}" font-style="italic">{esc(word)}</tspan>{esc(after)}</text>'
     )
 
 
@@ -284,7 +283,7 @@ def svg(width: float, height: float, label: str, css: str, body: str, scale: flo
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width * scale:g}" height="{height * scale:g}" '
         f'viewBox="0 0 {width:g} {height:g}" role="img" aria-label="{esc(label)}"><title>{esc(label)}</title>'
-        f'<style>{grimoire.font_css("roman", "italic")}{CSS}{css}</style>{body}</svg>'
+        f'<style>{grimoire.font_css("display", "text", "text-italic")}{CSS}{css}</style>{body}</svg>'
     )
 
 
@@ -309,7 +308,7 @@ def cover(book: Book) -> str:
         f'<g fill="none" stroke="{book.accent}" stroke-width="1.3" opacity=".85">{corners}</g>'
         f'<g transform="translate({CENTRE:g} 138)">{grimoire.ring(88, CREAM, book.accent)}'
         f'<g fill="none" stroke="{CREAM}" stroke-width="1.6" stroke-linejoin="round">{EMBLEMS[book.emblem](book)}</g></g>'
-        + lettering(book) + tagline(book, CENTRE, 364, 12.5)
+        + lettering(book) + tagline(book, CENTRE, 366, 18)
     )
 
 
@@ -323,20 +322,15 @@ def render(book: Book) -> str:
 
 # ------------------------------------------------------------------ spines, stand and shelf
 
-def serif_width(content: str) -> float:
-    """Rough width of a serif line in ems; there is no font engine here to ask."""
-    return sum(
-        .86 if c in "mwMW" else .3 if c in "iljtfr' " else .7 if c.isupper() else .52 for c in content
-    )
-
-
 def spine_lines(book: Book) -> tuple[bool, float]:
     """Whether the title fits on one line of the spine, and its type size."""
-    room = 250
-    single = min(35, room / serif_width(title(book)))
-    if book.one_word or single >= 28:
+    def fit(largest: float, *lines: str) -> float:
+        return min(largest, 258 / max(grimoire.width(line, 1, "display") for line in lines))
+
+    single = fit(28, title(book))
+    if book.one_word or single >= 21:
         return True, single
-    return False, min(31, room / max(serif_width(book.roman), serif_width(book.italic)))
+    return False, fit(25, book.first, book.second)
 
 
 def thickness(book: Book) -> int:
@@ -348,16 +342,15 @@ def spine(book: Book) -> str:
     width, middle = thickness(book), 253
     single, size = spine_lines(book)
     if single:
-        lines = (
-            f'<text x="{middle}" y="1" fill="{CREAM}" font-family="{grimoire.SERIF}" font-size="{size:.1f}" text-anchor="middle">'
-            f'{esc(book.roman)}{"" if book.one_word else " "}<tspan fill="{book.accent}" font-style="italic">'
-            f'{esc(book.italic)}</tspan></text>' + tagline(book, middle, 25, 13.5)
-        )
+        lines = grimoire.heading(
+            middle, 0, book.first + ("" if book.one_word else " "), CREAM, size, anchor="middle",
+            second=book.second, second_fill=book.accent,
+        ) + tagline(book, middle, 25, 18.5)
     else:
         lines = (
-            grimoire.serif(middle, -17, book.roman, CREAM, round(size, 1), anchor="middle")
-            + grimoire.serif(middle, 13, book.italic, book.accent, round(size, 1), italic=True, anchor="middle")
-            + tagline(book, middle, 36, 13.5)
+            grimoire.heading(middle, -17, book.first, CREAM, size, anchor="middle")
+            + grimoire.heading(middle, 12, book.second, book.accent, size, anchor="middle")
+            + tagline(book, middle, 37, 18.5)
         )
     bands = "".join(
         f'<rect y="{y}" width="{width}" height="9" fill="{book.light}"/><path d="M0 {y}H{width}M0 {y + 9}H{width}"/>'

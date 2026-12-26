@@ -249,7 +249,7 @@ def _render(
         "<style>"
         "@keyframes sway{0%,100%{transform:rotate(-.5deg)}50%{transform:rotate(.5deg)}}"
         ".limb{animation:sway 9s ease-in-out infinite}"
-        + forest_floor.CSS + (night_sky.CSS if sky else "") + grimoire.font_css("roman", "italic") +
+        + forest_floor.CSS + (night_sky.CSS if sky else "") + grimoire.font_css("display") +
         "@media(prefers-reduced-motion:reduce){.limb{animation:none}}"
         "</style>"
     )
@@ -263,8 +263,7 @@ def _render(
     else:
         parts.append(forest_floor.backdrop(width, base, phase, theme))
     parts.append(
-        f'<text x="28" y="42" fill="{theme.text}" font-family="{grimoire.SERIF}" font-size="30">'
-        f'The Witch <tspan font-style="italic" fill="{theme.accent}">Forest</tspan></text>'
+        grimoire.heading(28, 42, "The Witch ", theme.text, 25, second="Forest", second_fill=theme.accent)
     )
     parts.append(forest_floor.earth(width, base, height, theme))
 

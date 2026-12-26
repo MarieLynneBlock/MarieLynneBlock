@@ -1,8 +1,8 @@
 <a href="https://themunchkinalgorithm.world">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=45a599d74dfea322">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=10ecc7e4e4c994a7">
-    <img alt="Marie-Lynne Block. A flask simmers beside the name, its colour set by the last ingredient a visitor added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=45a599d74dfea322" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=f6fdb6323a9e100b">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-light.svg?v=7d0b342d190af81c">
+    <img alt="Marie-Lynne Block. A flask simmers beside the name, its colour set by the last ingredient a visitor added" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/header/brew-dark.svg?v=f6fdb6323a9e100b" width="100%">
   </picture>
 </a>
 
@@ -105,9 +105,9 @@ The berries are merged pull requests, one each. Please don't feed them to the ca
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=27d16247498c85a3">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-light.svg?v=ea7b28ec0279b56f">
-    <img alt="A commit tree with one limb per active season-year, oldest at the roots and newest in the crown. Seasonal foliage shows winter, spring, summer and autumn; empty years are knots. Beside it, a berry bush carries a berry for every merged pull request. The sky has one star per GitHub star, and a moon in its real phase." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=27d16247498c85a3" width="900">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=41d3cae1bbc86a27">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-light.svg?v=9b6b96e5c19e84e2">
+    <img alt="A commit tree with one limb per active season-year, oldest at the roots and newest in the crown. Seasonal foliage shows winter, spring, summer and autumn; empty years are knots. Beside it, a berry bush carries a berry for every merged pull request. The sky has one star per GitHub star, and a moon in its real phase." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=41d3cae1bbc86a27" width="900">
   </picture>
 </p>
 
@@ -397,7 +397,7 @@ I'm always up for learning something new, collaborating on odd projects or talki
 
   Every SVG exists in a dark and a light variant, picked with `<picture>` and `prefers-color-scheme`.
   The banner and tree generators update their image URL versions whenever their SVGs change, avoiding stale caches.
-  The purple, bone and pink, borrowed from the books, are set in [`nord.py`](generators/nord.py); the serif, the ringed emblem and the moon maths
+  The purple, bone and pink, borrowed from the books, are set in [`nord.py`](generators/nord.py); the lettering (Metamorphous for titles, IM Fell English for the taglines of the books), the ringed emblem and the moon maths
   in [`grimoire.py`](generators/grimoire.py). Books are the exception to the light and dark rule: a book is a book.
   A new entry in `BOOKS` gets its spine, its cover and its turn on the stand when `library.py` runs.
   When the social buttons' artwork changes, bump `EDITION` in `social.py` and the README paths to avoid stale image caches;
