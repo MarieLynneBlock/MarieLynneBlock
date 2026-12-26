@@ -10,7 +10,7 @@ import math
 import random
 
 import grimoire
-from nord import NORD13, Theme
+from nord import NORD13, Theme, cover_gradient
 
 CSS = (
     "@keyframes drift{0%,100%{transform:translateX(-30px)}50%{transform:translateX(30px)}}"
@@ -44,6 +44,13 @@ CSS = (
 )
 
 
+# Silhouettes against the cover-coloured sky: the pines from far to near, and the earth.
+PINES = {"dark": ("#1F194A", "#19143D", "#130F30"), "light": ("#DDD5E2", "#D5CBDC", "#CBC0D5")}
+# The lit part of the moon, and the light right around it.
+MOONLIGHT = {"dark": ("#F1E3BC", "#F1E3BC"), "light": ("#F3CF85", "#F6D58E")}
+EARTH = {"dark": "#0D0A20", "light": "#DAD1DF"}
+
+
 def ground(x: float, width: int, base: float) -> float:
     """Height of the forest floor at x: gentle bumps, and a low mound under the commit tree."""
     bumps = 2.6 * math.sin(x / 83 + 1) + 1.7 * math.sin(x / 37) + .8 * math.sin(x / 15 + 2)
@@ -62,7 +69,7 @@ def earth(width: int, base: float, height: float, theme: Theme) -> str:
     edge = "L".join(f"{x} {ground(x, width, base):.1f}" for x in range(0, width + 1, 10))
     return (
         f'<path class="earth" d="M{edge}V{height - 12:g}a12 12 0 0 1 -12 12H12a12 12 0 0 1 -12 -12Z" '
-        f'fill="{_blend(theme.panel, theme.bg, .6)}"/>'
+        f'fill="{EARTH[theme.name]}"/>'
     )
 
 
@@ -94,7 +101,7 @@ def grass(width: int, base: float, theme: Theme) -> str:
                 f"Q{foot + 1:.1f} {y - tall * .5:.1f} {foot + .9:.1f} {y:.1f}Z"
             )
         x += rng.choice((7, 11, 16, 30))
-    colour = _blend(theme.grid, "#6D9E65" if theme.name == "dark" else "#617F45", .5)
+    colour = _blend("#2F2A55" if theme.name == "dark" else theme.grid, "#6D9E65" if theme.name == "dark" else "#617F45", .5)
     return f'<path class="grass" d="{"".join(blades)}" fill="{colour}"/>'
 
 
@@ -131,27 +138,28 @@ def backdrop(
 ) -> str:
     """Everything that stands behind the tree."""
     rng = random.Random(13)
-    lit = "#F1E3BC" if theme.name == "dark" else theme.muted
+    lit, warm = MOONLIGHT[theme.name]
     radius, strength = halo
     strength *= 1 if theme.name == "dark" else .6
-    # Moonlight: strongest at the rim of the moon, then falling away quickly.
+    # Moonlight: strongest at the rim of the moon, then falling away quickly and taking on the colour of the brew.
     light = "".join(
-        f'<stop offset="{(32 + (radius - 32) * t) / radius:.3f}" stop-color="{lit}" '
-        f'stop-opacity="{strength * (1 - t) ** 2.2:.3f}"/>' for t in (0, .15, .3, .5, .7, 1)
+        f'<stop offset="{(32 + (radius - 32) * t) / radius:.3f}" stop-color="{_blend(theme.accent, warm, min(1, .3 + 1.6 * t))}" '
+        f'stop-opacity="{strength * (1 - t) ** 1.9:.3f}"/>' for t in (0, .15, .3, .5, .7, 1)
     )
     parts = [
-        f'<defs><radialGradient id="moonlight">{light}</radialGradient></defs>',
+        f'<defs>{cover_gradient(theme)}<radialGradient id="moonlight">{light}</radialGradient></defs>',
+        f'<path d="M12 0H{width - 12}a12 12 0 0 1 12 12V{base + 30:g}H0V12a12 12 0 0 1 12 -12Z" fill="url(#cover)"/>',
         '<defs><filter id="soft" x="-50%" y="-150%" width="200%" height="400%" '
         'color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="14"/></filter></defs>',
         stars,
         f'<circle class="halo" cx="812" cy="78" r="{radius:.0f}" fill="url(#moonlight)"/>',
         f'<g class="moon" data-phase="{phase:.3f}"><title>{grimoire.moon_name(phase)}</title>'
         f"{grimoire.moon(812, 78, 32, phase, lit, theme.text)}</g>",
-        f'<path d="{_pines(rng, width, base + 14, 80, 235, 44)}" fill="{theme.panel}" opacity=".4"/>',
-        f'<path d="{_pines(rng, width, base + 17, 56, 200, 34)}" fill="{theme.panel}" opacity=".65"/>',
+        f'<path d="{_pines(rng, width, base + 14, 80, 235, 44)}" fill="{PINES[theme.name][0]}"/>',
+        f'<path d="{_pines(rng, width, base + 17, 56, 200, 34)}" fill="{PINES[theme.name][1]}"/>',
         f'<ellipse class="mist" cx="{width / 2:g}" cy="{base - 34:g}" rx="420" ry="16" '
         f'fill="{theme.muted}" opacity=".16" filter="url(#soft)"/>',
-        f'<path d="{_pines(rng, width, base + 20, 28, 135, 40)}" fill="{theme.panel}"/>',
+        f'<path d="{_pines(rng, width, base + 20, 28, 135, 40)}" fill="{PINES[theme.name][2]}"/>',
     ]
     return "".join(parts)
 
@@ -227,8 +235,8 @@ def _hut(x: float, y: float, theme: Theme) -> str:
     """A crooked hut under a roof like a witch's hat, with a fire burning inside."""
     dark = theme.name == "dark"
     roof, rim = _coat(theme)
-    roof = "#160B24" if dark else roof
-    wall, timber = ("#3B2853", "#1D1030") if dark else ("#BBA9B8", "#4A3A5C")
+    roof = "#120C2A" if dark else roof
+    wall, timber = ("#3A2D63", "#17102F") if dark else ("#BBA9B8", "#4A3A5C")
     line = f'stroke="{rim}" stroke-width=".8" stroke-linejoin="round"'
     # Soft puffs of uneven size, close enough to read as one plume but far enough apart to billow.
     smoke = '<g class="plume" style="transform-origin:29px -96px">' + "".join(
@@ -245,9 +253,9 @@ def _hut(x: float, y: float, theme: Theme) -> str:
         '<defs><radialGradient id="hearth">'
         f'<stop offset="0" stop-color="{NORD13}" stop-opacity="{.5 if dark else .7}"/>'
         f'<stop offset="1" stop-color="{NORD13}" stop-opacity="0"/></radialGradient>'
-        f'<radialGradient id="puff"><stop offset="0" stop-color="{theme.muted}" stop-opacity=".75"/>'
-        f'<stop offset=".5" stop-color="{theme.muted}" stop-opacity=".4"/>'
-        f'<stop offset="1" stop-color="{theme.muted}" stop-opacity="0"/></radialGradient></defs>'
+        f'<radialGradient id="puff"><stop offset="0" stop-color="{theme.accent}" stop-opacity=".75"/>'
+        f'<stop offset=".5" stop-color="{theme.accent}" stop-opacity=".4"/>'
+        f'<stop offset="1" stop-color="{theme.accent}" stop-opacity="0"/></radialGradient></defs>'
         f'<g class="hut" transform="translate({x:g} {y:g}) scale({HUT})">{smoke}'
         f'<path d="M23 -52L24 -91L22 -92V-96H36V-92L34 -91L35 -44Z" fill="{wall}" {line}/>'
         f'<path d="M-33 1C-34 -14 -36 -26 -39 -40H35C34 -26 32 -12 32 1Z" fill="{wall}" {line}/>'

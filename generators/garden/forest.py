@@ -11,12 +11,17 @@ import json
 import re
 import subprocess
 import sys
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "brew"))
+
+import banner  # noqa: E402
+import brew  # noqa: E402
 import grimoire  # noqa: E402
 from generators.garden import berries, sky, tree  # noqa: E402
 from nord import ASSETS, update_readme_asset_links, write_pair  # noqa: E402
@@ -261,13 +266,17 @@ def credits(history: dict) -> list[str]:
     return lines
 
 
-def render(history: dict, theme) -> str:
+def render(history: dict, theme, ingredient: str | None = None) -> str:
+    """The forest, with the same accent as the banner: the colour of the newest ingredient in the brew."""
+    key = ingredient or (brew.pot(brew.load_state()) or [None])[-1]
+    if key:
+        theme = replace(theme, accent=banner.accent(key, theme))
     return tree.render(history, theme, SEASONS, summary(history))
 
 
-def render_all() -> list[Path]:
+def render_all(ingredient: str | None = None) -> list[Path]:
     history = load_history()
-    paths = write_pair(OUT_STEM, lambda theme: render(history, theme))
+    paths = write_pair(OUT_STEM, lambda theme: render(history, theme, ingredient))
     update_readme_asset_links(paths, README_PATH, GARDEN_LINK_RE, "garden")
     return paths
 

@@ -105,9 +105,9 @@ The berries are merged pull requests, one each. Please don't feed them to the ca
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=71230b30fad6a11d">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-light.svg?v=694dded524d702af">
-    <img alt="A commit tree with one limb per active season-year, oldest at the roots and newest in the crown. Seasonal foliage shows winter, spring, summer and autumn; empty years are knots. Beside it, a berry bush carries a berry for every merged pull request. The sky has one star per GitHub star, and a moon in its real phase." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=71230b30fad6a11d" width="900">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=27d16247498c85a3">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-light.svg?v=ea7b28ec0279b56f">
+    <img alt="A commit tree with one limb per active season-year, oldest at the roots and newest in the crown. Seasonal foliage shows winter, spring, summer and autumn; empty years are knots. Beside it, a berry bush carries a berry for every merged pull request. The sky has one star per GitHub star, and a moon in its real phase." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=27d16247498c85a3" width="900">
   </picture>
 </p>
 
@@ -133,7 +133,8 @@ The berries are merged pull requests, one each. Please don't feed them to the ca
   public pull request. Raspberry ones landed in my own repositories, golden ones in someone else's.
 
   The sky holds one star for every GitHub star on my public repositories. The moon keeps its real phase, but its glow is
-  mine: the more I contributed in the last seven days, the brighter it gets.
+  mine: the more I contributed in the last seven days, the brighter it gets. Its colour comes from the newest ingredient
+  in [the cauldron](#capitulum-iii--carmen).
 
   The small print, kept small: only public commits that GitHub counts as contributions make it in, so if GitHub
   doesn't see it, neither does the tree. Seasons run on UTC and Northern Hemisphere months, which means December
@@ -170,6 +171,7 @@ The berries are merged pull requests, one each. Please don't feed them to the ca
 
 This cauldron holds **seven ingredients**. Pick a jar, submit the issue it opens, and about a minute
 later your ingredient colours the flask at the top of this page. The oldest one boils off to make room, so the brew is never finished.
+It also tints [the forest](#capitulum-i--silva): the moonlight, the stars and the smoke from the witch's chimney.
 
 <p align="center">
   <picture>
@@ -357,7 +359,7 @@ I'm always up for learning something new, collaborating on odd projects or talki
   |---|---|---|
   | banner and cauldron | [`generators/brew/banner.py`](generators/brew/banner.py) · [`cauldron.py`](generators/brew/cauldron.py) | visitor issues, and nightly for the moon |
   | social buttons | [`generators/social.py`](generators/social.py) | manually: `python generators/social.py` |
-  | commit tree | [`generators/garden/forest.py`](generators/garden/forest.py) · [`tree.py`](generators/garden/tree.py) · [`lsystem.py`](generators/garden/lsystem.py) · [`forest_floor.py`](generators/garden/forest_floor.py) | nightly history sync |
+  | commit tree | [`generators/garden/forest.py`](generators/garden/forest.py) · [`tree.py`](generators/garden/tree.py) · [`lsystem.py`](generators/garden/lsystem.py) · [`forest_floor.py`](generators/garden/forest_floor.py) | nightly history sync, and visitor issues for the colour |
   | bookshelf and moon rule | [`generators/library/library.py`](generators/library/library.py) | manually: `python generators/library/library.py` |
   | ingredient jars and live-page files | [`generators/brew/brew.py`](generators/brew/brew.py) · [`jars.py`](generators/brew/jars.py) | manually: `python generators/brew/brew.py` |
   | live brew page | [`docs/index.html`](docs/index.html) | GitHub Pages, reads the brew state |
