@@ -31,6 +31,9 @@ from nord import (  # noqa: E402
 
 OUT_DIR = ASSETS / "library"
 RULE_STEM = OUT_DIR / "moons"
+# Not a relative link: GitHub redirects those and loses the version on the way, so for a few minutes after a
+# change browsers squeeze the old images into the new widths.
+IMAGES = "https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library"
 RULE_LINK_RE = re.compile(r"assets/library/moons-(?:dark|light)\.svg(?:[?#][^\"'<>\s]*)?(?=[\"'])")
 GITHUB_DARK = "#22272E"  # the dimmed theme, the lightest of GitHub's dark pages
 WIDTH, HEIGHT = 300, 420
@@ -888,7 +891,7 @@ def study(books: tuple[Book, ...] = BOOKS, ingredient: str | None = None, moon: 
 def shelf_html(books: tuple[Book, ...] = BOOKS) -> str:
     """The slices side by side. No white space between them, or the room would show gaps."""
     def source(name: str) -> str:
-        return f"./assets/library/{name}?v={hashlib.sha256((OUT_DIR / name).read_bytes()).hexdigest()[:16]}"
+        return f"{IMAGES}/{name}?v={hashlib.sha256((OUT_DIR / name).read_bytes()).hexdigest()[:16]}"
 
     tiles = []
     for piece in layout(books):
