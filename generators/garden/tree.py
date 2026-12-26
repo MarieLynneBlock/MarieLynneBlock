@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import math
 import random
+import re
 from datetime import date
 
-from generators.garden import berries, forest_floor, lsystem
+from generators.garden import berries, forest_floor, lsystem, sky as night_sky
 import grimoire
-from nord import AURORA, Theme, esc, svg_open, text
+from nord import Theme, esc, svg_open, text
 
 Point = tuple[float, float]
 Palette = tuple[list[str], list[str]]
@@ -186,6 +187,15 @@ def validate_history(years: list[dict], seasons: tuple[str, ...]) -> list[int]:
     return totals
 
 
+def _compact(image: str) -> str:
+    """Write path coordinates as briefly as SVG allows, without moving any of them."""
+    def shorten(match: re.Match[str]) -> str:
+        path = re.sub(r"(\d)\.0(?!\d)", r"\1", match.group(1))
+        path = re.sub(r"(?<![\d.])0\.(?=\d)", ".", path)
+        return f' d="{path.replace(" -", "-")}"'
+    return re.sub(r' d="([^"]*)"', shorten, image)
+
+
 def render(history: dict, theme: Theme, seasons: tuple[str, ...], summary: str) -> str:
     for detail in (1.0, .75, .5, .25, .1, .05):
         image, crown = _render(history, theme, seasons, summary, detail, 0)
@@ -194,6 +204,7 @@ def render(history: dict, theme: Theme, seasons: tuple[str, ...], summary: str) 
         headroom = max(0, math.ceil(CROWN_CEILING - crown))
         if headroom:
             image, _ = _render(history, theme, seasons, summary, detail, headroom)
+        image = _compact(image)
         if len(image.encode("utf-8")) < lsystem.MAX_BYTES:
             return image
     raise OverflowError(
@@ -207,6 +218,7 @@ def _render(
     """Render the tree with headroom extra pixels above it; returns the image and its crown's top y."""
     years = history["years"]
     pull_requests = history.get("pull_requests", [])
+    sky = history.get("sky")
     totals = validate_history(years, seasons)
     maximum_year = max(totals)
     maximum_season = max(
@@ -220,6 +232,9 @@ def _render(
     centre, base, top = width / 2, height - 98, 214 + headroom
     if pull_requests:
         height += 18  # room for the berry caption
+    if sky:
+        night_sky.validate(sky)
+        height += 18  # and for the sky's
     crown = math.inf
     rng = random.Random(years[0]["year"])
     title = f"Commit tree for {history['login']}: {summary}"
@@ -230,36 +245,31 @@ def _render(
     )
     if pull_requests:
         description += f" Beside the tree stand berry bushes. {berries.caption(pull_requests)}"
+    if sky:
+        description += f" {night_sky.caption(sky)}"
     parts = [svg_open(width, height, theme, title), f"<desc>{esc(description)}</desc>"]
     parts.append(
-        "<defs>"
-        '<linearGradient id="aurora" x1="0" y1="0" x2="1" y2="0">'
-        + "".join(
-            f'<stop offset="{index / (len(AURORA) - 1):.2f}" stop-color="{colour}"/>'
-            for index, colour in enumerate(AURORA)
-        )
-        + "</linearGradient>"
-        "</defs>"
         "<style>"
         "@keyframes sway{0%,100%{transform:rotate(-.5deg)}50%{transform:rotate(.5deg)}}"
         ".limb{animation:sway 9s ease-in-out infinite}"
-        + forest_floor.CSS + grimoire.font_css("roman", "italic") +
+        + forest_floor.CSS + (night_sky.CSS if sky else "") + grimoire.font_css("roman", "italic") +
         "@media(prefers-reduced-motion:reduce){.limb{animation:none}}"
         "</style>"
     )
     through = date.fromisoformat(history["through"])
     phase = grimoire.moon_phase(through)
-    parts.append(forest_floor.backdrop(width, base, phase, theme))
+    if sky:
+        parts.append(forest_floor.backdrop(
+            width, base, phase, theme, night_sky.glow(sky["week"]),
+            night_sky.stars(sky["stars"], width, base - 205, theme),
+        ))
+    else:
+        parts.append(forest_floor.backdrop(width, base, phase, theme))
     parts.append(
         f'<text x="28" y="42" fill="{theme.text}" font-family="{grimoire.SERIF}" font-size="30">'
         f'The Witch <tspan font-style="italic" fill="{theme.accent}">Forest</tspan></text>'
     )
-    parts.append(
-        f'<path d="M0 {base + 6}Q{width * .175:.1f} {base - 20} {width * .35:.1f} {base - 6}'
-        f'T{width * .7:.1f} {base - 2}T{width} {base + 2}V{height}H0Z" '
-        f'fill="{theme.panel}" opacity=".55"/>'
-        f'<rect x="0" y="{base + 14}" width="{width}" height="2" fill="url(#aurora)" opacity=".7"/>'
-    )
+    parts.append(forest_floor.earth(width, base, height, theme))
 
     spacing = (base - 62 - top) / max(len(years) - 1, 1)
     anchors = [top if len(years) == 1 else base - 62 - index * spacing for index in range(len(years))]
@@ -378,6 +388,7 @@ def _render(
     crown = min(crown, tip_y - widths[-1] / 2)
     parts.append(
         f'<g class="trunk">{_ribbon(trunk, widths, wood)}'
+        f'{forest_floor.roots(trunk[0][0], max(widths[0] / 2, 3), width, base, wood)}'
         f'<circle cx="{tip_x:.1f}" cy="{tip_y:.1f}" r="{widths[-1] / 2:.1f}" fill="{wood}"/></g>'
     )
 
@@ -392,7 +403,9 @@ def _render(
     if not maximum_year:
         parts.append(text(width / 2, 130, "No public commit contributions recorded yet.", theme.muted, 13, anchor="middle"))
 
-    parts.append(berries.render(pull_requests, history["login"], base + 14, theme))
+    parts.append(berries.render(
+        pull_requests, history["login"], lambda x: forest_floor.ground(x, width, base) + 2, theme,
+    ))
     parts.append(forest_floor.inhabitants(width, base, theme))
     parts.append(_legend(seasons, palettes, theme, base + 34))
     parts.append(text(
@@ -410,5 +423,7 @@ def _render(
     if pull_requests:
         parts.append(berries.legend(theme, 568, base + 34))
         parts.append(text(28, base + 104, berries.caption(pull_requests), theme.muted, 10))
+    if sky:
+        parts.append(text(28, base + (122 if pull_requests else 104), night_sky.caption(sky), theme.muted, 10))
     parts.append("</svg>")
     return "".join(parts), crown

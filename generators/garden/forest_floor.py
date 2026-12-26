@@ -1,10 +1,12 @@
 """Scenery around the commit tree: moon, distant pines, mist, fireflies, a hut and two cats.
 
-Only the moon carries data: it shows the real phase on the day the history was refreshed.
+Only the moon carries data: it shows the real phase on the day the history was refreshed,
+and its halo is as bright as the caller asks for.
 """
 
 from __future__ import annotations
 
+import math
 import random
 
 import grimoire
@@ -26,12 +28,68 @@ CSS = (
 )
 
 
-def _pine(x: float, ground: float, height: float) -> str:
-    """One continuous outline of a four-tiered pine."""
+def ground(x: float, width: int, base: float) -> float:
+    """Height of the forest floor at x: gentle bumps, and a low mound under the commit tree."""
+    bumps = 2.6 * math.sin(x / 83 + 1) + 1.7 * math.sin(x / 37) + .8 * math.sin(x / 15 + 2)
+    mound = 9 * math.exp(-(((x - width / 2) / 95) ** 2))
+    return base + 14 + bumps - mound
+
+
+def _blend(top: str, bottom: str, share: float) -> str:
+    return "#" + "".join(
+        f"{round(int(top[i:i + 2], 16) * share + int(bottom[i:i + 2], 16) * (1 - share)):02X}" for i in (1, 3, 5)
+    )
+
+
+def earth(width: int, base: float, height: float, theme: Theme) -> str:
+    """The forest floor itself, which also carries the legend."""
+    edge = "L".join(f"{x} {ground(x, width, base):.1f}" for x in range(0, width + 1, 10))
+    return (
+        f'<path class="earth" d="M{edge}V{height - 12:g}a12 12 0 0 1 -12 12H12a12 12 0 0 1 -12 -12Z" '
+        f'fill="{_blend(theme.panel, theme.bg, .6)}"/>'
+    )
+
+
+def roots(x: float, half: float, width: int, base: float, fill: str) -> str:
+    """The foot of the trunk, spreading into the ground. half is half the trunk's width."""
+    top = base - 34
+    parts = [f"M{x - half:.1f} {top:.1f}"]
+    # Outline from left to right: down the trunk, over each root's back, and up again.
+    tips = [(x + half * k, ground(x + half * k, width, base) + 4) for k in (-3.6, -1.7, .2, 1.9, 3.4)]
+    parts.append(f"C{x - half:.1f} {base - 8:.1f} {x - half * 1.5:.1f} {base + 1:.1f} {tips[0][0]:.1f} {tips[0][1]:.1f}")
+    for (x1, y1), (x2, y2) in zip(tips, tips[1:]):
+        middle = (x1 + x2) / 2
+        parts.append(f"Q{middle:.1f} {min(y1, y2) - 9:.1f} {x2:.1f} {y2:.1f}")
+    parts.append(f"C{x + half * 1.5:.1f} {base + 1:.1f} {x + half:.1f} {base - 8:.1f} {x + half:.1f} {top:.1f}Z")
+    return f'<path class="roots" d="{"".join(parts)}" fill="{fill}"/>'
+
+
+def grass(width: int, base: float, theme: Theme) -> str:
+    """Tufts along the edge of the ground, so that nothing seems to float above it."""
+    rng = random.Random(41)
+    blades, x = [], 4.0
+    while x < width - 4:
+        for _ in range(rng.randint(2, 5)):
+            foot = x + rng.uniform(-4, 4)
+            y = ground(foot, width, base) + 2
+            tall, lean = rng.uniform(4, 10), rng.uniform(-4, 4)
+            blades.append(
+                f"M{foot - .9:.1f} {y:.1f}Q{foot:.1f} {y - tall * .6:.1f} {foot + lean:.1f} {y - tall:.1f}"
+                f"Q{foot + 1:.1f} {y - tall * .5:.1f} {foot + .9:.1f} {y:.1f}Z"
+            )
+        x += rng.choice((7, 11, 16, 30))
+    colour = _blend(theme.grid, "#3F6B4A" if theme.name == "dark" else "#6D8C58", .45)
+    return f'<path class="grass" d="{"".join(blades)}" fill="{colour}"/>'
+
+
+def _pine(x: float, ground: float, height: float, girth: float = 1) -> str:
+    """One continuous outline of a pine; taller ones are slimmer and carry more tiers."""
+    tiers = 4 + (height > 110) + (height > 170) + (height > 230)
+    widest = girth * min(height * .235, 14 + height * .13)
     left, right = [], []
-    for tier in range(1, 5):
-        y = ground - height + height * .23 * tier
-        half = height * (.055 + .045 * tier)
+    for tier in range(1, tiers + 1):
+        y = ground - height + height * .92 * (tier / tiers) ** .9
+        half = widest * (.25 + .75 * tier / tiers)
         right.append(f"L{x + half:.0f} {y:.0f}L{x + half * .45:.0f} {y - 2:.0f}")
         left.append(f"L{x - half * .45:.0f} {y - 2:.0f}L{x - half:.0f} {y:.0f}")
     return (
@@ -41,30 +99,43 @@ def _pine(x: float, ground: float, height: float) -> str:
 
 
 def _pines(rng: random.Random, width: int, ground: float, low: float, high: float, gap: float) -> str:
-    """A row of pines that dips in the middle, so the commit tree stands in a clearing."""
+    """A row of saplings, grown pines and a few old giants, dipping in the middle to leave a clearing."""
     commands, x = [], -6.0
     while x < width + 10:
         edge = abs(x - width / 2) / (width / 2)
-        height = (low + (high - low) * edge**1.6) * rng.uniform(.75, 1.15)
-        commands.append(_pine(x, ground, height))
-        x += gap * rng.uniform(.7, 1.3)
+        age = rng.choices((rng.uniform(.3, .55), rng.uniform(.65, 1.05), rng.uniform(1.3, 1.65)), (4, 5, 2))[0]
+        height = min((low + (high - low) * edge**1.5) * age, 330)
+        commands.append(_pine(x, ground, height, rng.uniform(.85, 1.15)))
+        x += gap * rng.choice((.35, .7, 1, 1.3, 2)) * (.7 + .3 * age)
     return "".join(commands)
 
 
-def backdrop(width: int, base: float, phase: float, theme: Theme) -> str:
+def backdrop(
+    width: int, base: float, phase: float, theme: Theme, halo: tuple[float, float] = (70, .2), stars: str = "",
+) -> str:
     """Everything that stands behind the tree."""
     rng = random.Random(13)
     lit = "#F1E3BC" if theme.name == "dark" else theme.muted
+    radius, strength = halo
+    strength *= 1 if theme.name == "dark" else .6
+    # Moonlight: strongest at the rim of the moon, then falling away quickly.
+    light = "".join(
+        f'<stop offset="{(32 + (radius - 32) * t) / radius:.3f}" stop-color="{lit}" '
+        f'stop-opacity="{strength * (1 - t) ** 2.2:.3f}"/>' for t in (0, .15, .3, .5, .7, 1)
+    )
     parts = [
+        f'<defs><radialGradient id="moonlight">{light}</radialGradient></defs>',
         '<defs><filter id="soft" x="-50%" y="-150%" width="200%" height="400%" '
         'color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="14"/></filter></defs>',
-        f'<circle cx="812" cy="78" r="46" fill="{lit}" opacity=".12" filter="url(#soft)"/>',
+        stars,
+        f'<circle class="halo" cx="812" cy="78" r="{radius:.0f}" fill="url(#moonlight)"/>',
         f'<g class="moon" data-phase="{phase:.3f}"><title>{grimoire.moon_name(phase)}</title>'
         f"{grimoire.moon(812, 78, 32, phase, lit, theme.text)}</g>",
-        f'<path d="{_pines(rng, width, base + 4, 46, 190, 30)}" fill="{theme.panel}" opacity=".6"/>',
+        f'<path d="{_pines(rng, width, base + 14, 80, 235, 44)}" fill="{theme.panel}" opacity=".4"/>',
+        f'<path d="{_pines(rng, width, base + 17, 56, 200, 34)}" fill="{theme.panel}" opacity=".65"/>',
         f'<ellipse class="mist" cx="{width / 2:g}" cy="{base - 34:g}" rx="420" ry="16" '
         f'fill="{theme.muted}" opacity=".16" filter="url(#soft)"/>',
-        f'<path d="{_pines(rng, width, base + 8, 14, 128, 38)}" fill="{theme.panel}"/>',
+        f'<path d="{_pines(rng, width, base + 20, 28, 135, 40)}" fill="{theme.panel}"/>',
     ]
     return "".join(parts)
 
@@ -113,7 +184,8 @@ def inhabitants(width: int, base: float, theme: Theme) -> str:
         for _ in range(18)
     )
     return (
-        _hut(118, base + 12, theme)
-        + _cat(centre - 62, base + 14, 1, theme) + _cat(centre + 74, base + 14, -1, theme)
-        + fireflies
+        _hut(118, round(ground(118, width, base) + 2, 1), theme)
+        + _cat(centre - 62, round(ground(centre - 62, width, base) + 2, 1), 1, theme)
+        + _cat(centre + 74, round(ground(centre + 74, width, base) + 2, 1), -1, theme)
+        + grass(width, base, theme) + fireflies
     )

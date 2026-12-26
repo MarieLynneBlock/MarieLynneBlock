@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 import random
+from typing import Callable
 
 from nord import NORD13, Theme, esc, text
 
@@ -92,7 +93,7 @@ def _bush(entry: dict, login: str, x: float, ground: float, scale: float, theme:
     return "".join(parts)
 
 
-def render(pull_requests: list[dict], login: str, ground: float, theme: Theme) -> str:
+def render(pull_requests: list[dict], login: str, ground: Callable[[float], float], theme: Theme) -> str:
     """All bushes, oldest on the left; the oldest move across the clearing when the right side is full."""
     validate(pull_requests)
     if not pull_requests:
@@ -112,7 +113,7 @@ def render(pull_requests: list[dict], login: str, ground: float, theme: Theme) -
         x = (meadow[0] + meadow[1] - used) / 2
         for entry, size in zip(entries, sizes):
             half = _radius(size) * scale
-            parts.append(_bush(entry, login, x + half, ground, scale, theme))
+            parts.append(_bush(entry, login, x + half, round(ground(x + half), 1), scale, theme))
             x += 2 * half + GAP
     return "".join(parts)
 

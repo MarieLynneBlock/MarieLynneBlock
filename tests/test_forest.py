@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
-from generators.garden import berries, forest, lsystem, tree
+from generators.garden import berries, forest, lsystem, sky, tree
 from generators import playground
 from nord import THEMES
 
@@ -501,6 +501,7 @@ class ForestTests(unittest.TestCase):
                 patch.dict("os.environ", {"GITHUB_OUTPUT": str(output)}),
                 patch.object(forest, "collect_history", return_value=history) as collect,
                 patch.object(forest, "collect_pull_requests", return_value=[{"year": 2018, "repositories": {"a/b": 2}}]),
+                patch.object(forest, "collect_sky", return_value={"stars": 3, "week": 5}),
                 patch.object(forest, "HISTORY_PATH", cache),
                 patch.object(forest, "OUT_STEM", stem),
                 patch.object(forest, "README_PATH", readme),
@@ -624,7 +625,7 @@ class ForestTests(unittest.TestCase):
                 for index in range(years)
             ]
             for theme in THEMES:
-                root = ET.fromstring(f"<svg>{berries.render(pull_requests, 'me', 500, theme)}</svg>")
+                root = ET.fromstring(f"<svg>{berries.render(pull_requests, 'me', lambda x: 500, theme)}</svg>")
                 bushes = root.findall("g")
                 self.assertEqual(len(bushes), years)
                 for bush, entry in zip(bushes, pull_requests):
@@ -638,6 +639,37 @@ class ForestTests(unittest.TestCase):
                         left - 1 <= x - half and x + half <= right + 1
                         for left, right in (berries.LEFT_MEADOW, berries.RIGHT_MEADOW)
                     ))
+
+    def test_sky_counts_stars_across_pages_and_only_the_last_seven_days(self):
+        def repos(counts, cursor=None):
+            return {"user": {"repositories": {
+                "pageInfo": {"hasNextPage": bool(cursor), "endCursor": cursor},
+                "nodes": [{"stargazerCount": count} for count in counts],
+            }}}
+
+        days = [{"date": f"2026-12-{day}", "contributionCount": 1} for day in range(18, 27)]
+        calendar = {"user": {"contributionsCollection": {"contributionCalendar": {
+            "weeks": [{"contributionDays": days[:4]}, {"contributionDays": days[4:]}],
+        }}}}
+        now = datetime(2026, 12, 26, 3, tzinfo=timezone.utc)
+        with patch.object(forest, "graphql", side_effect=[repos([4, 0], "next"), repos([2]), calendar]):
+            self.assertEqual(forest.collect_sky("me", now), {"stars": 6, "week": 7})
+
+    def test_sky_draws_every_star_clear_of_title_and_moon_without_moving_old_ones(self):
+        for count in (0, 1, 163):
+            root = ET.fromstring(f"<svg>{sky.stars(count, 900, 365, THEMES[0])}</svg>")
+            self.assertEqual(sum(int(path.get("data-stars")) for path in root.iter("path")), count)
+            self.assertEqual(sum(path.get("d").count("M") for path in root.iter("path")), count)
+        points = sky._positions(200, 900, 365)
+        self.assertEqual(points[:163], sky._positions(163, 900, 365))
+        for x, y in points:
+            self.assertFalse(x < 270 and y < 64)
+            self.assertGreater((x - 812) ** 2 + (y - 78) ** 2, 40 ** 2)
+
+    def test_moon_glow_grows_with_the_week_and_has_a_limit(self):
+        glows = [sky.glow(week) for week in (0, 5, 50, 100)]
+        self.assertEqual(glows, sorted(set(glows)))
+        self.assertEqual(sky.glow(100), sky.glow(5000))
 
     def test_published_assets_match_cached_history(self):
         history = forest.load_history()

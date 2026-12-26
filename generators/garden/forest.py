@@ -11,7 +11,7 @@ import json
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -53,6 +53,27 @@ query($login:String!, $cursor:String) {
     pullRequests(states:MERGED, first:100, after:$cursor) {
       pageInfo { hasNextPage endCursor }
       nodes { mergedAt repository { nameWithOwner isPrivate } }
+    }
+  }
+}
+"""
+
+STARS_QUERY = """
+query($login:String!, $cursor:String) {
+  user(login:$login) {
+    repositories(first:100, after:$cursor, privacy:PUBLIC, ownerAffiliations:OWNER, isFork:false) {
+      pageInfo { hasNextPage endCursor }
+      nodes { stargazerCount }
+    }
+  }
+}
+"""
+
+WEEK_QUERY = """
+query($login:String!, $from:DateTime!, $to:DateTime!) {
+  user(login:$login) {
+    contributionsCollection(from:$from, to:$to) {
+      contributionCalendar { weeks { contributionDays { date contributionCount } } }
     }
   }
 }
@@ -179,6 +200,30 @@ def collect_pull_requests(login: str = OWNER) -> list[dict]:
     return [{"year": year, "repositories": dict(sorted(years[year].items()))} for year in sorted(years)]
 
 
+def collect_sky(login: str = OWNER, now: datetime | None = None) -> dict:
+    """Stars on the owner's public repositories, and contributions over the last seven days (UTC)."""
+    now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    stars, cursor, seen_cursors = 0, None, set()
+    while True:
+        page = graphql(STARS_QUERY, login=login, cursor=cursor)["user"]["repositories"]
+        stars += sum(node["stargazerCount"] for node in page["nodes"])
+        if not page["pageInfo"]["hasNextPage"]:
+            break
+        cursor = page["pageInfo"]["endCursor"]
+        if not cursor or cursor in seen_cursors:
+            raise RuntimeError("Invalid repository cursor")
+        seen_cursors.add(cursor)
+    first = (now - timedelta(days=6)).date()
+    start = datetime(first.year, first.month, first.day, tzinfo=timezone.utc)
+    weeks = graphql(WEEK_QUERY, login=login, **{"from": start.isoformat(), "to": now.isoformat()})[
+        "user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+    week = sum(
+        day["contributionCount"] for item in weeks for day in item["contributionDays"]
+        if first.isoformat() <= day["date"] <= now.date().isoformat()
+    )
+    return {"stars": stars, "week": week}
+
+
 def load_history() -> dict:
     if not HISTORY_PATH.exists():
         raise FileNotFoundError(
@@ -191,6 +236,7 @@ def load_history() -> dict:
 def refresh_history() -> dict:
     history = collect_history()
     history["pull_requests"] = collect_pull_requests()
+    history["sky"] = collect_sky()
     HISTORY_PATH.write_text(json.dumps(history, indent=2) + "\n", encoding="utf-8")
     return history
 
