@@ -139,13 +139,14 @@ def render_all(state: dict) -> list[Path]:
     """Redraw the banner, the cauldron, the study and the moon rule. Jars and live-page files only change with the code: see main()."""
     import banner
     import cauldron
+    import jars
     from library import library
 
     state["moon"] = moon_index()
     paths = write_pair(banner.OUT_STEM, lambda t: banner.render(state, t))
     banner.update_readme_links(paths)
     pots = write_pair(cauldron.OUT_STEM, lambda t: cauldron.render(state, t))
-    cauldron.update_readme_links(pots)
+    jars.update_readme()
     newest = (pot(state) or [None])[-1]
     return paths + pots + library.render_study(newest, state["moon"]) + library.render_rules(newest)
 
@@ -156,7 +157,7 @@ def main() -> None:
     import jars
 
     state = load_state()
-    paths = render_all(state) + jars.render_all()
+    paths = jars.render_all() + render_all(state)  # the README links to the jars, so they come first
     paths += write_pair(banner.PREVIEW_STEM, banner.render_preview)
     PAGE_DATA.write_text(page_data(), encoding="utf-8")
     # Pages only serves docs/, so the live page needs its own copy of the title font.

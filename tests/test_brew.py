@@ -86,6 +86,8 @@ class DrawingTests(unittest.TestCase):
                 cauldron.OUT_STEM.with_name(f"cauldron-{theme.name}.svg"): cauldron.render(state, theme),
                 banner.PREVIEW_STEM.with_name(f"banner-{theme.name}.svg"): banner.render_preview(theme),
                 **{jars.OUT_DIR / f"{i.key}-{theme.name}.svg": jars.render(i, theme) for i in brew.INGREDIENTS},
+                **{jars.OUT_DIR / f"shelf-{i.key}-{theme.name}.svg": jars.render_slice(n, theme)
+                   for n, i in enumerate(brew.INGREDIENTS)},
             }
             for path, expected in files.items():
                 with self.subTest(path=path.name):
@@ -93,6 +95,21 @@ class DrawingTests(unittest.TestCase):
                     self.assertTrue(path.read_text(encoding="utf-8") == expected, "stale; run python generators/brew/brew.py")
         self.assertEqual(brew.PAGE_DATA.read_text(encoding="utf-8"), brew.page_data())
 
+
+    def test_every_ingredient_has_a_vessel_that_respects_reduced_motion(self):
+        self.assertEqual(list(jars.VESSELS), [i.key for i in brew.INGREDIENTS])
+        for theme in THEMES:
+            for index in range(len(brew.INGREDIENTS)):
+                self.assertIn("prefers-reduced-motion", jars.render_slice(index, theme))
+
+    def test_a_row_of_jars_is_as_wide_as_the_page(self):
+        x = 0
+        for column in range(jars.PER_ROW):
+            left, width = jars.edges(column)
+            self.assertEqual(left, x)
+            x += width
+        self.assertEqual(x, jars.library.PAGE)
+        self.assertEqual(len(brew.INGREDIENTS) % jars.PER_ROW, 0, "a half-empty row would leave a hole in the room")
 
     def test_accents_are_readable(self):
         for theme in THEMES:
@@ -112,6 +129,10 @@ class ReadmeTests(unittest.TestCase):
             for theme, version in links:
                 path = stem.with_name(f"{stem.name}-{theme}.svg")
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest()[:16], version)
+
+    def test_room_is_current_and_has_no_gaps(self):
+        self.assertIn(jars.room_html(), self.readme)
+        self.assertIsNone(re.search(r">\s+<", jars.room_html()), "white space would show as gaps in the room")
 
     def test_every_ingredient_has_a_jar_that_opens_a_readable_issue(self):
         titles = re.findall(r"issues/new\?title=brew%3A%20(\w+)&", self.readme)
