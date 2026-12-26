@@ -263,22 +263,22 @@ EMBLEMS = {f.__name__: f for f in (eye, pangolin, tracks, spectrum, plant, jelly
 
 # One repeat of the gilt pattern on each book's bands, echoing its emblem: the drawing (the width of
 # a repeat is 2h) and how wide a repeat would like to be. Lines are stroked, "fill" shapes are solid.
+# Few, wide repeats of one simple shape: on a shelf full of books, anything denser turns into noise.
 MOTIFS = {
-    "eye": (13, lambda h: (f"M{-h:.2f} 4.5L0 -4.5L{h:.2f} 4.5", "M0 .2a1.5 1.5 0 1 0 .01 0Z")),
-    "pangolin": (11, lambda h: (
-        f"M{-h:.2f} -4.5Q{-h:.2f} 1 0 1Q{h:.2f} 1 {h:.2f} -4.5M{-h:.2f} 5Q0 5 0 1Q0 5 {h:.2f} 5", "")),
-    "tracks": (16, lambda h: ("", f"M1.8 -4.6A4.6 4.6 0 1 0 4.6 1.6A3.9 3.9 0 0 1 1.8 -4.6ZM{h - 1.2:.2f} 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0Z")),
-    "spectrum": (16, lambda h: (f"M{-h:.2f} 0Q{-h / 2:.2f} -9.5 0 0T{h:.2f} 0", "")),
-    "plant": (20, lambda h: (
-        f"M{-h:.2f} 0Q{-h / 2:.2f} -5 0 0T{h:.2f} 0",
-        f"M{-h / 2:.2f} -2.4q.4 5 5 6.6q.6 -5 -5 -6.6ZM{h / 2:.2f} 2.4q.4 -5 5 -6.6q.6 5 -5 6.6Z")),
-    "jellyfish": (13, lambda h: (f"M{-h:.2f} 4Q{-h:.2f} -4.6 0 -4.6T{h:.2f} 4", "M0 -.8a1.6 1.6 0 1 0 .01 0Z")),
+    "eye": (26, lambda h: (f"M{-h:.2f} 3.5L0 -3.5L{h:.2f} 3.5", "")),
+    "pangolin": (20, lambda h: (f"M{-h:.2f} -3Q{-h:.2f} 3.5 0 3.5Q{h:.2f} 3.5 {h:.2f} -3", "")),
+    "tracks": (26, lambda h: ("", "M1.6 -4A4 4 0 1 0 4 1.4A3.4 3.4 0 0 1 1.6 -4Z")),
+    "spectrum": (27, lambda h: (f"M{-h:.2f} 0Q{-h / 2:.2f} -7 0 0T{h:.2f} 0", "")),
+    "plant": (34, lambda h: (
+        f"M{-h:.2f} 0Q{-h / 2:.2f} -4 0 0T{h:.2f} 0",
+        f"M{-h / 2:.2f} -2q.4 5 5 6.6q.6 -5 -5 -6.6ZM{h / 2:.2f} 2q.4 -5 5 -6.6q.6 5 -5 6.6Z")),
+    "jellyfish": (21, lambda h: (f"M{-h:.2f} 3.5Q{-h:.2f} -3.5 0 -3.5T{h:.2f} 3.5", "")),
 }
 BAND = 21  # height of a band
 
 
 def bands(book: Book, width: float, tops: tuple[float, ...]) -> str:
-    """Raised bands: rounded like the spine, lit from above, with a gilt pattern between double lines."""
+    """Raised bands: rounded like the spine, lit from above, with a faded gilt pattern between two lines."""
     wish, motif = MOTIFS[book.emblem]
     count = max(1, round(width / wish))
     half = width / count / 2
@@ -300,10 +300,9 @@ def bands(book: Book, width: float, tops: tuple[float, ...]) -> str:
     ) + "".join(
         f'<g transform="translate(0 {top:g})"><path d="M0 {BAND}h{width:g}v4h{-width:g}Z" fill="#000" opacity=".35"/>'
         f'{across} fill="url(#{name})"/>{across} fill="url(#{name}-lit)"/>'
-        f'<g fill="none" stroke="{book.accent}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" '
+        f'<g fill="none" stroke="{book.accent}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".7" '
         f'clip-path="url(#{name}-edge)">{repeats}</g>'
-        f'<g stroke="{book.accent}"><path d="M0 .8H{width:g}M0 {BAND - .8}H{width:g}" stroke-width="1.6"/>'
-        f'<path d="M0 3.4H{width:g}M0 {BAND - 3.4}H{width:g}" stroke-width=".7" opacity=".7"/></g></g>'
+        f'<path d="M0 .6H{width:g}M0 {BAND - .6}H{width:g}" stroke="{book.accent}" stroke-width="1.2" opacity=".7"/></g>'
         for top in tops
     )
 
