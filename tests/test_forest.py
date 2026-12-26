@@ -1,6 +1,7 @@
 import copy
 import hashlib
 import json
+import random
 import re
 import subprocess
 import tempfile
@@ -618,27 +619,32 @@ class ForestTests(unittest.TestCase):
                 {"year": 2025, "repositories": {"you/two": 1}},
             ])
 
-    def test_bushes_carry_one_berry_per_pull_request_and_stay_in_the_meadows(self):
-        for years in (1, 4, 12):
+    def test_bush_carries_one_berry_per_pull_request_and_stays_in_the_meadow(self):
+        for years in (1, 4, 14):
             pull_requests = [
                 {"year": 2018 + index, "repositories": {"me/one": 5 * index + 1, "you/two": 3}}
                 for index in range(years)
             ]
+            total = sum(sum(entry["repositories"].values()) for entry in pull_requests)
+            self.assertIn(f"{total:,} merged public pull requests since 2018", berries.caption(pull_requests))
             for theme in THEMES:
                 root = ET.fromstring(f"<svg>{berries.render(pull_requests, 'me', lambda x: 500, theme)}</svg>")
-                bushes = root.findall("g")
-                self.assertEqual(len(bushes), years)
-                for bush, entry in zip(bushes, pull_requests):
-                    dots = bush.findall("circle")
-                    self.assertEqual(len(dots), sum(entry["repositories"].values()))
-                    self.assertEqual(sum(dot.get("fill") == berries.ELSEWHERE[theme.name] for dot in dots), 3)
-                    x, scale = map(float, re.fullmatch(
-                        r"translate\(([\d.]+) 500\) scale\(([\d.]+)\)", bush.get("transform")).groups())
-                    half = berries._radius(len(dots)) * scale
-                    self.assertTrue(any(
-                        left - 1 <= x - half and x + half <= right + 1
-                        for left, right in (berries.LEFT_MEADOW, berries.RIGHT_MEADOW)
-                    ))
+                bush, = root.findall("g")
+                dots = bush.findall("circle")
+                self.assertEqual(len(dots), total)
+                self.assertEqual(sum(dot.get("fill") == berries.ELSEWHERE[theme.name] for dot in dots), 3 * years)
+                scale = float(re.search(r"scale\(([\d.]+)\)", bush.get("transform")).group(1))
+                for dot in dots:
+                    x = berries.CENTRE + float(dot.get("cx")) * scale
+                    self.assertTrue(545 < x < 895, x)
+                    self.assertLess(float(dot.get("cy")), 0)
+
+    def test_straightening_keeps_the_shape_of_a_branch(self):
+        segments, _ = lsystem.turtle(lsystem.expand(5), -90, random.Random(3))
+        joined = lsystem.straighten(segments)
+        self.assertLess(len(joined), len(segments))
+        length = lambda parts: sum(((c - a) ** 2 + (d - b) ** 2) ** .5 for a, b, c, d, _ in parts)
+        self.assertAlmostEqual(length(joined), length(segments), places=6)
 
     def test_sky_counts_stars_across_pages_and_only_the_last_seven_days(self):
         def repos(counts, cursor=None):
@@ -665,6 +671,20 @@ class ForestTests(unittest.TestCase):
         for x, y in points:
             self.assertFalse(x < 270 and y < 64)
             self.assertGreater((x - 812) ** 2 + (y - 78) ** 2, 40 ** 2)
+
+    def test_figures_are_in_the_credits_and_not_in_the_picture(self):
+        history = {
+            **representative_history(), "through": "2026-12-26",
+            "pull_requests": [{"year": 2018, "repositories": {"a/b": 2}}], "sky": {"stars": 163, "week": 1},
+        }
+        lines = " | ".join(forest.credits(history))
+        for figure in ("2 merged public pull requests since 2018", "163 stars", "1 contribution in",
+                       "waning gibbous", "26 Dec 2026", "refreshed nightly"):
+            self.assertIn(figure, lines)
+        labels = {node.text for node in ET.fromstring(forest.render(history, THEMES[0])).findall(".//svg:text", SVG)}
+        self.assertEqual({label.strip() for label in labels}, {
+            "The Witch", *forest.SEASONS, "merged PR", "merged in someone else's repo",
+        })
 
     def test_moon_glow_grows_with_the_week_and_has_a_limit(self):
         glows = [sky.glow(week) for week in (0, 5, 50, 100)]

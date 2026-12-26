@@ -17,7 +17,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from generators.garden import tree  # noqa: E402
+import grimoire  # noqa: E402
+from generators.garden import berries, sky, tree  # noqa: E402
 from nord import ASSETS, update_readme_asset_links, write_pair  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -245,6 +246,19 @@ def summary(history: dict) -> str:
     years = history["years"]
     total = sum(tree.validate_history(years, SEASONS))
     return f"{total:,} public commit contributions | {years[0]['year']}-{years[-1]['year']} season-years"
+
+
+def credits(history: dict) -> list[str]:
+    """The figures behind the picture, as short lines for below it."""
+    through = datetime.fromisoformat(history["through"])
+    lines = ["Oldest year at the roots, newest in the crown, longer limbs for busier years"]
+    if history.get("pull_requests"):
+        lines.append(berries.caption(history["pull_requests"]))
+    if history.get("sky"):
+        lines.append(sky.caption(history["sky"]))
+    phase = grimoire.moon_name(grimoire.moon_phase(through.date()))
+    lines.append(f"Moon that night: {phase} · {through.day} {through:%b %Y} · refreshed nightly")
+    return lines
 
 
 def render(history: dict, theme) -> str:

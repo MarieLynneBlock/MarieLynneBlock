@@ -93,6 +93,6 @@ def glow(week: int) -> tuple[float, float]:
 def caption(sky: dict) -> str:
     stars_, week = sky["stars"], sky["week"]
     return (
-        f"{stars_:,} star{'s' if stars_ != 1 else ''} in the sky, one per star on my public repositories. "
-        f"The moon glows with my last 7 days: {week:,} contribution{'s' if week != 1 else ''}."
+        f"{stars_:,} star{'s' if stars_ != 1 else ''} given to my public repositories · "
+        f"moonlight from {week:,} contribution{'s' if week != 1 else ''} in the last 7 days"
     )

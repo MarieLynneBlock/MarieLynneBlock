@@ -105,15 +105,15 @@ The berries are merged pull requests, one each. Please don't feed them to the ca
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=7715cb9ed4755538">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-light.svg?v=4839d22b5c757b60">
-    <img alt="A commit tree with one limb per active season-year, oldest at the roots and newest in the crown. Seasonal foliage shows winter, spring, summer and autumn; empty years are knots. Beside it, one berry bush per year carries a berry for every merged pull request. The sky has one star per GitHub star, and a moon in its real phase." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=7715cb9ed4755538" width="900">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=71230b30fad6a11d">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-light.svg?v=694dded524d702af">
+    <img alt="A commit tree with one limb per active season-year, oldest at the roots and newest in the crown. Seasonal foliage shows winter, spring, summer and autumn; empty years are knots. Beside it, a berry bush carries a berry for every merged pull request. The sky has one star per GitHub star, and a moon in its real phase." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=71230b30fad6a11d" width="900">
   </picture>
 </p>
 
 <p align="center">
 <!-- GARDEN:CREDITS:START -->
-<strong>2,121 public commit contributions | 2016-2027 season-years</strong><br><sub>Grown from public commit history · refreshed nightly</sub>
+<strong>2,121 public commit contributions | 2016-2027 season-years</strong><br><sub>Oldest year at the roots, newest in the crown, longer limbs for busier years</sub><br><sub>72 merged public pull requests since 2018, one berry each</sub><br><sub>163 stars given to my public repositories · moonlight from 156 contributions in the last 7 days</sub><br><sub>Moon that night: waning gibbous · 26 Dec 2026 · refreshed nightly</sub>
 <!-- GARDEN:CREDITS:END -->
 </p>
 
@@ -129,8 +129,8 @@ The berries are merged pull requests, one each. Please don't feed them to the ca
   Start with `220`, keep rewriting it (`1 → 21`, `0 → 1[20]20`), then hand the result to a turtle:
   `1` and `2` walk forward and leave wood, `0` is a leaf, `[`/`]` open and close a fork. Turns out algae rules make lovely trees.
 
-  The bushes count merged public pull requests: one bush per calendar year, one berry per merge. Raspberry ones landed in
-  my own repositories, golden ones in someone else's.
+  The bush grows from the same grammar, only with many short stems instead of one trunk. It carries one berry per merged
+  public pull request. Raspberry ones landed in my own repositories, golden ones in someone else's.
 
   The sky holds one star for every GitHub star on my public repositories. The moon keeps its real phase, but its glow is
   mine: the more I contributed in the last seven days, the brighter it gets.

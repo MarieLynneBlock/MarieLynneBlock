@@ -19,12 +19,28 @@ CSS = (
     ".firefly{opacity:.5;animation:glow 6s ease-in-out infinite}"
     "@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}"
     ".eyes{animation:blink 5.5s linear infinite;transform-box:fill-box;transform-origin:center}"
-    "@keyframes tail{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}"
+    "@keyframes tail{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(14deg)}}"
     ".tail{animation:tail 4s ease-in-out infinite}"
-    "@keyframes smoke{0%{transform:translate(0,0);opacity:0}25%{opacity:.5}100%{transform:translate(14px,-46px);opacity:0}}"
-    ".smoke{animation:smoke 7s ease-out infinite}"
+    "@keyframes tip{0%,100%{transform:rotate(-26deg)}50%{transform:rotate(30deg)}}"
+    ".tip{animation:tip 4s ease-in-out -.7s infinite}"
+    "@keyframes look{0%,22%,100%{transform:rotate(0)}28%,48%{transform:rotate(11deg)}56%,78%{transform:rotate(-9deg)}86%{transform:rotate(0)}}"
+    ".look{animation:look 11s ease-in-out infinite}"
+    "@keyframes twitch{0%,60%,66%,72%,100%{transform:rotate(0)}63%,69%{transform:rotate(17deg)}}"
+    ".ear{animation:twitch 6.5s ease-in-out infinite}"
+    "@keyframes wiggle{0%,58%,82%,100%{transform:rotate(0)}62%,70%,78%{transform:rotate(3.5deg)}66%,74%{transform:rotate(-2.5deg)}}"
+    ".wiggle{animation:wiggle 8s ease-in-out infinite}"
+    "@keyframes lure{0%,100%{transform:translate(0,0)}25%{transform:translate(9px,-12px)}50%{transform:translate(2px,-21px)}75%{transform:translate(-7px,-8px)}}"
+    ".lure{animation:lure 8s ease-in-out infinite}"
+    "@keyframes follow{0%,100%{transform:rotate(3deg)}25%{transform:rotate(-7deg)}50%{transform:rotate(-15deg)}75%{transform:rotate(-3deg)}}"
+    ".follow{animation:follow 8s ease-in-out .15s infinite both}"
+    "@keyframes smoke{0%{transform:translate(0,3px) scale(.3);opacity:0}12%{opacity:.6}"
+    "35%{transform:translate(3px,-17px) scale(.8)}65%{transform:translate(-2px,-35px) scale(1.3);opacity:.4}"
+    "100%{transform:translate(-15px,-60px) scale(2);opacity:0}}"
+    "@keyframes sway-smoke{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(5deg)}}"
+    ".plume{animation:sway-smoke 6.4s ease-in-out infinite}"
+    ".smoke{animation:smoke 9.1s linear infinite;transform-box:fill-box;transform-origin:center}"
     "@media(prefers-reduced-motion:reduce)"
-    "{.mist,.firefly,.eyes,.tail,.smoke{animation:none}}"
+    "{.mist,.firefly,.eyes,.tail,.tip,.look,.ear,.wiggle,.lure,.follow,.hearth,.plume,.smoke{animation:none}}"
 )
 
 
@@ -78,7 +94,7 @@ def grass(width: int, base: float, theme: Theme) -> str:
                 f"Q{foot + 1:.1f} {y - tall * .5:.1f} {foot + .9:.1f} {y:.1f}Z"
             )
         x += rng.choice((7, 11, 16, 30))
-    colour = _blend(theme.grid, "#3F6B4A" if theme.name == "dark" else "#6D8C58", .45)
+    colour = _blend(theme.grid, "#6D9E65" if theme.name == "dark" else "#617F45", .5)
     return f'<path class="grass" d="{"".join(blades)}" fill="{colour}"/>'
 
 
@@ -140,35 +156,117 @@ def backdrop(
     return "".join(parts)
 
 
-def _cat(x: float, y: float, flip: int, theme: Theme) -> str:
-    """A seated cat, seen from behind the ears forward, on the ground line y."""
-    fur = "#05070F" if theme.name == "dark" else theme.text
-    rim = theme.muted if theme.name == "dark" else theme.text
+CAT, HUT = .68, 1.25  # drawing scales that keep a cat well below the height of the door
+
+
+def _coat(theme: Theme) -> tuple[str, str]:
+    """Fur, and the thin line of light around it."""
+    return ("#05070F", theme.muted) if theme.name == "dark" else (theme.text, theme.text)
+
+
+def _tail(base: str, tip: str, root: tuple[float, float], joint: tuple[float, float], theme: Theme) -> str:
+    """A tail in two parts, so that the tip lags behind the rest."""
+    fur, rim = _coat(theme)
+
+    def strokes(path: str) -> str:
+        return "".join(
+            f'<path d="{path}" fill="none" stroke="{colour}" stroke-width="{width}" stroke-linecap="round"/>'
+            for colour, width in ((rim, 5.8), (fur, 3.8))
+        )
+
     return (
-        f'<g class="cat" transform="translate({x:g} {y:g}) scale({flip} 1)">'
-        f'<path class="tail" d="M9 -3C24 0 27 -10 21 -17" fill="none" stroke="{fur}" stroke-width="4" '
-        f'stroke-linecap="round" style="transform-origin:9px -3px"/>'
-        f'<path d="M-11 0C-13 -13 -9 -20 -7 -23C-11 -27 -11 -32 -10 -40L-4 -35H3L9 -40C10 -32 10 -27 6 -23'
-        f'C10 -18 13 -10 12 0Z" fill="{fur}" stroke="{rim}" stroke-width=".8" stroke-linejoin="round"/>'
-        f'<g class="eyes" fill="{NORD13}"><ellipse cx="-4.4" cy="-29.5" rx="1.9" ry="2.3"/>'
-        f'<ellipse cx="3.6" cy="-29.5" rx="1.9" ry="2.3"/></g></g>'
+        f'<g class="tail" style="transform-origin:{root[0]}px {root[1]}px">{strokes(base)}'
+        f'<g class="tip" style="transform-origin:{joint[0]}px {joint[1]}px">{strokes(tip)}</g>'
+        # The base's fur once more, to hide the seam where the tip begins.
+        f'<path d="{base}" fill="none" stroke="{fur}" stroke-width="3.8" stroke-linecap="round"/></g>'
+    )
+
+
+def _eyes(left: float, right: float, y: float, delay: float = 0) -> str:
+    return (
+        f'<g class="eyes" fill="{NORD13}" style="animation-delay:-{delay}s"><ellipse cx="{left}" cy="{y}" rx="1.9" ry="2.3"/>'
+        f'<ellipse cx="{right}" cy="{y}" rx="1.9" ry="2.3"/></g>'
+    )
+
+
+def _sitting_cat(x: float, y: float, theme: Theme) -> str:
+    """The lookout: sits upright, turns its head and twitches an ear."""
+    fur, rim = _coat(theme)
+    coat = f'fill="{fur}" stroke="{rim}" stroke-width="1.1" stroke-linejoin="round"'
+    return (
+        f'<g class="cat" transform="translate({x:g} {y:g}) scale({CAT})">'
+        + _tail("M9 -3C17 -1 23 -3 25 -8", "M25 -8C27 -13 24 -17 28 -21", (9, -3), (25, -8), theme) +
+        f'<path d="M-11 0C-13 -13 -9 -20 -6 -25H5C10 -18 13 -10 12 0Z" {coat}/>'
+        f'<g class="look" style="transform-origin:0px -24px">'
+        f'<path class="ear" d="M2 -34L9 -41L9.6 -31Z" {coat} style="transform-origin:6px -33px"/>'
+        f'<path d="M-7 -23C-11 -27 -11 -32 -10 -41L-4 -35H3L9.4 -34C10 -30 9 -26 6 -23C3 -21 -4 -21 -7 -23" {coat}/>'
+        f'{_eyes(-4.4, 3.6, -29.5)}</g></g>'
+    )
+
+
+def _stalking_cat(x: float, y: float, theme: Theme) -> str:
+    """The hunter: crouches, follows a firefly with its head and wiggles before the jump it never makes."""
+    fur, rim = _coat(theme)
+    coat = f'fill="{fur}" stroke="{rim}" stroke-width="1.1" stroke-linejoin="round"'
+    glow = NORD13 if theme.name == "dark" else theme.accent
+    return (
+        f'<g class="cat" transform="translate({x:g} {y:g}) scale({CAT})">'
+        f'<g class="wiggle" style="transform-origin:14px 0px">'
+        + _tail("M-20 -7C-27 -5 -31 -8 -32 -14", "M-32 -14C-33 -20 -29 -22 -31 -27", (-20, -7), (-32, -14), theme) +
+        f'<path d="M-20 0C-27 -7 -23 -20 -12 -20C-3 -20 1 -14 9 -14L20 -4C25 -3 25 0 21 0Z" {coat}/>'
+        f'<path d="M-9 0C-4 -3 -5 -10 -11 -11" fill="none" stroke="{rim}" stroke-width=".8" opacity=".6"/></g>'
+        f'<g class="follow" style="transform-origin:10px -13px">'
+        f'<path class="ear" d="M7 -23L7 -31L14 -25Z" {coat} style="transform-origin:10px -24px;animation-delay:-3s"/>'
+        f'<path d="M7 -11C3 -15 4 -21 7 -24L13 -25H16L22 -30C24 -23 25 -17 22 -13C19 -9 11 -8 7 -11Z" {coat}/>'
+        f'{_eyes(11.5, 18.5, -18, 2.1)}</g>'
+        f'<circle class="lure" cx="43" cy="-15" r="2.8" fill="{glow}"/></g>'
     )
 
 
 def _hut(x: float, y: float, theme: Theme) -> str:
-    """A crooked hut with a lit window and a smoking chimney."""
-    wall = theme.bg
-    smoke = "".join(
-        f'<circle class="smoke" cx="{x + 20:g}" cy="{y - 72:g}" r="{r}" fill="{theme.muted}" '
-        f'style="animation-delay:-{delay}s"/>' for r, delay in ((4, 0), (5, 2.3), (3.5, 4.6))
+    """A crooked hut under a roof like a witch's hat, with a fire burning inside."""
+    dark = theme.name == "dark"
+    roof, rim = _coat(theme)
+    roof = "#160B24" if dark else roof
+    wall, timber = ("#3B2853", "#1D1030") if dark else ("#BBA9B8", "#4A3A5C")
+    line = f'stroke="{rim}" stroke-width=".8" stroke-linejoin="round"'
+    # Soft puffs of uneven size, close enough to read as one plume but far enough apart to billow.
+    smoke = '<g class="plume" style="transform-origin:29px -96px">' + "".join(
+        f'<circle class="smoke" cx="29" cy="-99" r="{radius}" fill="url(#puff)" opacity=".12" '
+        f'style="animation-delay:-{delay}s"/>'
+        for radius, delay in ((7, 0), (9.5, 1.2), (6, 2.1), (8.5, 3.5), (10, 4.6), (6.5, 5.6), (9, 6.9), (7.5, 8))
+    ) + "</g>"
+    shingles = (
+        "M-35 -43Q-29 -38 -23 -42Q-16 -37 -9 -41Q-2 -36 6 -41Q13 -37 20 -42Q27 -38 34 -43"
+        "M-24 -56Q-19 -51 -13 -55Q-7 -50 0 -55Q7 -50 13 -55Q18 -51 22 -55"
+        "M-16 -71Q-12 -66 -6 -70Q0 -65 6 -70Q9 -67 12 -71"
     )
     return (
-        f'{smoke}<g fill="{wall}" stroke="{theme.text}" stroke-width="1.5" stroke-linejoin="round">'
-        f'<path d="M{x + 15:g} {y - 48:g}v-20h9v28Z"/><path d="M{x - 24:g} {y:g}l-3 -30h54l-2 30Z"/>'
-        f'<path d="M{x - 37:g} {y - 27:g}Q{x - 12:g} {y - 38:g} {x - 9:g} {y - 72:g}Q{x + 8:g} {y - 38:g} {x + 37:g} {y - 27:g}Z"/>'
-        f'<path d="M{x + 5:g} {y:g}v-15a6 6 0 0 1 12 0v15Z"/>'
-        f'<rect x="{x - 17:g}" y="{y - 21:g}" width="13" height="12" fill="{NORD13}"/></g>'
-        f'<path d="M{x - 10.5:g} {y - 21:g}v12M{x - 17:g} {y - 15:g}h13" stroke="{theme.text}" stroke-width="1"/>'
+        '<defs><radialGradient id="hearth">'
+        f'<stop offset="0" stop-color="{NORD13}" stop-opacity="{.5 if dark else .7}"/>'
+        f'<stop offset="1" stop-color="{NORD13}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="puff"><stop offset="0" stop-color="{theme.muted}" stop-opacity=".75"/>'
+        f'<stop offset=".5" stop-color="{theme.muted}" stop-opacity=".4"/>'
+        f'<stop offset="1" stop-color="{theme.muted}" stop-opacity="0"/></radialGradient></defs>'
+        f'<g class="hut" transform="translate({x:g} {y:g}) scale({HUT})">{smoke}'
+        f'<path d="M23 -52L24 -91L22 -92V-96H36V-92L34 -91L35 -44Z" fill="{wall}" {line}/>'
+        f'<path d="M-33 1C-34 -14 -36 -26 -39 -40H35C34 -26 32 -12 32 1Z" fill="{wall}" {line}/>'
+        f'<path d="M-31 1L-34.5 -36M28 1L30.5 -36M-28 -8H-8" fill="none" '
+        f'stroke="{timber}" stroke-width="2"/>'
+        # The roof, with its tip bent over by the wind.
+        f'<path d="M-53 -33C-36 -40 -23 -60 -15 -86C-11 -100 0 -110 14 -106C7 -103 5 -96 8 -86'
+        f'C14 -61 30 -43 51 -35C44 -31 38 -34 32 -32C24 -30 17 -34 8 -32C-1 -30 -8 -34 -17 -31C-26 -29 -33 -33 -40 -31C-45 -30 -49 -31 -53 -33Z" '
+        f'fill="{roof}" {line}/>'
+        f'<path d="{shingles}" fill="none" stroke="{rim if dark else theme.muted}" stroke-width=".8" opacity=".45"/>'
+        f'<g class="hearth"><circle cx="-18" cy="-19" r="26" fill="url(#hearth)"/>'
+        f'<circle cx="-2" cy="-82" r="11" fill="url(#hearth)"/></g>'
+        f'<path d="M-25 -11V-20C-25 -28 -11 -28 -11 -20V-11Z" fill="{NORD13}" stroke="{timber}" stroke-width="1.6"/>'
+        f'<path d="M-18 -26V-11M-25 -18H-11" stroke="{timber}" stroke-width="1.2"/>'
+        f'<circle cx="-2" cy="-82" r="3.6" fill="{NORD13}" stroke="{timber}" stroke-width="1.2"/>'
+        f'<path d="M-2 -85.6V-78.4M-5.6 -82H1.6" stroke="{timber}" stroke-width=".9"/>'
+        f'<path d="M0 1V-18C0 -30 19 -30 19 -18V1Z" fill="{timber}" {line}/>'
+        f'<path d="M6 1V-25M12.6 1V-25" stroke="{wall}" stroke-width=".7" opacity=".7"/>'
+        f'<circle cx="15.6" cy="-11" r="1.3" fill="{NORD13}"/></g>'
     )
 
 
@@ -185,7 +283,7 @@ def inhabitants(width: int, base: float, theme: Theme) -> str:
     )
     return (
         _hut(118, round(ground(118, width, base) + 2, 1), theme)
-        + _cat(centre - 62, round(ground(centre - 62, width, base) + 2, 1), 1, theme)
-        + _cat(centre + 74, round(ground(centre + 74, width, base) + 2, 1), -1, theme)
+        + _sitting_cat(centre - 60, round(ground(centre - 60, width, base) + 2, 1), theme)
+        + _stalking_cat(centre + 78, round(ground(centre + 78, width, base) + 2, 1), theme)
         + grass(width, base, theme) + fireflies
     )

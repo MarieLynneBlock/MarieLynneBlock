@@ -18,7 +18,6 @@ Palette = tuple[list[str], list[str]]
 WOOD = {"dark": "#B4A9C6", "light": "#3A2A4C"}
 # The highest the crown may reach, leaving clear space below the title.
 CROWN_CEILING = 60
-MONTHS =("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
 def _ratio(value: int, maximum: int) -> float:
@@ -95,7 +94,7 @@ def _season_growth(
     paths: dict[int, list[str]] = {}
     ends: dict[int, Point] = {}
     highest = origin[1]
-    for x1, y1, x2, y2, forks in segments:
+    for x1, y1, x2, y2, forks in lsystem.straighten(segments):
         start, end = transform(x1, y1), transform(x2, y2)
         highest = min(highest, start[1], end[1])
         move = "" if ends.get(forks) == start else f"M{start[0]} {start[1]}"
@@ -228,13 +227,11 @@ def _render(
     wood = WOOD[theme.name]
 
     width = 900
-    height = 570 + max(0, 18 * (len(years) - 1) - 196) + headroom
-    centre, base, top = width / 2, height - 98, 214 + headroom
-    if pull_requests:
-        height += 18  # room for the berry caption
+    base = 472 + max(0, 18 * (len(years) - 1) - 196) + headroom
+    height = base + 58  # room for the legend; the figures themselves live in the README
+    centre, top = width / 2, 214 + headroom
     if sky:
         night_sky.validate(sky)
-        height += 18  # and for the sky's
     crown = math.inf
     rng = random.Random(years[0]["year"])
     title = f"Commit tree for {history['login']}: {summary}"
@@ -244,9 +241,9 @@ def _render(
         "Winter starts in the previous December."
     )
     if pull_requests:
-        description += f" Beside the tree stand berry bushes. {berries.caption(pull_requests)}"
+        description += f" Beside the tree stands a berry bush. {berries.caption(pull_requests)}."
     if sky:
-        description += f" {night_sky.caption(sky)}"
+        description += f" {night_sky.caption(sky)}."
     parts = [svg_open(width, height, theme, title), f"<desc>{esc(description)}</desc>"]
     parts.append(
         "<style>"
@@ -408,22 +405,7 @@ def _render(
     ))
     parts.append(forest_floor.inhabitants(width, base, theme))
     parts.append(_legend(seasons, palettes, theme, base + 34))
-    parts.append(text(
-        28, base + 68,
-        "Oldest at the roots; newest in the crown. Size reflects activity on a logarithmic scale. "
-        f"Moon that night: {grimoire.moon_name(phase)}.",
-        theme.muted, 10,
-    ))
-    through_text = f"{through.day} {MONTHS[through.month - 1]} {through.year}"
-    parts.append(text(
-        28, base + 86,
-        f"Public commit contributions through {through_text} UTC. Winter begins in the previous December; empty years are knots.",
-        theme.muted, 10,
-    ))
     if pull_requests:
         parts.append(berries.legend(theme, 568, base + 34))
-        parts.append(text(28, base + 104, berries.caption(pull_requests), theme.muted, 10))
-    if sky:
-        parts.append(text(28, base + (122 if pull_requests else 104), night_sky.caption(sky), theme.muted, 10))
     parts.append("</svg>")
     return "".join(parts), crown

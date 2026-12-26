@@ -1,4 +1,7 @@
-"""Berry bushes beside the commit tree: one bush per year, one berry per merged public pull request."""
+"""A berry bush beside the commit tree, with one berry per merged public pull request.
+
+It grows from the same L-system as the tree, only with many short stems from one root.
+"""
 
 from __future__ import annotations
 
@@ -6,18 +9,21 @@ import math
 import random
 from typing import Callable
 
+from generators.garden import lsystem
 from nord import NORD13, Theme, esc, text
 
-GOLDEN_ANGLE = math.pi * (3 - math.sqrt(5))
-SPACING = 5.6  # distance between neighbouring berries
-MARGIN = 13  # leaves around the outermost berry
-GAP = 16  # clear ground between two bushes
-# Clear ground, from x to x: the meadow right of the cats, then the one between hut and cats.
-RIGHT_MEADOW, LEFT_MEADOW = (560, 880), (182, 366)
+CENTRE = 722  # the bush stands in the meadow right of the cats
+WIDEST = 150  # half the width at which it stops spreading and draws everything smaller instead
 
-LEAVES = {"dark": ("#3F6B4A", "#56845A", "#2F5440"), "light": ("#567A48", "#6D8C58", "#3F6147")}
-OWN = {"dark": "#E0447F", "light": "#B01E5C"}
-ELSEWHERE = {"dark": NORD13, "light": "#F2C14E"}
+WOOD = {"dark": "#8E819F", "light": "#4A3A5C"}  # a shade softer than the tree
+# The tree's summer greens, from deep shade to moonlight.
+LEAVES = {
+    "dark": ("#365E40", "#4A7A4B", "#629259", "#7BAC69", "#93C37B", "#B8D884"),
+    "light": ("#2F5A3C", "#3F7047", "#4F7A46", "#617F45", "#76914F", "#8FA65C"),
+}
+OWN = {"dark": "#D9587F", "light": "#A8325C"}
+ELSEWHERE = {"dark": NORD13, "light": "#D9982B"}
+STALKS = ((-2.3, 4.6), (2.2, 5.4), (.2, 8.6))  # where the berries of one cluster hang below their twig
 
 
 def validate(pull_requests: list[dict]) -> None:
@@ -30,106 +36,149 @@ def validate(pull_requests: list[dict]) -> None:
             raise ValueError(f"Invalid pull request count in {entry['year']}")
 
 
-def _counts(entry: dict, login: str) -> tuple[int, int]:
+def _counts(pull_requests: list[dict], login: str) -> tuple[int, int]:
     """Merged pull requests in total, and those merged in someone else's repository."""
-    total = sum(entry["repositories"].values())
-    own = sum(n for name, n in entry["repositories"].items() if name.split("/")[0].lower() == login.lower())
+    repositories = [item for entry in pull_requests for item in entry["repositories"].items()]
+    own = sum(count for name, count in repositories if name.split("/")[0].lower() == login.lower())
+    total = sum(count for _, count in repositories)
     return total, total - own
 
 
-def _radius(count: int) -> float:
-    return SPACING * math.sqrt(count) + MARGIN
+def _size(total: int) -> tuple[float, float]:
+    """Half the width of the bush, and its height."""
+    half = 14 + 7.4 * math.sqrt(total)
+    return half, 1.18 * half
 
 
-def _scale(counts: list[int], meadow: tuple[int, int]) -> float:
-    if not counts:
-        return 1.0
-    room = meadow[1] - meadow[0] - GAP * (len(counts) - 1)
-    return min(1.0, room / sum(2 * _radius(count) for count in counts))
+def _layer(total: int, stems: int, spread: float, share: float, rng: random.Random):
+    """One row of stems from the root; share is their length compared to the outline of the bush.
 
-
-def _bush(entry: dict, login: str, x: float, ground: float, scale: float, theme: Theme) -> str:
-    total, elsewhere = _counts(entry, login)
-    rng = random.Random(entry["year"] * 31)
-    radius = _radius(total)
-    squash = .84
-    middle = -radius * squash + 3
-    label = f"{entry['year']}: {total} merged public pull request{'s' if total != 1 else ''}"
-    if elsewhere:
-        label += f", {elsewhere} in other people's repositories"
-    parts = [
-        f'<g class="bush" data-year="{entry["year"]}" data-berries="{total}" data-elsewhere="{elsewhere}" '
-        f'transform="translate({x:.1f} {ground:g}) scale({scale:.3f})"><title>{esc(label)}</title>'
-    ]
-    # Leaves fill the same spiral as the berries, a little wider, so the outline stays ragged.
-    paths = {colour: [] for colour in LEAVES[theme.name]}
-    leaves = round(radius**2 / 12)
-    for index in range(leaves):
-        distance = (radius - 5) * math.sqrt((index + .5) / leaves)
-        angle = index * GOLDEN_ANGLE + rng.uniform(-.3, .3)
-        cx, cy = distance * math.cos(angle), min(middle + distance * squash * math.sin(angle), -3)
-        turn = angle + rng.uniform(-.7, .7)
-        dx, dy = 6 * math.cos(turn), 6 * math.sin(turn)
-        paths[rng.choice(LEAVES[theme.name])].append(
-            f"M{cx - dx:.1f} {cy - dy:.1f}Q{cx - dy * .7:.1f} {cy + dx * .7:.1f} {cx + dx:.1f} {cy + dy:.1f}"
-            f"Q{cx + dy * .7:.1f} {cy - dx * .7:.1f} {cx - dx:.1f} {cy - dy:.1f}Z"
+    Returns (branches, tips): branches are (x1, y1, x2, y2, forks), tips are (x, y, heading).
+    """
+    half, height = _size(total)
+    iterations = 2
+    while stems * 2**iterations < 1.6 * total:
+        iterations += 1
+    branches, tips = [], []
+    for stem in range(stems):
+        heading = -90 - spread + 2 * spread * stem / (stems - 1) + rng.uniform(-5, 5)
+        segments, leaves = lsystem.turtle(lsystem.expand(iterations), heading, rng)
+        across, up = math.cos(math.radians(heading)), math.sin(math.radians(heading))
+        outline = 1 / math.hypot(across / half, up / height)
+        scale = share * outline * rng.choice((.74, .86, .95, 1.02, 1.12)) * rng.uniform(.96, 1.04) / max(math.hypot(x, y) for x, y, _ in leaves)
+        branches.extend(
+            (x1 * scale, y1 * scale, x2 * scale, y2 * scale, forks)
+            for x1, y1, x2, y2, forks in lsystem.straighten(segments) if max(y1, y2) * scale <= 0
         )
-    parts.append(
-        f'<ellipse cy="{middle:.1f}" rx="{radius - 5:.1f}" ry="{(radius - 5) * squash:.1f}" '
-        f'fill="{LEAVES[theme.name][2]}"/>'
-    )
-    parts.extend(f'<path d="{"".join(shapes)}" fill="{colour}"/>' for colour, shapes in paths.items() if shapes)
-    for index in range(total):
-        distance = SPACING * math.sqrt(index + .5)
-        angle = index * GOLDEN_ANGLE
-        away = (index + 1) * elsewhere // total > index * elsewhere // total
+        tips.extend((x * scale, y * scale, turn) for x, y, turn in leaves if y * scale < -4)
+    return branches, tips
+
+
+def _pick(tips: list[tuple[float, float, float]], count: int) -> list[tuple[float, float]]:
+    """The tips that bear fruit, each as far as possible from those before it."""
+    free = [(x, y) for x, y, _ in tips if y < -13]
+    chosen = [min(free, key=lambda tip: abs(tip[0]) + abs(tip[1] - min(y for _, y in free) * .6))]
+    distance = [math.dist(tip, chosen[0]) for tip in free]
+    while len(chosen) < count:
+        best = max(range(len(free)), key=distance.__getitem__)
+        chosen.append(free[best])
+        distance = [min(old, math.dist(tip, free[best])) for old, tip in zip(distance, free)]
+    return chosen
+
+
+def _stems(branches, tips, layer: int, size: tuple[float, float], rng: random.Random, theme: Theme) -> str:
+    parts = []
+    wood: dict[int, list[str]] = {}
+    for x1, y1, x2, y2, forks in branches:
+        wood.setdefault(forks, []).append(f"M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}")
+    for forks, lines in sorted(wood.items()):
         parts.append(
-            f'<circle class="berry" cx="{distance * math.cos(angle):.1f}" '
-            f'cy="{middle + distance * squash * math.sin(angle):.1f}" r="3" '
-            f'fill="{(ELSEWHERE if away else OWN)[theme.name]}" stroke="{theme.bg if theme.name == "dark" else theme.text}" '
-            f'stroke-width=".8"/>'
+            f'<path d="{"".join(lines)}" fill="none" stroke="{WOOD[theme.name]}" '
+            f'stroke-width="{max(.6, 2.2 * lsystem.WIDTH_DECAY**forks):.2f}" stroke-linecap="round"/>'
         )
-    parts.append("</g>")
+    # The same flat, fanned-out strokes as the leaves of the tree: at every tip, and along the outer twigs.
+    deepest = max(forks for *_, forks in branches)
+    sprouts = [(x, y, turn, 3) for x, y, turn in tips] + [
+        (x2, y2, math.degrees(math.atan2(y2 - y1, x2 - x1)), 1)
+        for x1, y1, x2, y2, forks in branches if forks >= max(deepest - 2, 1) and y2 < -6
+    ]
+    shades = LEAVES[theme.name]
+    half, height = size
+    leaves: dict[tuple[int, float], list[str]] = {}
+    for x, y, turn, count in sprouts:
+        # The moon stands at the upper right: leaves there catch its light, those low down and at the back do not.
+        light = -.08 + .55 * -y / height + .17 * (x / half + 1) + .09 * layer + rng.gauss(0, .15)
+        for leaf in range(count):
+            angle = math.radians(turn + (rng.uniform(-85, 85) if leaf or count == 1 else rng.uniform(-12, 12)))
+            width = rng.choice((2.2, 3, 3, 3.8))
+            span = width * rng.uniform(1.5, 2.3)
+            shade = min(max(int((light + rng.gauss(0, .06)) * len(shades)), 0), len(shades) - 1)
+            leaves.setdefault((shade, width), []).append(
+                f"M{x:.1f} {y:.1f}l{math.cos(angle) * span:.1f} {math.sin(angle) * span:.1f}"
+            )
+    parts.extend(
+        f'<path d="{"".join(lines)}" fill="none" stroke="{shades[shade]}" stroke-width="{width}"/>'
+        for (shade, width), lines in sorted(leaves.items())
+    )
     return "".join(parts)
 
 
 def render(pull_requests: list[dict], login: str, ground: Callable[[float], float], theme: Theme) -> str:
-    """All bushes, oldest on the left; the oldest move across the clearing when the right side is full."""
     validate(pull_requests)
     if not pull_requests:
         return ""
-    counts = [_counts(entry, login)[0] for entry in pull_requests]
-    split = max(
-        range(len(counts)),
-        key=lambda k: (round(min(_scale(counts[:k], LEFT_MEADOW), _scale(counts[k:], RIGHT_MEADOW)), 3), -k),
+    total, elsewhere = _counts(pull_requests, login)
+    rng = random.Random(pull_requests[0]["year"])
+    scale = min(1.0, WIDEST / _size(total)[0])
+    label = f"{total} merged public pull request{'s' if total != 1 else ''}"
+    if elsewhere:
+        label += f", {elsewhere} in other people's repositories"
+    parts = [
+        f'<g class="bush" data-berries="{total}" data-elsewhere="{elsewhere}" '
+        f'transform="translate({CENTRE} {ground(CENTRE):.1f}) scale({scale:.3f})"><title>{esc(label)}</title>'
+    ]
+    stems = min(4 + total // 12, 9)
+    tips = []
+    for layer, (share, spread) in enumerate(((1, 60), (.84, 66), (.6, 58))):
+        branches, grown = _layer(total, stems, spread, share, rng)
+        parts.append(_stems(branches, grown, layer, _size(total), rng, theme))
+        tips += grown
+    # Berries hang in clusters of one to three, on stalks below the fruiting twigs.
+    clusters: list[int] = []
+    while sum(clusters) < total:
+        clusters.append(min(rng.choice((1, 2, 2, 3, 3)), total - sum(clusters)))
+    stalks, fruit, caps, index = [], [], [], 0
+    for size, (tip_x, tip_y) in zip(clusters, _pick(tips, len(clusters))):
+        side = rng.choice((-1, 1))
+        for dx, dy in STALKS[:size]:
+            berry_x, berry_y = tip_x + side * dx + rng.uniform(-.5, .5), tip_y + dy + rng.uniform(-.6, .6)
+            away = (index + 1) * elsewhere // total > index * elsewhere // total
+            stalks.append(f"M{tip_x:.1f} {tip_y:.1f}L{berry_x:.1f} {berry_y:.1f}")
+            fruit.append(
+                f'<circle class="berry" cx="{berry_x:.1f}" cy="{berry_y:.1f}" r="{rng.uniform(1.9, 2.5):.1f}" '
+                f'fill="{(ELSEWHERE if away else OWN)[theme.name]}"/>'
+            )
+            index += 1
+        # A leaf on either side of the twig covers the top of the stalks.
+        caps.append(f"M{tip_x:.1f} {tip_y:.1f}l-4 1.4M{tip_x:.1f} {tip_y:.1f}l3.8 .8")
+    parts.append(
+        f'<path d="{"".join(stalks)}" fill="none" stroke="{WOOD[theme.name]}" stroke-width=".6"/>{"".join(fruit)}'
+        f'<path d="{"".join(caps)}" fill="none" stroke="{LEAVES[theme.name][3]}" stroke-width="2.2"/>'
     )
-    parts = []
-    for entries, sizes, meadow in (
-        (pull_requests[:split], counts[:split], LEFT_MEADOW),
-        (pull_requests[split:], counts[split:], RIGHT_MEADOW),
-    ):
-        scale = _scale(sizes, meadow)
-        used = sum(2 * _radius(size) * scale for size in sizes) + GAP * (len(sizes) - 1)
-        x = (meadow[0] + meadow[1] - used) / 2
-        for entry, size in zip(entries, sizes):
-            half = _radius(size) * scale
-            parts.append(_bush(entry, login, x + half, round(ground(x + half), 1), scale, theme))
-            x += 2 * half + GAP
+    parts.append("</g>")
     return "".join(parts)
 
 
 def legend(theme: Theme, x: float, y: float) -> str:
-    edge = theme.bg if theme.name == "dark" else theme.text
     parts = []
     for offset, colour, label in ((0, OWN, "merged PR"), (100, ELSEWHERE, "merged in someone else's repo")):
         parts.append(
-            f'<circle cx="{x + offset:g}" cy="{y:g}" r="3.5" fill="{colour[theme.name]}" '
-            f'stroke="{edge}" stroke-width=".8"/>'
+            f'<circle cx="{x + offset:g}" cy="{y:g}" r="3" fill="{colour[theme.name]}"/>'
         )
         parts.append(text(x + offset + 10, y + 4, label, theme.text, 11, weight="bold"))
     return "".join(parts)
 
 
 def caption(pull_requests: list[dict]) -> str:
-    years = ", ".join(str(entry["year"]) for entry in pull_requests)
-    return f"One berry per merged public pull request, one bush per calendar year, oldest first: {years}."
+    total = sum(sum(entry["repositories"].values()) for entry in pull_requests)
+    return f"{total:,} merged public pull request{'s' if total != 1 else ''} since {pull_requests[0]['year']}, one berry each"

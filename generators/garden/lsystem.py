@@ -86,6 +86,21 @@ def turtle(program: str, heading: float, rng: random.Random):
     return segments, leaves
 
 
+def straighten(segments: list[tuple]) -> list[tuple]:
+    """Join consecutive steps in the same direction into one segment; the shape stays the same."""
+    joined: list[tuple] = []
+    for x1, y1, x2, y2, forks in segments:
+        if joined:
+            a, b, c, d, last_forks = joined[-1]
+            turn = (c - a) * (y2 - y1) - (d - b) * (x2 - x1)
+            ahead = (c - a) * (x2 - x1) + (d - b) * (y2 - y1)
+            if last_forks == forks and (c, d) == (x1, y1) and abs(turn) < 1e-9 and ahead > 0:
+                joined[-1] = (a, b, x2, y2, forks)
+                continue
+        joined.append((x1, y1, x2, y2, forks))
+    return joined
+
+
 def render(theme: Theme) -> str:
     from generators.garden import forest
 

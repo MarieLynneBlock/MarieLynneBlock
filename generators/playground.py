@@ -82,9 +82,9 @@ def handles(names: list[str]) -> str:
 
 
 def refresh_readme(state: dict) -> None:
-    g_credit = (
-        f"<strong>{forest.summary(forest.load_history())}</strong><br>"
-        "<sub>Grown from public commit history · refreshed nightly</sub>"
+    history = forest.load_history()
+    g_credit = f"<strong>{forest.summary(history)}</strong>" + "".join(
+        f"<br><sub>{line}</sub>" for line in forest.credits(history)
     )
     update_readme_marker("GARDEN:CREDITS", g_credit)
     keys = brew.pot(state)
