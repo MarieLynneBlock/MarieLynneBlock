@@ -16,10 +16,8 @@
 
 ## Hej! I'm Marie-Lynne <img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" width="28px" alt="👋">
 
-I'm an AI expert and technology coach with a long background in data science and software engineering; working with AI since long before
-the hype. I love building intelligent systems, creating playful digital experiences, and designing sound with a story. Through hands-on workshops, I help curious humans become makers.
-
-For me, technology is a tool; human connection is the goal. The best algorithms have a heartbeat.
+I've worked with AI since long before the hype, and I still like it best with the lid off, when you can see what's in it,
+question it and change the recipe. I help other people do the same.
 
 Inspired by [my website](https://themunchkinalgorithm.world), this profile follows one rule: **no static pixels**.
 Wander into the forest, take a book off the shelf, drop something in the cauldron, and make yourself at home in the code.
@@ -275,19 +273,18 @@ The cauldron holds seven ingredients. When a new one goes in, the oldest boils o
   <sub>a happy advocate of the full STEAM 💨</sub>
 </p>
 
-**Professionally** — I'm an AI expert and data scientist at [CM/MC](https://www.linkedin.com/company/cm-mc), with almost
-a decade of turning messy data into decisions, products and (ethical, interpretable) models. I hold a **BSc (Hons) Creative
-Computing** from the University of London (magna cum laude), an **MBA in Health**, and I did Berklee's *AI for Music & Audio*
-summer programme because I could not help myself. Healthcare, NLP/OCR and human–machine interaction are the problems that keep me up at night — in a good way.
+**Professionally**, I'm an AI technology coach at [CM/MC](https://www.linkedin.com/company/cm-mc), where I combine technical expertise with working
+with people. I bring almost a decade of data science, AI and software engineering. I hold a **BSc (Hons) Creative Computing**
+from Goldsmiths, University of London (magna cum laude) and I'm working on an **MBA in Health**.
 
-**Creatively** — my programming started in sound engineering and sound design, and it never left: MIR, DSP, generative music,
-L-systems that draw *and* play, live algorithms on stage. I research with the [Sound of AI](https://www.linkedin.com/company/the-sound-of-ai/) community,
-shoot photos and music videos on mirrorless cameras, and run [The Munchkin Algorithm](https://themunchkinalgorithm.world) — a studio
-for intelligent systems, creative code, sound and workshops.
+**Creatively**, I'm a coder who came in through music, with a **B.Ed. in Music and audio engineering**. The sound never left: I make generative music,
+L-systems that draw *and* play, and live algorithms for the stage. You'll find it all at [The Munchkin Algorithm](https://themunchkinalgorithm.world), my studio.
 
-**As a human** — I coach at [Django Girls](https://djangogirls.org) (since 2018), beta-test courses for Coursera, speak several
-languages and collect more, read everything, and split my time between Belgium and Sweden with a junior programmer who commandeers
-my keyboard and two feline QA engineers who sleep on it.
+**As a human**, I've taught and coached kids, teens and adults since 2018. I read everything and collect languages. I live between Belgium and Sweden
+with two junior programmers who commandeer my keyboard and two feline QA engineers who sleep on it.
+
+> **Most of the code here is me monkeying around 🐒**: experiments, courses and hobby projects.
+> It's a glimpse into my exploration 🧪, not a testament to my day job 🦸.
 
 <details>
   <summary><sub>a few more things</sub></summary>
@@ -296,7 +293,6 @@ my keyboard and two feline QA engineers who sleep on it.
   - **Theme purist** — I cannot look at an unstyled Matplotlib plot. Nord on everything (yes, even here: the potions, leaves and icons are Nord, steeped in ink).
   - **Live coding** — I would love to perform live-coded music more often. Encouragement and tips from fellow algoravers welcome.
   - **Teaching** — I learn fastest when I have to explain it; workshops are my favourite excuse.
-  - **Most of the code here is me monkeying around 🐒** — experiments, courses, hobby projects. A glimpse into my exploration 🧪, not a testament to my day job 🦸.
 </details>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-light.svg?v=d432ce667689829c"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
