@@ -30,6 +30,7 @@ FLOOR = 432         # top of the board that everything stands on
 HEIGHT = FLOOR + 16
 MANTEL = 82         # top of the board over the fire, below the title
 POT_X, RIM_Y = 450, 276
+INK, RUBRIC = "#5A2B52", "#A32B66"  # the two inks of the spell book
 IRON = ("#0E0819", "#46345F", "#1A1029")   # shadow, light and turned-away side of the pot
 
 CSS = (
@@ -198,6 +199,16 @@ def steam(glow: str) -> str:
     )
 
 
+def page_note(side: int, stave: int, t: float, step: int, fill: str) -> str:
+    """A small note on a page of the spell book, `step` half-gaps above the lowest line of its curved stave."""
+    x = side * (10 + 48 * t + 4 * t * t)  # the same curve as the stave lines, so the head sits on a line or in a gap
+    y = stave + 12 - 16 * t + 15 * t * t - 3 * step
+    return (
+        f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="2.9" ry="2.2" transform="rotate(-20 {x:.1f} {y:.1f})" fill="{fill}"/>'
+        f'<path d="M{x + 2.5:.1f} {y - .5:.1f}v-9" stroke="{fill}" stroke-width="1"/>'
+    )
+
+
 def spell_book(x: float, glow: str, theme: Theme) -> str:
     """A song that is also a spell: an open book on a lectern, with its notes drifting off to the pot."""
     wood, edge, shade = library.WOOD[theme.name]
@@ -205,18 +216,26 @@ def spell_book(x: float, glow: str, theme: Theme) -> str:
     staves = "".join(
         f'<path d="M{side * 10} {y}Q{side * 34} {y - 8} {side * 62} {y - 1}"/>' for side in (-1, 1) for y in (-40, -34, -28, -18, -12, -6)
     )
-    neumes = "".join(  # square notes, as in Cantus Firmus on the shelf above
-        f'<rect x="{nx}" y="{ny}" width="4.4" height="4.4" fill="{fill}"/>'
-        for nx, ny, fill in (
-            (-54, -42, "#5A2B52"), (-44, -38, "#5A2B52"), (-34, -44, "#A32B66"), (-22, -36, "#5A2B52"), (-50, -18, "#5A2B52"),
-            (-38, -22, "#A32B66"), (-26, -16, "#5A2B52"), (18, -42, "#5A2B52"), (30, -40, "#5A2B52"), (42, -46, "#A32B66"),
-            (52, -38, "#5A2B52"), (20, -18, "#A32B66"), (34, -24, "#5A2B52"), (48, -16, "#5A2B52"),
+    written = "".join(
+        page_note(side, stave, t, step, fill)
+        for side, stave, t, step, fill in (
+            (-1, -40, .9, 2, INK), (-1, -40, .66, 1, INK), (-1, -40, .42, 3, RUBRIC), (-1, -40, .18, 2, INK),
+            (-1, -18, .84, 3, INK), (-1, -18, .56, 2, RUBRIC), (-1, -18, .28, 1, INK),
+            (1, -40, .18, 1, INK), (1, -40, .42, 2, INK), (1, -40, .66, 3, RUBRIC), (1, -40, .9, 2, INK),
+            (1, -18, .24, 2, RUBRIC), (1, -18, .54, 3, INK), (1, -18, .84, 1, INK),
         )
     )
+    # Each rising note is drawn around the middle of its (first) head.
+    head = '<ellipse cx="{}" cy="{}" rx="5" ry="3.7" transform="rotate(-22 {} {})"/>'
+    stem = '<path d="M{} {}V{}" fill="none" stroke="{}" stroke-width="1.7" stroke-linecap="round"/>'
+    quaver = head.format(0, 0, 0, 0) + stem.format(4.3, -1, -23, glow) + '<path d="M3.5 -24C5 -17 13 -16 9.5 -6C10 -12 7 -14 3.5 -15Z"/>'
+    pair = (
+        head.format(0, 0, 0, 0) + head.format(16, -3, 16, -3) + stem.format(4.3, -1, -21, glow) + stem.format(20.3, -4, -24, glow)
+        + '<path d="M3.45 -23L21.15 -26.3V-21L3.45 -17.7Z"/>'
+    )
     notes = "".join(
-        f'<g class="note" style="animation-delay:-{i * 1.9:.1f}s"><path d="M{nx} {ny}h7v7h-7ZM{nx + 6} {ny + 5}h7v7h-7Z" '
-        f'fill="{glow}"/><path d="M{nx + 13} {ny + 10}v-21" stroke="{glow}" stroke-width="1.6"/></g>'
-        for i, (nx, ny) in enumerate(((-30, -80), (4, -92), (28, -72), (-8, -70)))
+        f'<g transform="translate({nx} {ny})"><g class="note" fill="{glow}" style="animation-delay:-{i * 1.9:.1f}s">{shape}</g></g>'
+        for i, (nx, ny, shape) in enumerate(((-34, -76, quaver), (4, -86, pair), (30, -72, quaver), (-12, -68, pair)))
     )
     return (
         f'<g transform="translate({x} {FLOOR})">'
@@ -229,7 +248,7 @@ def spell_book(x: float, glow: str, theme: Theme) -> str:
         f'stroke="{line}" stroke-width="1" stroke-opacity=".7"/>'
         f'<path d="M-67 -4V-53Q-32 -66 0 -50Q32 -66 67 -53V-4Q32 -14 0 0Q-32 -14 -67 -4Z" fill="{CREAM}"/>'
         '<path d="M0 -50V0Q-7 -5 -14 -6V-54Q-7 -53 0 -50ZM0 -50V0Q7 -5 14 -6V-54Q7 -53 0 -50Z" fill="#B9A67E" opacity=".45"/>'
-        f'<g fill="none" stroke="#8F7E62" stroke-width=".9">{staves}</g>{neumes}'
+        f'<g fill="none" stroke="#8F7E62" stroke-width=".9">{staves}</g>{written}'
         f'<path d="M4 -4V16l4 -5l4 5V-5Z" fill="{glow}"/>{notes}</g></g>'
     )
 
