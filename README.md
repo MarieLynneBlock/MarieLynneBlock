@@ -89,7 +89,7 @@ Wander into the forest, take a book off the shelf, drop something in the cauldro
   <sub>the forest · the library · the cauldron · the toolbox · the maker · everything else</sub>
 </p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg?v=d432ce667689829c"><img src="./assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
 
 ## Capitulum I · Silva
 
@@ -147,7 +147,7 @@ The berries are merged pull requests, one each. Please don't feed them to the ca
   [`forest_floor.py`](generators/garden/forest_floor.py).
 </details>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg?v=d432ce667689829c"><img src="./assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
 
 ## Capitulum II · Bibliotheca
 
@@ -163,7 +163,7 @@ The berries are merged pull requests, one each. Please don't feed them to the ca
   <a href="https://themunchkinalgorithm.world"><img src="./assets/library/munchkin.svg" alt="The Munchkin Algorithm: my website. No static pixels." width="32%"></a>
 </p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg?v=d432ce667689829c"><img src="./assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
 
 ## Capitulum III · Carmen
 
@@ -171,7 +171,8 @@ The berries are merged pull requests, one each. Please don't feed them to the ca
 
 This cauldron holds **seven ingredients**. Pick a jar, submit the issue it opens, and about a minute
 later your ingredient colours the flask at the top of this page. The oldest one boils off to make room, so the brew is never finished.
-It also tints [the forest](#capitulum-i--silva): the moonlight, the stars and the smoke from the witch's chimney.
+It also tints [the forest](#capitulum-i--silva): the moonlight, the stars and the smoke from the witch's chimney. Even the
+moons between the chapters glow in it.
 
 <p align="center">
   <picture>
@@ -218,7 +219,7 @@ It also tints [the forest](#capitulum-i--silva): the moonlight, the stars and th
   [`jars.py`](generators/brew/jars.py) for the shelf.
 </details>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg?v=d432ce667689829c"><img src="./assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
 
 ## Capitulum IV · Instrumenta
 
@@ -234,7 +235,7 @@ It also tints [the forest](#capitulum-i--silva): the moonlight, the stars and th
 
 <p align="center"><sub>one SVG, generated from <a href="generators/toolbox/toolbox.yaml">a YAML file</a> — not two hundred badge requests.</sub></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg?v=d432ce667689829c"><img src="./assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
 
 ## Capitulum V · Artifex
 
@@ -269,7 +270,7 @@ my keyboard and two feline QA engineers who sleep on it.
   - **Most of the code here is me monkeying around 🐒** — experiments, courses, hobby projects. A glimpse into my exploration 🧪, not a testament to my day job 🦸.
 </details>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg?v=d432ce667689829c"><img src="./assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
 
 ## Capitulum VI · Index
 
@@ -349,7 +350,7 @@ I'm always up for learning something new, collaborating on odd projects or talki
   </a>
 </p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg?v=d432ce667689829c"><img src="./assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
 
 <details>
   <summary><sub>🔧 how this page is built</sub></summary>
@@ -360,7 +361,7 @@ I'm always up for learning something new, collaborating on odd projects or talki
   | banner and cauldron | [`generators/brew/banner.py`](generators/brew/banner.py) · [`cauldron.py`](generators/brew/cauldron.py) | visitor issues, and nightly for the moon |
   | social buttons | [`generators/social.py`](generators/social.py) | manually: `python generators/social.py` |
   | commit tree | [`generators/garden/forest.py`](generators/garden/forest.py) · [`tree.py`](generators/garden/tree.py) · [`lsystem.py`](generators/garden/lsystem.py) · [`forest_floor.py`](generators/garden/forest_floor.py) | nightly history sync, and visitor issues for the colour |
-  | bookshelf and moon rule | [`generators/library/library.py`](generators/library/library.py) | manually: `python generators/library/library.py` |
+  | bookshelf and moon rule | [`generators/library/library.py`](generators/library/library.py) | manually: `python generators/library/library.py`, and visitor issues for the moons' glow |
   | ingredient jars and live-page files | [`generators/brew/brew.py`](generators/brew/brew.py) · [`jars.py`](generators/brew/jars.py) | manually: `python generators/brew/brew.py` |
   | live brew page | [`docs/index.html`](docs/index.html) | GitHub Pages, reads the brew state |
   | toolbox | [`generators/toolbox/toolbox.py`](generators/toolbox/toolbox.py) | on push to its config |

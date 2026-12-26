@@ -1,3 +1,4 @@
+import hashlib
 import re
 import unittest
 import xml.etree.ElementTree as ET
@@ -48,6 +49,20 @@ class GrimoireTests(unittest.TestCase):
                 self.assertIn("prefers-reduced-motion", rendered)
                 self.assertEqual((library.OUT_DIR / f"{book.key}.svg").read_text(encoding="utf-8"), rendered)
                 self.assertIn(f"assets/library/{book.key}.svg", readme)
+
+    def test_moon_rule_glows_with_the_newest_ingredient(self):
+        readme = README.read_text(encoding="utf-8")
+        for theme in THEMES:
+            with self.subTest(theme=theme.name):
+                rendered = library.render_rule(theme)
+                ET.fromstring(rendered)
+                self.assertIn("prefers-reduced-motion", rendered)
+                self.assertIn(library.banner.accent("fern", theme), library.render_rule(theme, "fern"))
+                path = library.RULE_STEM.with_name(f"moons-{theme.name}.svg")
+                self.assertEqual(path.read_text(encoding="utf-8"), rendered)
+                version = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+                versions = re.findall(rf"assets/library/{path.name}([^\"]*)", readme)
+                self.assertEqual(set(versions), {f"?v={version}"})
 
     def test_local_files_and_chapters_linked_in_readme_exist(self):
         readme = README.read_text(encoding="utf-8")
