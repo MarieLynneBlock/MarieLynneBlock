@@ -12,6 +12,7 @@ import brew
 import cauldron
 import jars
 from nord import THEMES, contrast
+from maker import steam
 from toolbox import toolbox
 
 
@@ -161,6 +162,26 @@ class ToolboxTests(unittest.TestCase):
             for theme in THEMES:
                 with self.subTest(ingredient=key, theme=theme.name):
                     rendered = toolbox.render(toolbox.load_config(), theme, key)
+                    ET.fromstring(rendered)
+                    self.assertIn("prefers-reduced-motion", rendered)
+                    self.assertIn(banner.accent(key, theme) if key else theme.accent, rendered)
+
+    def test_published_steam_emblems_glow_with_the_newest_ingredient(self):
+        newest = brew.pot(brew.load_state())[-1]
+        readme = banner.README_PATH.read_text(encoding="utf-8")
+        for theme in THEMES:
+            with self.subTest(theme=theme.name):
+                path = steam.OUT_STEM.with_name(f"steam-{theme.name}.svg")
+                self.assertTrue(path.read_text(encoding="utf-8") == steam.render(theme, newest), "stale; run steam.py")
+                version = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+                self.assertEqual(set(re.findall(rf"assets/maker/{path.name}([^\"]*)", readme)), {f"?v={version}"})
+
+    def test_any_brew_colours_the_steam_emblems(self):
+        self.assertEqual("".join(emblem.name[0] for emblem in steam.EMBLEMS), "STEAM")
+        for key in (None, *brew.BY_KEY):
+            for theme in THEMES:
+                with self.subTest(ingredient=key, theme=theme.name):
+                    rendered = steam.render(theme, key)
                     ET.fromstring(rendered)
                     self.assertIn("prefers-reduced-motion", rendered)
                     self.assertIn(banner.accent(key, theme) if key else theme.accent, rendered)

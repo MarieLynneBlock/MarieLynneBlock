@@ -266,7 +266,12 @@ The cauldron holds seven ingredients. When a new one goes in, the oldest boils o
 *The maker*
 
 <p align="center">
-  🔬 <em>Science</em> · 💡 <em>Technology</em> · 🏗 <em>Engineering</em> · 🎨 <em>Art</em> · 📈 <em>Maths</em><br>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/maker/steam-dark.svg?v=21d2cdbc745a5cc8">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/maker/steam-light.svg?v=cb14b7c0623a8462">
+    <img alt="Science, Technology, Engineering, Art and Maths: five ringed emblems showing a microscope, a light bulb, two gears, a palette and a golden spiral, each in a soft glow" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/maker/steam-dark.svg?v=21d2cdbc745a5cc8" width="100%">
+  </picture>
+  <br>
   <sub>a happy advocate of the full STEAM 💨</sub>
 </p>
 
