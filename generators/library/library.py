@@ -270,6 +270,56 @@ def jellyfish(book: Book) -> str:
 EMBLEMS = {f.__name__: f for f in (eye, pangolin, tracks, spectrum, candle, plant, jellyfish)}
 
 
+# ------------------------------------------------------------------ bands: the raised cords across a spine
+
+# One repeat of the gilt pattern on each book's bands, echoing its emblem: the drawing (the width of
+# a repeat is 2h) and how wide a repeat would like to be. Lines are stroked, "fill" shapes are solid.
+MOTIFS = {
+    "eye": (13, lambda h: (f"M{-h:.2f} 4.5L0 -4.5L{h:.2f} 4.5", "M0 .2a1.5 1.5 0 1 0 .01 0Z")),
+    "pangolin": (11, lambda h: (
+        f"M{-h:.2f} -4.5Q{-h:.2f} 1 0 1Q{h:.2f} 1 {h:.2f} -4.5M{-h:.2f} 5Q0 5 0 1Q0 5 {h:.2f} 5", "")),
+    "tracks": (16, lambda h: ("", f"M1.8 -4.6A4.6 4.6 0 1 0 4.6 1.6A3.9 3.9 0 0 1 1.8 -4.6ZM{h - 1.2:.2f} 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0Z")),
+    "spectrum": (16, lambda h: (f"M{-h:.2f} 0Q{-h / 2:.2f} -9.5 0 0T{h:.2f} 0", "")),
+    "candle": (14, lambda h: ("", f"M0 -5.4C4.4 -.6 3.6 4.6 0 4.6S-4.4 -.6 0 -5.4ZM{h:.2f} -1.7l1.7 1.7l-1.7 1.7l-1.7 -1.7Z")),
+    "plant": (20, lambda h: (
+        f"M{-h:.2f} 0Q{-h / 2:.2f} -5 0 0T{h:.2f} 0",
+        f"M{-h / 2:.2f} -2.4q.4 5 5 6.6q.6 -5 -5 -6.6ZM{h / 2:.2f} 2.4q.4 -5 5 -6.6q.6 5 -5 6.6Z")),
+    "jellyfish": (13, lambda h: (f"M{-h:.2f} 4Q{-h:.2f} -4.6 0 -4.6T{h:.2f} 4", "M0 -.8a1.6 1.6 0 1 0 .01 0Z")),
+}
+BAND = 21  # height of a band
+
+
+def bands(book: Book, width: float, tops: tuple[float, ...]) -> str:
+    """Raised bands: rounded like the spine, lit from above, with a gilt pattern between double lines."""
+    wish, motif = MOTIFS[book.emblem]
+    count = max(1, round(width / wish))
+    half = width / count / 2
+    lines, solids = motif(half)
+    repeats = "".join(
+        f'<g transform="translate({half * (2 * index + 1):.2f} {BAND / 2})">'
+        + (f'<path d="{lines}"/>' if lines else "")
+        + (f'<path d="{solids}" fill="{book.accent}" stroke="none"/>' if solids else "") + "</g>"
+        for index in range(count)
+    )
+    name = f"band-{book.key}-{width:g}"
+    across = f'<rect width="{width:g}" height="{BAND}"'
+    return (
+        f'<defs><linearGradient id="{name}"><stop stop-color="{book.dark}"/><stop offset=".4" stop-color="{book.light}"/>'
+        f'<stop offset="1" stop-color="{book.dark}"/></linearGradient>'
+        f'<linearGradient id="{name}-lit" x2="0" y2="1"><stop stop-color="#FFF" stop-opacity=".2"/><stop offset=".45" stop-color="#FFF" stop-opacity=".05"/>'
+        f'<stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>'
+        f'<clipPath id="{name}-edge">{across}/></clipPath></defs>'
+    ) + "".join(
+        f'<g transform="translate(0 {top:g})"><path d="M0 {BAND}h{width:g}v4h{-width:g}Z" fill="#000" opacity=".35"/>'
+        f'{across} fill="url(#{name})"/>{across} fill="url(#{name}-lit)"/>'
+        f'<g fill="none" stroke="{book.accent}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" '
+        f'clip-path="url(#{name}-edge)">{repeats}</g>'
+        f'<g stroke="{book.accent}"><path d="M0 .8H{width:g}M0 {BAND - .8}H{width:g}" stroke-width="1.6"/>'
+        f'<path d="M0 3.4H{width:g}M0 {BAND - 3.4}H{width:g}" stroke-width=".7" opacity=".7"/></g></g>'
+        for top in tops
+    )
+
+
 # ------------------------------------------------------------------ covers
 
 def lettering(book: Book) -> str:
@@ -326,8 +376,7 @@ def cover(book: Book) -> str:
         f'<path d="M12 {HEIGHT - 5}H{WIDTH - 4}M{WIDTH - 4.5} 12V{HEIGHT - 6}" stroke="#A8976F" stroke-width="1" fill="none"/>'
         f'<rect width="{WIDTH - 6}" height="{HEIGHT - 8}" rx="7" fill="url(#cover-{book.key})"/>'
         f'<path d="M7 0H{SPINE}V{HEIGHT - 8}H7A7 7 0 0 1 0 {HEIGHT - 15}V7A7 7 0 0 1 7 0Z" fill="{book.dark}"/>'
-        f'<g stroke="{book.accent}" stroke-width="2" opacity=".8"><path d="M0 52H{SPINE}M0 58H{SPINE}'
-        f'M0 {HEIGHT - 66}H{SPINE}M0 {HEIGHT - 60}H{SPINE}"/></g>'
+        + bands(book, SPINE, (44, HEIGHT - 8 - 44 - BAND)) +
         f'<g fill="none" stroke="{book.accent}" stroke-width="1.3" opacity=".85">{corners}</g>'
         f'<g transform="translate({CENTRE:g} 138)">{grimoire.ring(88, CREAM, book.accent)}'
         f'<g fill="none" stroke="{CREAM}" stroke-width="1.6" stroke-linejoin="round">{EMBLEMS[book.emblem](book)}</g></g>'
@@ -348,7 +397,7 @@ def render(book: Book) -> str:
 def spine_lines(book: Book) -> tuple[bool, float]:
     """Whether the title fits on one line of the spine, and its type size."""
     def fit(largest: float, *lines: str) -> float:
-        return min(largest, 258 / max(grimoire.width(line, 1, "display") for line in lines))
+        return min(largest, 250 / max(grimoire.width(line, 1, "display") for line in lines))
 
     single = fit(28, title(book))
     if book.one_word or single >= 21:
@@ -375,16 +424,12 @@ def spine(book: Book) -> str:
             + grimoire.heading(middle, 12, book.second, book.accent, size, anchor="middle")
             + tagline(book, middle, 37, 18.5)
         )
-    bands = "".join(
-        f'<rect y="{y}" width="{width}" height="9" fill="{book.light}"/><path d="M0 {y}H{width}M0 {y + 9}H{width}"/>'
-        for y in (12, 106, SPINE_HEIGHT - 21)
-    )
     return (
         f'<defs><linearGradient id="spine-{book.key}"><stop stop-color="{book.dark}"/><stop offset=".4" stop-color="{book.light}"/>'
         f'<stop offset="1" stop-color="{book.dark}"/></linearGradient></defs>'
         f'<rect width="{width}" height="{SPINE_HEIGHT}" rx="5" fill="url(#spine-{book.key})"/>'
-        f'<g stroke="{book.accent}" stroke-width="1.6" opacity=".8">{bands}</g>'
-        f'<g transform="translate({width / 2:g} 64) scale(.5)" fill="none" stroke="{CREAM}" stroke-width="2.6" '
+        + bands(book, width, (9, 100, SPINE_HEIGHT - 9 - BAND)) +
+        f'<g transform="translate({width / 2:g} 66) scale(.5)" fill="none" stroke="{CREAM}" stroke-width="2.6" '
         f'stroke-linejoin="round">{EMBLEMS[book.emblem](book)}</g>'
         f'<g transform="translate({width / 2:g} 0) rotate(90)">{lines}</g>'
     )
