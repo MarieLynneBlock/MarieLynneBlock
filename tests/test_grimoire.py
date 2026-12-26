@@ -53,7 +53,12 @@ class GrimoireTests(unittest.TestCase):
         for book in library.BOOKS:
             self.assertIn(f"{book.key}-spine-dark.svg", images)
             self.assertIn("prefers-reduced-motion", images[f"{book.key}-spine-dark.svg"])
-            self.assertIn(f'id="cover-{book.key}"', images["stand-dark.svg"])
+            released = self.assertIn if book.url else self.assertNotIn
+            released(f'id="cover-{book.key}"', images["stand-dark.svg"])
+            released(f'<a href="{book.url or "#"}"><picture><source media="(prefers-color-scheme: dark)" '
+                     f'srcset="./assets/library/{book.key}-spine-dark.svg', library.shelf_html())
+            self.assertEqual("Not available yet." in images[f"{book.key}-spine-dark.svg"], not book.url)
+        self.assertNotIn('href=""', library.shelf_html())
         self.assertIn("prefers-reduced-motion", images["stand-dark.svg"])
 
     def test_study_follows_the_brew_without_redrawing_the_spines(self):
