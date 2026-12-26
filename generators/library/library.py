@@ -53,6 +53,7 @@ PLINTH = 46         # below the top of the last board
 PAGE = 846
 UNIT = ROOM / PAGE
 STAND = 256         # the slice with the title and the turning book
+BALL = 58           # the crystal ball between the books of the workflow and the others
 EDGE = 26           # the empty wall at the start and end of the other boards
 NOOK = 132          # what the window, the cat and the candle need at the end of the first board
 # Browsers round each image to whole pixels. Without this the drawing would keep its proportions and
@@ -74,8 +75,10 @@ class Book:
     about: str          # what the book holds, for the alt text
     url: str
     one_word: bool = False  # first and second are halves of one word, set on one line
+    solo: bool = False      # stands on its own, outside the agentic workflow
 
 
+# The books of the agentic workflow first, then the ones that stand on their own.
 BOOKS = (
     Book("arcanum-artifex", "Arcanum", "Artifex", ("Occasionally ", "heretical", "."),
          "#0F0719", "#29173F", "#6FC07C", "eye",
@@ -88,16 +91,13 @@ BOOKS = (
          "a personal feedback loop for working with AI", "https://github.com/MarieLynneBlock/familiaris", one_word=True),
     Book("sonic-alchemy-lab", "Sonic", "Alchemy Lab", ("Sound, ", "distilled", "."),
          "#04141B", "#0E3442", "#7FD1E0", "spectrum",
-         "notebooks for sound analysis", "https://github.com/MarieLynneBlock/sonic-alchemy-lab"),
-    Book("claude-lab", "Claude", "Lab", ("Tested, verified, ", "opinionated", "."),
-         "#1A0808", "#43191A", "#F0A070", "candle",
-         "notes on Claude Code", "https://github.com/MarieLynneBlock/claude-lab"),
+         "notebooks for sound analysis", "https://github.com/MarieLynneBlock/sonic-alchemy-lab", solo=True),
     Book("harmony", "Harmony in", "Algorithmic Beauty", ("Plants you can ", "hear", "."),
          "#14140A", "#35341A", "#C6D67A", "plant",
-         "bachelor thesis on L-systems", "https://github.com/MarieLynneBlock/MarieLynneBlock.github.io"),
+         "bachelor thesis on L-systems", "https://github.com/MarieLynneBlock/MarieLynneBlock.github.io", solo=True),
     Book("munchkin", "The Munchkin", "Algorithm", ("No ", "static", " pixels."),
          "#0A0F2C", "#1F2A60", "#F2A7C8", "jellyfish",
-         "my website", "https://themunchkinalgorithm.world"),
+         "my website", "https://themunchkinalgorithm.world", solo=True),
 )
 
 CSS = (
@@ -206,17 +206,6 @@ def spectrum(book: Book) -> str:
     return f'{"".join(bars)}<circle r="28"/><path d="M-20 0q5 -20 10 0t10 0t10 0t10 0" stroke="{book.accent}" stroke-width="2"/>'
 
 
-def candle(book: Book) -> str:
-    return (
-        f'<circle class="pulse" cy="-30" r="20" fill="{book.accent}" stroke="none" style="opacity:.14;animation:none"/>'
-        f'<g class="flicker" style="transform-origin:0 -16px">'
-        f'<path d="M0 -58C12 -42 13 -32 9 -25C6 -19 -6 -19 -9 -25C-13 -32 -9 -40 0 -58Z" fill="{book.accent}" stroke="none"/></g>'
-        '<path d="M0 -20V-11"/><path d="M-10 -11H10V24H-10Z"/><path d="M-10 -6C-6 -2 -6 8 -3 8S0 -4 10 -7"/>'
-        '<path d="M0 36C-14 25 -34 24 -54 30V50C-34 44 -14 46 0 56C14 46 34 44 54 50V30C34 24 14 25 0 36ZM0 36V56"/>'
-        '<path d="M-45 37C-31 33 -18 34 -8 41M45 37C31 33 18 34 8 41" opacity=".6"/>'
-    )
-
-
 def plant(book: Book) -> str:
     """The thesis plant: X -> F+[[X]-X]-F[-FX]+X, F -> FF, four generations."""
     program = "X"
@@ -267,7 +256,56 @@ def jellyfish(book: Book) -> str:
     )
 
 
-EMBLEMS = {f.__name__: f for f in (eye, pangolin, tracks, spectrum, candle, plant, jellyfish)}
+EMBLEMS = {f.__name__: f for f in (eye, pangolin, tracks, spectrum, plant, jellyfish)}
+
+
+# ------------------------------------------------------------------ bands: the raised cords across a spine
+
+# One repeat of the gilt pattern on each book's bands, echoing its emblem: the drawing (the width of
+# a repeat is 2h) and how wide a repeat would like to be. Lines are stroked, "fill" shapes are solid.
+MOTIFS = {
+    "eye": (13, lambda h: (f"M{-h:.2f} 4.5L0 -4.5L{h:.2f} 4.5", "M0 .2a1.5 1.5 0 1 0 .01 0Z")),
+    "pangolin": (11, lambda h: (
+        f"M{-h:.2f} -4.5Q{-h:.2f} 1 0 1Q{h:.2f} 1 {h:.2f} -4.5M{-h:.2f} 5Q0 5 0 1Q0 5 {h:.2f} 5", "")),
+    "tracks": (16, lambda h: ("", f"M1.8 -4.6A4.6 4.6 0 1 0 4.6 1.6A3.9 3.9 0 0 1 1.8 -4.6ZM{h - 1.2:.2f} 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0Z")),
+    "spectrum": (16, lambda h: (f"M{-h:.2f} 0Q{-h / 2:.2f} -9.5 0 0T{h:.2f} 0", "")),
+    "plant": (20, lambda h: (
+        f"M{-h:.2f} 0Q{-h / 2:.2f} -5 0 0T{h:.2f} 0",
+        f"M{-h / 2:.2f} -2.4q.4 5 5 6.6q.6 -5 -5 -6.6ZM{h / 2:.2f} 2.4q.4 -5 5 -6.6q.6 5 -5 6.6Z")),
+    "jellyfish": (13, lambda h: (f"M{-h:.2f} 4Q{-h:.2f} -4.6 0 -4.6T{h:.2f} 4", "M0 -.8a1.6 1.6 0 1 0 .01 0Z")),
+}
+BAND = 21  # height of a band
+
+
+def bands(book: Book, width: float, tops: tuple[float, ...]) -> str:
+    """Raised bands: rounded like the spine, lit from above, with a gilt pattern between double lines."""
+    wish, motif = MOTIFS[book.emblem]
+    count = max(1, round(width / wish))
+    half = width / count / 2
+    lines, solids = motif(half)
+    repeats = "".join(
+        f'<g transform="translate({half * (2 * index + 1):.2f} {BAND / 2})">'
+        + (f'<path d="{lines}"/>' if lines else "")
+        + (f'<path d="{solids}" fill="{book.accent}" stroke="none"/>' if solids else "") + "</g>"
+        for index in range(count)
+    )
+    name = f"band-{book.key}-{width:g}"
+    across = f'<rect width="{width:g}" height="{BAND}"'
+    return (
+        f'<defs><linearGradient id="{name}"><stop stop-color="{book.dark}"/><stop offset=".4" stop-color="{book.light}"/>'
+        f'<stop offset="1" stop-color="{book.dark}"/></linearGradient>'
+        f'<linearGradient id="{name}-lit" x2="0" y2="1"><stop stop-color="#FFF" stop-opacity=".2"/><stop offset=".45" stop-color="#FFF" stop-opacity=".05"/>'
+        f'<stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>'
+        f'<clipPath id="{name}-edge">{across}/></clipPath></defs>'
+    ) + "".join(
+        f'<g transform="translate(0 {top:g})"><path d="M0 {BAND}h{width:g}v4h{-width:g}Z" fill="#000" opacity=".35"/>'
+        f'{across} fill="url(#{name})"/>{across} fill="url(#{name}-lit)"/>'
+        f'<g fill="none" stroke="{book.accent}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" '
+        f'clip-path="url(#{name}-edge)">{repeats}</g>'
+        f'<g stroke="{book.accent}"><path d="M0 .8H{width:g}M0 {BAND - .8}H{width:g}" stroke-width="1.6"/>'
+        f'<path d="M0 3.4H{width:g}M0 {BAND - 3.4}H{width:g}" stroke-width=".7" opacity=".7"/></g></g>'
+        for top in tops
+    )
 
 
 # ------------------------------------------------------------------ covers
@@ -326,8 +364,7 @@ def cover(book: Book) -> str:
         f'<path d="M12 {HEIGHT - 5}H{WIDTH - 4}M{WIDTH - 4.5} 12V{HEIGHT - 6}" stroke="#A8976F" stroke-width="1" fill="none"/>'
         f'<rect width="{WIDTH - 6}" height="{HEIGHT - 8}" rx="7" fill="url(#cover-{book.key})"/>'
         f'<path d="M7 0H{SPINE}V{HEIGHT - 8}H7A7 7 0 0 1 0 {HEIGHT - 15}V7A7 7 0 0 1 7 0Z" fill="{book.dark}"/>'
-        f'<g stroke="{book.accent}" stroke-width="2" opacity=".8"><path d="M0 52H{SPINE}M0 58H{SPINE}'
-        f'M0 {HEIGHT - 66}H{SPINE}M0 {HEIGHT - 60}H{SPINE}"/></g>'
+        + bands(book, SPINE, (44, HEIGHT - 8 - 44 - BAND)) +
         f'<g fill="none" stroke="{book.accent}" stroke-width="1.3" opacity=".85">{corners}</g>'
         f'<g transform="translate({CENTRE:g} 138)">{grimoire.ring(88, CREAM, book.accent)}'
         f'<g fill="none" stroke="{CREAM}" stroke-width="1.6" stroke-linejoin="round">{EMBLEMS[book.emblem](book)}</g></g>'
@@ -348,7 +385,7 @@ def render(book: Book) -> str:
 def spine_lines(book: Book) -> tuple[bool, float]:
     """Whether the title fits on one line of the spine, and its type size."""
     def fit(largest: float, *lines: str) -> float:
-        return min(largest, 258 / max(grimoire.width(line, 1, "display") for line in lines))
+        return min(largest, 250 / max(grimoire.width(line, 1, "display") for line in lines))
 
     single = fit(28, title(book))
     if book.one_word or single >= 21:
@@ -375,16 +412,12 @@ def spine(book: Book) -> str:
             + grimoire.heading(middle, 12, book.second, book.accent, size, anchor="middle")
             + tagline(book, middle, 37, 18.5)
         )
-    bands = "".join(
-        f'<rect y="{y}" width="{width}" height="9" fill="{book.light}"/><path d="M0 {y}H{width}M0 {y + 9}H{width}"/>'
-        for y in (12, 106, SPINE_HEIGHT - 21)
-    )
     return (
         f'<defs><linearGradient id="spine-{book.key}"><stop stop-color="{book.dark}"/><stop offset=".4" stop-color="{book.light}"/>'
         f'<stop offset="1" stop-color="{book.dark}"/></linearGradient></defs>'
         f'<rect width="{width}" height="{SPINE_HEIGHT}" rx="5" fill="url(#spine-{book.key})"/>'
-        f'<g stroke="{book.accent}" stroke-width="1.6" opacity=".8">{bands}</g>'
-        f'<g transform="translate({width / 2:g} 64) scale(.5)" fill="none" stroke="{CREAM}" stroke-width="2.6" '
+        + bands(book, width, (9, 100, SPINE_HEIGHT - 9 - BAND)) +
+        f'<g transform="translate({width / 2:g} 66) scale(.5)" fill="none" stroke="{CREAM}" stroke-width="2.6" '
         f'stroke-linejoin="round">{EMBLEMS[book.emblem](book)}</g>'
         f'<g transform="translate({width / 2:g} 0) rotate(90)">{lines}</g>'
     )
@@ -500,8 +533,19 @@ def layout(books: tuple[Book, ...]) -> list[Slice]:
     def finish() -> None:
         slices.append(Slice(f"wall-{row}" if row else "nook", x, PAGE - x, row))
 
+    previous = None
     for book in books:
         width = spine_size(book)[1]
+        between = BALL if previous and book.solo and not previous.solo else 0
+        previous = book
+        if between and x + between + width <= PAGE - (EDGE if row else NOOK):
+            slices.append(Slice("ball", x, between, row))
+            x += between
+        elif between:  # no room for both: the others start on a board of their own
+            finish()
+            row, x = row + 1, EDGE
+            slices += [Slice(f"edge-{row}", 0, EDGE, row), Slice("ball", x, between, row)]
+            x += between
         if x + width > PAGE - (EDGE if row else NOOK):
             finish()
             row, x = row + 1, EDGE
@@ -564,6 +608,27 @@ def candle(x: float, y: float, glow: str) -> str:
     )
 
 
+def crystal_ball(x: float, y: float, glow: str, theme: Theme) -> str:
+    """A crystal ball on a small stand, with a mist in the colour of the newest ingredient."""
+    glass = "#1B1640" if theme.name == "dark" else "#F7F2FA"
+    line = theme.text if theme.name == "light" else CREAM
+    star = "q.6 5 5 5.6q-4.400 .6 -5 5.600q-.6 -5 -5 -5.600q4.400 -.6 5 -5.600Z"
+    return (
+        f'<radialGradient id="mist" cy=".7" r=".62"><stop stop-color="{glow}" stop-opacity=".95"/>'
+        f'<stop offset="1" stop-color="{glow}" stop-opacity=".12"/></radialGradient>'
+        f'<circle cx="{x:g}" cy="{y - 38}" r="23" fill="{glass}"/>'
+        f'<circle class="pulse" cx="{x:g}" cy="{y - 38}" r="23" fill="url(#mist)" style="animation-name:mist"/>'
+        f'<g fill="{line}"><path d="M{x - 4:g} {y - 49}{star}"/><circle cx="{x + 9:g}" cy="{y - 33}" r="1.3"/>'
+        f'<circle cx="{x - 10:g}" cy="{y - 29}" r="1.1"/></g>'
+        f'<circle cx="{x:g}" cy="{y - 38}" r="23" fill="none" stroke="{line}" stroke-width="1.6"/>'
+        f'<path d="M{x - 16:g} {y - 44}A17 17 0 0 1 {x - 6:g} {y - 54}" fill="none" stroke="{line}" stroke-width="1.8" '
+        f'stroke-linecap="round" opacity=".7"/>'
+        f'<path d="M{x - 15:g} {y - 20}Q{x:g} {y - 11} {x + 15:g} {y - 20}L{x + 12:g} {y - 12}Q{x + 10:g} {y - 6} {x + 19:g} {y}'
+        f'H{x - 19:g}Q{x - 10:g} {y - 6} {x - 12:g} {y - 12}Z" fill="{"#7A6096" if theme.name == "dark" else "#5F4B72"}" '
+        f'stroke="{line}" stroke-width="1.4" stroke-linejoin="round"/>'
+    )
+
+
 def jars(left: float, width: float, base: float, theme: Theme) -> str:
     """Ingredients for the cauldron, wherever a board has room to spare."""
     glass = "M-7 -44V-34C-20 -30 -22 -20 -22 -14V-6Q-22 0 -16 0H16Q22 0 22 -6V-14C22 -20 20 -30 7 -34V-44Z"
@@ -591,6 +656,10 @@ def render_slice(piece: Slice, rows: int, theme: Theme, books: tuple[Book, ...],
             grimoire.heading(MARGIN, 42, "The Witch ", theme.text, 24, second="Library", second_fill=glow)
             + f'<g transform="translate({MARGIN - (STAND_WIDTH - WIDTH) / 2 * SCALE:g} {base}) scale({SCALE})">{drawing}</g>'
         )
+    elif piece.name == "ball":
+        css = CSS + "@keyframes mist{0%,100%{opacity:1}50%{opacity:.55}}"
+        name = "A crystal ball between the books of the agentic workflow and the ones that stand on their own"
+        body += crystal_ball(piece.left + piece.width / 2, base, glow, theme)
     elif piece.name == "nook":
         flame = 866
         css, name = forest_floor.CSS + CSS, "A cat keeps the candle company, under tonight's moon"
@@ -631,6 +700,7 @@ def shelf_html(books: tuple[Book, ...] = BOOKS) -> str:
     for piece in layout(books):
         words = alt(piece.book) if piece.book else {
             "stand": "The Witch Library: a shelf of books. The first one stands face out and keeps changing.",
+            "ball": "A crystal ball, with the books that stand on their own behind it.",
             "nook": "At the end of the shelf, a black cat and a candle under a window with tonight's moon.",
         }.get(piece.name, "")
         dark, light = source(f"{piece.name}-dark.svg"), source(f"{piece.name}-light.svg")

@@ -69,14 +69,23 @@ class GrimoireTests(unittest.TestCase):
         fern, ember = library.study(ingredient="fern", moon=1), library.study(ingredient="ember", moon=4)
         self.assertEqual(
             {name for name in fern if fern[name] != ember[name]},
-            {f"{part}-{theme.name}.svg" for part in ("stand", "nook") for theme in THEMES},
+            {f"{part}-{theme.name}.svg" for part in ("stand", "ball", "nook") for theme in THEMES},
         )
         for theme in THEMES:
-            for part in ("stand", "nook"):
+            for part in ("stand", "ball", "nook"):
                 self.assertIn(library.banner.accent("fern", theme), fern[f"{part}-{theme.name}.svg"])
 
+    def test_crystal_ball_stands_between_the_workflow_and_the_other_books(self):
+        workflow = tuple(book for book in library.BOOKS if not book.solo)
+        solo = tuple(book for book in library.BOOKS if book.solo)
+        self.assertEqual(library.BOOKS, workflow + solo)
+        for books in (library.BOOKS, workflow * 3 + solo, workflow * 5 + solo):
+            order = [piece.book or piece.name for piece in library.layout(books) if piece.book or piece.name == "ball"]
+            self.assertEqual(order, [*books[:-len(solo)], "ball", *solo])
+
     def test_every_row_of_the_study_fills_the_page(self):
-        for books in (library.BOOKS[:1], library.BOOKS, library.BOOKS * 2, library.BOOKS * 5):
+        workflow, solo = library.BOOKS[:3], library.BOOKS[3:]
+        for books in (workflow[:1], library.BOOKS, workflow * 2 + solo, workflow * 3 + solo, workflow * 9 + solo):
             slices = library.layout(books)
             self.assertEqual([piece.book for piece in slices if piece.book], list(books))
             for row in range(slices[-1].row + 1):
