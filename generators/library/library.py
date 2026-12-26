@@ -76,6 +76,8 @@ class Book:
     url: str = ""       # empty until the book is available: it is on the shelf, but does not link anywhere
     one_word: bool = False  # first and second are halves of one word, set on one line
     solo: bool = False      # stands on its own, outside the agentic workflow
+    thick: int = 84         # width of the spine: 74 or more, or 100 for a title on two lines
+    tall: float = .95       # height in the study: at most 1.04, or the book hits the board above it
 
 
 # The books of the agentic workflow first, then the ones that stand on their own.
@@ -83,61 +85,80 @@ class Book:
 BOOKS = (
     Book("arcanum-artifex", "Arcanum", "Artifex", ("Occasionally ", "heretical", "."),
          "#0F0719", "#29173F", "#6FC07C", "eye",
-         "prompts, skills and agents", "https://github.com/MarieLynneBlock/arcanum-artifex"),
+         "prompts, skills and agents", "https://github.com/MarieLynneBlock/arcanum-artifex",
+         thick=96, tall=0.93),
     Book("bestiarium-artificis", "Bestiarium", "Artificis", ("Mostly ", "tame", "."),
          "#08140D", "#1B3625", "#D8B054", "pangolin",
-         "a bestiary of AI agents", "https://github.com/MarieLynneBlock/bestiarium-artificis"),
+         "a bestiary of AI agents", "https://github.com/MarieLynneBlock/bestiarium-artificis",
+         thick=82, tall=1.03),
     Book("familiaris", "Famili", "aris", ("Who is walking ", "whom", "?"),
          "#031115", "#0D3B47", "#C9B4FF", "tracks",
-         "a personal feedback loop for working with AI", "https://github.com/MarieLynneBlock/familiaris", one_word=True),
+         "a personal feedback loop for working with AI", "https://github.com/MarieLynneBlock/familiaris", one_word=True,
+         thick=74, tall=0.9),
     Book("homunculus", "Homun", "culus", ("Mostly ", "supervised", "."),
          "#1A0A05", "#47200F", "#F79A5E", "flask",
-         "an agent loop in plain Python, no framework", one_word=True),
+         "an agent loop in plain Python, no framework", one_word=True,
+         thick=78, tall=0.86),
     Book("probatio-diabolica", "Probatio", "Diabolica", ("Innocent until ", "deployed", "."),
          "#1C0408", "#4F101F", "#FF8F8F", "devil",
-         "trials that tempt an agent to break its own rules"),
+         "trials that tempt an agent to break its own rules",
+         thick=90, tall=0.97),
     Book("grammatica-arcana", "Grammatica", "Arcana", ("Mind your ", "musts", "."),
          "#080F1A", "#1D3350", "#9CC8FF", "quill",
-         "research into whether a must not holds, and whether the language matters"),
+         "research into whether a must not holds, and whether the language matters",
+         thick=84, tall=1.02),
     Book("clavis-sigillata", "Clavis", "Sigillata", ("One spirit, one ", "door", "."),
          "#1A0617", "#481640", "#F7B65C", "key",
-         "sealed handovers between agents, across projects and repos"),
+         "sealed handovers between agents, across projects and repos",
+         thick=74, tall=0.91),
     Book("ars-memoriae", "Ars", "Memoriae", ("Forgets on ", "purpose", "."),
          "#100E20", "#35315C", "#A9BBFF", "forget_me_not",
-         "research into what an agent should keep, forget and never believe"),
+         "research into what an agent should keep, forget and never believe",
+         thick=88, tall=0.95),
     Book("malleus-daemonum", "Malleus", "Daemonum", ("Knock ", "first", "."),
          "#0D0E10", "#34373D", "#FFA366", "hammer",
-         "checks agent files for trouble before anyone runs them"),
+         "checks agent files for trouble before anyone runs them",
+         thick=100, tall=0.97),
     Book("speculum-agentium", "Speculum", "Agentium", ("It saw ", "everything", "."),
          "#05171A", "#134A50", "#A5F0EA", "mirror",
-         "a trace viewer for decisions, tool calls, cost and handovers"),
+         "a trace viewer for decisions, tool calls, cost and handovers",
+         thick=76, tall=0.91),
     Book("ratio-ponderis", "Ratio", "Ponderis", ("Worth its weight in ", "tokens", "."),
          "#180F03", "#4A330D", "#F7CB6B", "scales",
-         "what a flow costs, what it delivers, and which steps earn their tokens"),
+         "what a flow costs, what it delivers, and which steps earn their tokens",
+         thick=88, tall=1.02),
     Book("liber-paenitentialis", "Liber", "Paenitentialis", ("Forgiven, not ", "forgotten", "."),
          "#14052A", "#3B1868", "#E3B5FF", "rosary",
-         "failures confessed, diagnosed, fixed and retested"),
+         "failures confessed, diagnosed, fixed and retested",
+         thick=98, tall=0.94),
     Book("conventus", "Conven", "tus", ("This could have been one ", "agent", "."),
          "#04160F", "#114632", "#8BE8B9", "assembly",
-         "one agent against a whole team, on the same budget", one_word=True),
+         "one agent against a whole team, on the same budget", one_word=True,
+         thick=78, tall=0.87),
     Book("sonic-alchemy-lab", "Sonic", "Alchemy Lab", ("Sound, ", "distilled", "."),
          "#04141B", "#0E3442", "#7FD1E0", "spectrum",
-         "notebooks for sound analysis", "https://github.com/MarieLynneBlock/sonic-alchemy-lab", solo=True),
+         "notebooks for sound analysis", "https://github.com/MarieLynneBlock/sonic-alchemy-lab", solo=True,
+         thick=84, tall=1),
     Book("harmony", "Harmony in", "Algorithmic Beauty", ("Plants you can ", "hear", "."),
          "#14140A", "#35341A", "#C6D67A", "plant",
-         "bachelor thesis on L-systems", "https://github.com/MarieLynneBlock/MarieLynneBlock.github.io", solo=True),
+         "bachelor thesis on L-systems", "https://github.com/MarieLynneBlock/MarieLynneBlock.github.io", solo=True,
+         thick=116, tall=0.94),
     Book("munchkin", "The Munchkin", "Algorithm", ("No ", "static", " pixels."),
          "#0A0F2C", "#1F2A60", "#F2A7C8", "jellyfish",
-         "my website", "https://themunchkinalgorithm.world", solo=True),
+         "my website", "https://themunchkinalgorithm.world", solo=True,
+         thick=106, tall=1.03),
     Book("cantus-firmus", "Cantus", "Firmus", ("Does not ", "sing", "."),
          "#1D0713", "#541A38", "#FFA9BF", "neumes",
-         "a Pro Tools MCP server and offline audio analysis", solo=True),
+         "a Pro Tools MCP server and offline audio analysis", solo=True,
+         thick=74, tall=0.88),
     Book("herbarium-verborum", "Herbarium", "Verborum", ("Roots ", "reconstructed", "."),
          "#1A120B", "#4B3524", "#EDB99A", "pressed",
-         "word histories drawn as pressed plants", solo=True),
+         "word histories drawn as pressed plants", solo=True,
+         thick=96, tall=0.96),
     Book("ars-notoria", "Ars", "Notoria", ("Carved, then ", "played", "."),
          "#0E1312", "#35413D", "#9FE3CF", "runes",
-         "runes and ogham as live-coding scores", solo=True),
+         "runes and ogham as live-coding scores", solo=True,
+         thick=82, tall=0.9),
 )
 
 CSS = (
@@ -570,13 +591,9 @@ def spine_lines(book: Book) -> tuple[bool, float]:
     return False, fit(25, book.first, book.second)
 
 
-def thickness(book: Book) -> int:
-    return 80 if spine_lines(book)[0] else 104
-
-
 def spine(book: Book) -> str:
     """The back of a book, SPINE_HEIGHT tall: emblem at the head, title and tagline reading downwards."""
-    width, middle = thickness(book), 253
+    width, middle = book.thick, 253
     single, size = spine_lines(book)
     if single:
         lines = grimoire.heading(
@@ -601,9 +618,9 @@ def spine(book: Book) -> str:
 
 
 def spine_size(book: Book) -> tuple[float, int]:
-    """Scale of the book in the study, a little different for each, and the width of its slice in pixels."""
-    scale = SCALE * (1, .95, .98, .93, .965)[sum(book.key.encode()) % 5]
-    return scale, math.ceil(thickness(book) * scale / UNIT + .5)
+    """Scale of the book in the study, and the width of its slice in pixels."""
+    scale = SCALE * book.tall
+    return scale, math.ceil(book.thick * scale / UNIT + .5)
 
 
 def turning(name: str, width: float, count: int) -> str:
@@ -656,7 +673,7 @@ def turning_books(books: tuple[Book, ...]) -> tuple[str, str]:
     def percent(seconds: float) -> str:
         return f"{100 * seconds / (TURN * count):.3f}%"
 
-    widths = sorted({thickness(book) for book in books})
+    widths = sorted({book.thick for book in books})
     css = (
         f".visit,.visit .t{{animation-duration:{TURN * count:g}s;animation-iteration-count:infinite;animation-timing-function:linear}}"
         ".visit{visibility:hidden;animation-name:visit}.visit:first-child{visibility:visible}"
@@ -670,7 +687,7 @@ def turning_books(books: tuple[Book, ...]) -> tuple[str, str]:
     )
     visits = []
     for index, book in enumerate(books):
-        kind = thickness(book)
+        kind = book.thick
         # Start with the first cover already facing the reader.
         delay = f'style="animation-delay:{index * TURN - 1.7:.1f}s"'
         visits.append(
@@ -823,7 +840,7 @@ def render_slice(piece: Slice, rows: int, theme: Theme, books: tuple[Book, ...],
     css, name = "", ""
     if piece.book:
         scale, _ = spine_size(piece.book)
-        left = piece.left + (piece.width - thickness(piece.book) * scale) / 2
+        left = piece.left + (piece.width - piece.book.thick * scale) / 2
         css, name = BOOK_CSS, label(piece.book)
         body += f'<g transform="translate({left:.2f} {base - SPINE_HEIGHT * scale:.2f}) scale({scale:.4f})">{spine(piece.book)}</g>'
     elif piece.name == "stand":
