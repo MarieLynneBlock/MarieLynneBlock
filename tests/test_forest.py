@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
-from generators.garden import forest, lsystem, tree
+from generators.garden import berries, forest, lsystem, tree
 from generators import playground
 from nord import THEMES
 
@@ -500,6 +500,7 @@ class ForestTests(unittest.TestCase):
                 patch("sys.argv", ["playground.py", "--refresh-history", "--render-only"]),
                 patch.dict("os.environ", {"GITHUB_OUTPUT": str(output)}),
                 patch.object(forest, "collect_history", return_value=history) as collect,
+                patch.object(forest, "collect_pull_requests", return_value=[{"year": 2018, "repositories": {"a/b": 2}}]),
                 patch.object(forest, "HISTORY_PATH", cache),
                 patch.object(forest, "OUT_STEM", stem),
                 patch.object(forest, "README_PATH", readme),
@@ -595,6 +596,48 @@ class ForestTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "garden-light.svg"):
                     forest.render_all()
             self.assertEqual(readme.read_text(encoding="utf-8"), original)
+
+    def test_collects_merged_public_pull_requests_per_year_across_pages(self):
+        def page(nodes, cursor=None):
+            return {"user": {"pullRequests": {
+                "pageInfo": {"hasNextPage": bool(cursor), "endCursor": cursor},
+                "nodes": [
+                    {"mergedAt": when, "repository": {"nameWithOwner": name, "isPrivate": private}}
+                    for when, name, private in nodes
+                ],
+            }}}
+
+        pages = [
+            page([("2024-12-31T23:59:59Z", "me/one", False), ("2024-05-01T00:00:00Z", "me/secret", True)], "next"),
+            page([("2025-01-01T00:00:00Z", "you/two", False), ("2024-02-01T00:00:00Z", "me/one", False)]),
+        ]
+        with patch.object(forest, "graphql", side_effect=pages):
+            self.assertEqual(forest.collect_pull_requests("me"), [
+                {"year": 2024, "repositories": {"me/one": 2}},
+                {"year": 2025, "repositories": {"you/two": 1}},
+            ])
+
+    def test_bushes_carry_one_berry_per_pull_request_and_stay_in_the_meadows(self):
+        for years in (1, 4, 12):
+            pull_requests = [
+                {"year": 2018 + index, "repositories": {"me/one": 5 * index + 1, "you/two": 3}}
+                for index in range(years)
+            ]
+            for theme in THEMES:
+                root = ET.fromstring(f"<svg>{berries.render(pull_requests, 'me', 500, theme)}</svg>")
+                bushes = root.findall("g")
+                self.assertEqual(len(bushes), years)
+                for bush, entry in zip(bushes, pull_requests):
+                    dots = bush.findall("circle")
+                    self.assertEqual(len(dots), sum(entry["repositories"].values()))
+                    self.assertEqual(sum(dot.get("fill") == berries.ELSEWHERE[theme.name] for dot in dots), 3)
+                    x, scale = map(float, re.fullmatch(
+                        r"translate\(([\d.]+) 500\) scale\(([\d.]+)\)", bush.get("transform")).groups())
+                    half = berries._radius(len(dots)) * scale
+                    self.assertTrue(any(
+                        left - 1 <= x - half and x + half <= right + 1
+                        for left, right in (berries.LEFT_MEADOW, berries.RIGHT_MEADOW)
+                    ))
 
     def test_published_assets_match_cached_history(self):
         history = forest.load_history()

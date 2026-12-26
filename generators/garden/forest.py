@@ -47,6 +47,18 @@ query($login:String!, $from:DateTime!, $to:DateTime!, $cursor:String) {
 """
 
 
+PULL_REQUESTS_QUERY = """
+query($login:String!, $cursor:String) {
+  user(login:$login) {
+    pullRequests(states:MERGED, first:100, after:$cursor) {
+      pageInfo { hasNextPage endCursor }
+      nodes { mergedAt repository { nameWithOwner isPrivate } }
+    }
+  }
+}
+"""
+
+
 def graphql(query: str, **variables) -> dict:
     payload = json.dumps({"query": query, "variables": variables})
     try:
@@ -146,6 +158,27 @@ def collect_history(login: str = OWNER, now: datetime | None = None) -> dict:
     }
 
 
+def collect_pull_requests(login: str = OWNER) -> list[dict]:
+    """Merged public pull requests per calendar year (UTC) and repository."""
+    years: dict[int, dict[str, int]] = {}
+    cursor, seen_cursors = None, set()
+    while True:
+        page = graphql(PULL_REQUESTS_QUERY, login=login, cursor=cursor)["user"]["pullRequests"]
+        for node in page["nodes"]:
+            if node["repository"]["isPrivate"]:
+                continue
+            repos = years.setdefault(int(node["mergedAt"][:4]), {})
+            name = node["repository"]["nameWithOwner"]
+            repos[name] = repos.get(name, 0) + 1
+        if not page["pageInfo"]["hasNextPage"]:
+            break
+        cursor = page["pageInfo"]["endCursor"]
+        if not cursor or cursor in seen_cursors:
+            raise RuntimeError("Invalid pull request cursor")
+        seen_cursors.add(cursor)
+    return [{"year": year, "repositories": dict(sorted(years[year].items()))} for year in sorted(years)]
+
+
 def load_history() -> dict:
     if not HISTORY_PATH.exists():
         raise FileNotFoundError(
@@ -157,6 +190,7 @@ def load_history() -> dict:
 
 def refresh_history() -> dict:
     history = collect_history()
+    history["pull_requests"] = collect_pull_requests()
     HISTORY_PATH.write_text(json.dumps(history, indent=2) + "\n", encoding="utf-8")
     return history
 
