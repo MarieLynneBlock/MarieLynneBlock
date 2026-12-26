@@ -248,6 +248,9 @@ The cauldron holds seven ingredients. When a new one goes in, the oldest boils o
 
 *The toolbox*
 
+**What I work with**, sorted by shelf. The light in the chest is the colour of whatever was last dropped into
+[the cauldron](#capitulum-iii--carmen).
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/toolbox/toolbox-dark.svg?v=312c0d75b6ff6257">
