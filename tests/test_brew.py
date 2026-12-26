@@ -12,6 +12,7 @@ import brew
 import cauldron
 import jars
 from nord import THEMES, contrast
+from toolbox import toolbox
 
 
 def state_with(*keys: str) -> dict:
@@ -140,6 +141,45 @@ class ReadmeTests(unittest.TestCase):
 
     def test_credits_name_the_current_potion(self):
         self.assertIn(f"Now brewing: {brew.potion_name(brew.pot(brew.load_state()))}", self.readme)
+
+
+class ToolboxTests(unittest.TestCase):
+    def test_published_toolbox_glows_with_the_newest_ingredient(self):
+        readme = playground.README.read_text(encoding="utf-8")
+        newest = brew.pot(brew.load_state())[-1]
+        for theme in THEMES:
+            with self.subTest(theme=theme.name):
+                path = toolbox.OUT_STEM.with_name(f"toolbox-{theme.name}.svg")
+                published = path.read_text(encoding="utf-8")
+                self.assertTrue(published == toolbox.render(toolbox.load_config(), theme, newest), "stale; run toolbox.py")
+                self.assertIn(banner.accent(newest, theme), published)
+                version = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+                self.assertEqual(set(re.findall(rf"assets/toolbox/{path.name}([^\"]*)", readme)), {f"?v={version}"})
+
+    def test_any_brew_colours_the_toolbox(self):
+        for key in (None, *brew.BY_KEY):
+            for theme in THEMES:
+                with self.subTest(ingredient=key, theme=theme.name):
+                    rendered = toolbox.render(toolbox.load_config(), theme, key)
+                    ET.fromstring(rendered)
+                    self.assertIn("prefers-reduced-motion", rendered)
+                    self.assertIn(banner.accent(key, theme) if key else theme.accent, rendered)
+
+    def test_every_tool_has_an_icon(self):
+        for category in toolbox.load_config():
+            for item in category["items"]:
+                slug = item.get("icon", "")
+                self.assertTrue(toolbox.logo(slug) or slug in toolbox.glyphs.DRAWINGS, item["name"])
+
+    def test_every_tool_has_a_pill_that_fits_in_the_room(self):
+        config = toolbox.load_config()
+        for category, shelf in zip(config, toolbox.layout(config), strict=True):
+            self.assertEqual([pill.name for pill in shelf.pills], [item["name"] for item in category["items"]])
+            for pill in shelf.pills:
+                self.assertLessEqual(pill.x + pill.width, toolbox.ROOM - toolbox.MARGIN)
+                self.assertLess(pill.y + toolbox.PILL, shelf.base)
+            for one, other in zip(shelf.pills, shelf.pills[1:]):
+                self.assertTrue(other.y > one.y or other.x > one.x + one.width, "pills overlap")
 
 
 class RequestTests(unittest.TestCase):
