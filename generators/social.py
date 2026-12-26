@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
-from nord import ASSETS, DARK, NORD7, NORD8, NORD9, NORD11, NORD12, NORD13, NORD14, NORD15, Theme, esc, text, write_pair
+from nord import (
+    ASSETS, DARK, NORD7, NORD8, NORD9, NORD11, NORD12, NORD13, NORD14, NORD15, Theme, cover_gradient, esc, text,
+    write_pair,
+)
 
 # Bump EDITION and the README paths when the artwork changes to avoid stale caches.
-EDITION = "plum"
+EDITION = "cover"
 BUTTONS = (
     ("website-v2", "website", 116, NORD15),
     ("linkedin", "LinkedIn", 132, NORD9),
@@ -14,7 +17,7 @@ BUTTONS = (
     ("youtube", "YouTube", 124, NORD11),
     ("bandcamp", "Bandcamp", 140, NORD8),
     ("soundcloud", "SoundCloud", 148, NORD12),
-    ("vibe-personal", "VI.BE / Personal", 180, NORD14),
+    ("vibe-personal", "VI.BE / Personal", 196, NORD14),
     ("vibe-project", "VI.BE / The Munchkin Algorithm", 310, NORD15),
     ("instagram", "Instagram / Munchkin", 228, NORD15),
     ("instagram-photography-v2", "Instagram / Photography", 250, NORD7),
@@ -66,9 +69,9 @@ def render(key: str, label: str, width: int, accent: str, theme: Theme) -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="44" '
         f'viewBox="0 0 {width} 44" role="img" aria-label="{esc(label)}">'
-        f"<title>{esc(label)}</title>"
+        f"<title>{esc(label)}</title><defs>{cover_gradient(theme)}</defs>"
         f'<rect x="1" y="1" width="{width - 2}" height="42" rx="12" '
-        f'fill="{theme.bg}" stroke="{accent}"/>'
+        f'fill="url(#cover)" stroke="{accent}"/>'
         f'<rect x="9" y="9" width="26" height="26" rx="8" fill="{accent}"/>'
         f'<g transform="translate(12 12) scale(.833333)" fill="none" '
         f'color="{DARK.bg}" stroke="currentColor" stroke-width="1.8" '

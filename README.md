@@ -31,20 +31,20 @@ Wander into the forest, take a book off the shelf, drop something in the cauldro
   <br>
   <!-- Keep tags adjacent so link whitespace does not appear underlined. -->
   <a href="https://themunchkinalgorithm.world"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/website-v2-plum-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/website-v2-plum-light.svg"><img src="./assets/social/website-v2-plum-dark.svg"
+    srcset="./assets/social/website-v2-cover-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/website-v2-cover-light.svg"><img src="./assets/social/website-v2-cover-dark.svg"
     alt="website" width="116" height="44"></picture></a>
   <a href="https://www.linkedin.com/in/marielynneblock/"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/linkedin-plum-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/linkedin-plum-light.svg"><img src="./assets/social/linkedin-plum-dark.svg"
+    srcset="./assets/social/linkedin-cover-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/linkedin-cover-light.svg"><img src="./assets/social/linkedin-cover-dark.svg"
     alt="LinkedIn" width="132" height="44"></picture></a>
   <a href="https://huggingface.co/MarieLynneBlock"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/huggingface-plum-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/huggingface-plum-light.svg"><img src="./assets/social/huggingface-plum-dark.svg"
+    srcset="./assets/social/huggingface-cover-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/huggingface-cover-light.svg"><img src="./assets/social/huggingface-cover-dark.svg"
     alt="Hugging Face" width="164" height="44"></picture></a>
   <a href="https://openprocessing.org/@MarieLynneBlock"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/openprocessing-v2-plum-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/openprocessing-v2-plum-light.svg"><img src="./assets/social/openprocessing-v2-plum-dark.svg"
+    srcset="./assets/social/openprocessing-v2-cover-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/openprocessing-v2-cover-light.svg"><img src="./assets/social/openprocessing-v2-cover-dark.svg"
     alt="OpenProcessing" width="180" height="44"></picture></a>
 </p>
 
@@ -52,32 +52,32 @@ Wander into the forest, take a book off the shelf, drop something in the cauldro
   <sub><strong>Art &amp; media</strong></sub><br>
   <br>
   <a href="https://www.youtube.com/channel/UCSQbAon579PYiTlXAv6avcA"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/youtube-plum-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/youtube-plum-light.svg"><img src="./assets/social/youtube-plum-dark.svg"
+    srcset="./assets/social/youtube-cover-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/youtube-cover-light.svg"><img src="./assets/social/youtube-cover-dark.svg"
     alt="YouTube" width="124" height="44"></picture></a>
   <a href="https://bandcamp.com/marielynneblock"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/bandcamp-plum-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/bandcamp-plum-light.svg"><img src="./assets/social/bandcamp-plum-dark.svg"
+    srcset="./assets/social/bandcamp-cover-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/bandcamp-cover-light.svg"><img src="./assets/social/bandcamp-cover-dark.svg"
     alt="Bandcamp" width="140" height="44"></picture></a>
   <a href="https://soundcloud.com/marie-lynne-block"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/soundcloud-plum-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/soundcloud-plum-light.svg"><img src="./assets/social/soundcloud-plum-dark.svg"
+    srcset="./assets/social/soundcloud-cover-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/soundcloud-cover-light.svg"><img src="./assets/social/soundcloud-cover-dark.svg"
     alt="SoundCloud" width="148" height="44"></picture></a>
   <a href="https://vi.be/platform/MarieLynneBlock"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/vibe-personal-plum-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/vibe-personal-plum-light.svg"><img src="./assets/social/vibe-personal-plum-dark.svg"
-    alt="VI.BE / Personal" width="180" height="44"></picture></a>
+    srcset="./assets/social/vibe-personal-cover-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/vibe-personal-cover-light.svg"><img src="./assets/social/vibe-personal-cover-dark.svg"
+    alt="VI.BE / Personal" width="196" height="44"></picture></a>
   <a href="https://vi.be/platform/TheMunchkinAlgorithm"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/vibe-project-plum-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/vibe-project-plum-light.svg"><img src="./assets/social/vibe-project-plum-dark.svg"
+    srcset="./assets/social/vibe-project-cover-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/vibe-project-cover-light.svg"><img src="./assets/social/vibe-project-cover-dark.svg"
     alt="VI.BE / The Munchkin Algorithm" width="310" height="44"></picture></a>
   <a href="https://www.instagram.com/themunchkinalgorithm/"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/instagram-plum-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/instagram-plum-light.svg"><img src="./assets/social/instagram-plum-dark.svg"
+    srcset="./assets/social/instagram-cover-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/instagram-cover-light.svg"><img src="./assets/social/instagram-cover-dark.svg"
     alt="Instagram / Munchkin" width="228" height="44"></picture></a>
   <a href="https://www.instagram.com/munchkin.shuttersup/"><picture><source media="(prefers-color-scheme: dark)"
-    srcset="./assets/social/instagram-photography-v2-plum-dark.svg"><source media="(prefers-color-scheme: light)"
-    srcset="./assets/social/instagram-photography-v2-plum-light.svg"><img src="./assets/social/instagram-photography-v2-plum-dark.svg"
+    srcset="./assets/social/instagram-photography-v2-cover-dark.svg"><source media="(prefers-color-scheme: light)"
+    srcset="./assets/social/instagram-photography-v2-cover-light.svg"><img src="./assets/social/instagram-photography-v2-cover-dark.svg"
     alt="Instagram / Photography" width="250" height="44"></picture></a>
 </p>
 
