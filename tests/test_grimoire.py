@@ -61,6 +61,12 @@ class GrimoireTests(unittest.TestCase):
         self.assertNotIn('href=""', library.shelf_html())
         self.assertIn("prefers-reduced-motion", images["stand-dark.svg"])
 
+    def test_books_fit_on_their_boards(self):
+        for book in library.BOOKS:
+            with self.subTest(book=book.key):
+                self.assertGreaterEqual(book.thick, 74 if library.spine_lines(book)[0] else 100)
+                self.assertLess(library.SPINE_HEIGHT * library.spine_size(book)[0], library.STOREY - 16)
+
     def test_study_follows_the_brew_without_redrawing_the_spines(self):
         fern, ember = library.study(ingredient="fern", moon=1), library.study(ingredient="ember", moon=4)
         self.assertEqual(
