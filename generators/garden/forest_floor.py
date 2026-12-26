@@ -1,10 +1,12 @@
 """Scenery around the commit tree: moon, distant pines, mist, fireflies, a hut and two cats.
 
-Only the moon carries data: it shows the real phase on the day the history was refreshed.
+Only the moon carries data: it shows the real phase on the day the history was refreshed,
+and its halo is as bright as the caller asks for.
 """
 
 from __future__ import annotations
 
+import math
 import random
 
 import grimoire
@@ -17,21 +19,93 @@ CSS = (
     ".firefly{opacity:.5;animation:glow 6s ease-in-out infinite}"
     "@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}"
     ".eyes{animation:blink 5.5s linear infinite;transform-box:fill-box;transform-origin:center}"
-    "@keyframes tail{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}"
+    "@keyframes tail{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(14deg)}}"
     ".tail{animation:tail 4s ease-in-out infinite}"
-    "@keyframes smoke{0%{transform:translate(0,0);opacity:0}25%{opacity:.5}100%{transform:translate(14px,-46px);opacity:0}}"
-    ".smoke{animation:smoke 7s ease-out infinite}"
+    "@keyframes tip{0%,100%{transform:rotate(-26deg)}50%{transform:rotate(30deg)}}"
+    ".tip{animation:tip 4s ease-in-out -.7s infinite}"
+    "@keyframes look{0%,22%,100%{transform:rotate(0)}28%,48%{transform:rotate(11deg)}56%,78%{transform:rotate(-9deg)}86%{transform:rotate(0)}}"
+    ".look{animation:look 11s ease-in-out infinite}"
+    "@keyframes twitch{0%,60%,66%,72%,100%{transform:rotate(0)}63%,69%{transform:rotate(17deg)}}"
+    ".ear{animation:twitch 6.5s ease-in-out infinite}"
+    "@keyframes wiggle{0%,58%,82%,100%{transform:rotate(0)}62%,70%,78%{transform:rotate(3.5deg)}66%,74%{transform:rotate(-2.5deg)}}"
+    ".wiggle{animation:wiggle 8s ease-in-out infinite}"
+    "@keyframes lure{0%,100%{transform:translate(0,0)}25%{transform:translate(9px,-12px)}50%{transform:translate(2px,-21px)}75%{transform:translate(-7px,-8px)}}"
+    ".lure{animation:lure 8s ease-in-out infinite}"
+    "@keyframes follow{0%,100%{transform:rotate(3deg)}25%{transform:rotate(-7deg)}50%{transform:rotate(-15deg)}75%{transform:rotate(-3deg)}}"
+    ".follow{animation:follow 8s ease-in-out .15s infinite both}"
+    "@keyframes smoke{0%{transform:translate(0,3px) scale(.3);opacity:0}12%{opacity:.6}"
+    "35%{transform:translate(3px,-17px) scale(.8)}65%{transform:translate(-2px,-35px) scale(1.3);opacity:.4}"
+    "100%{transform:translate(-15px,-60px) scale(2);opacity:0}}"
+    "@keyframes sway-smoke{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(5deg)}}"
+    ".plume{animation:sway-smoke 6.4s ease-in-out infinite}"
+    ".smoke{animation:smoke 9.1s linear infinite;transform-box:fill-box;transform-origin:center}"
     "@media(prefers-reduced-motion:reduce)"
-    "{.mist,.firefly,.eyes,.tail,.smoke{animation:none}}"
+    "{.mist,.firefly,.eyes,.tail,.tip,.look,.ear,.wiggle,.lure,.follow,.hearth,.plume,.smoke{animation:none}}"
 )
 
 
-def _pine(x: float, ground: float, height: float) -> str:
-    """One continuous outline of a four-tiered pine."""
+def ground(x: float, width: int, base: float) -> float:
+    """Height of the forest floor at x: gentle bumps, and a low mound under the commit tree."""
+    bumps = 2.6 * math.sin(x / 83 + 1) + 1.7 * math.sin(x / 37) + .8 * math.sin(x / 15 + 2)
+    mound = 9 * math.exp(-(((x - width / 2) / 95) ** 2))
+    return base + 14 + bumps - mound
+
+
+def _blend(top: str, bottom: str, share: float) -> str:
+    return "#" + "".join(
+        f"{round(int(top[i:i + 2], 16) * share + int(bottom[i:i + 2], 16) * (1 - share)):02X}" for i in (1, 3, 5)
+    )
+
+
+def earth(width: int, base: float, height: float, theme: Theme) -> str:
+    """The forest floor itself, which also carries the legend."""
+    edge = "L".join(f"{x} {ground(x, width, base):.1f}" for x in range(0, width + 1, 10))
+    return (
+        f'<path class="earth" d="M{edge}V{height - 12:g}a12 12 0 0 1 -12 12H12a12 12 0 0 1 -12 -12Z" '
+        f'fill="{_blend(theme.panel, theme.bg, .6)}"/>'
+    )
+
+
+def roots(x: float, half: float, width: int, base: float, fill: str) -> str:
+    """The foot of the trunk, spreading into the ground. half is half the trunk's width."""
+    top = base - 34
+    parts = [f"M{x - half:.1f} {top:.1f}"]
+    # Outline from left to right: down the trunk, over each root's back, and up again.
+    tips = [(x + half * k, ground(x + half * k, width, base) + 4) for k in (-3.6, -1.7, .2, 1.9, 3.4)]
+    parts.append(f"C{x - half:.1f} {base - 8:.1f} {x - half * 1.5:.1f} {base + 1:.1f} {tips[0][0]:.1f} {tips[0][1]:.1f}")
+    for (x1, y1), (x2, y2) in zip(tips, tips[1:]):
+        middle = (x1 + x2) / 2
+        parts.append(f"Q{middle:.1f} {min(y1, y2) - 9:.1f} {x2:.1f} {y2:.1f}")
+    parts.append(f"C{x + half * 1.5:.1f} {base + 1:.1f} {x + half:.1f} {base - 8:.1f} {x + half:.1f} {top:.1f}Z")
+    return f'<path class="roots" d="{"".join(parts)}" fill="{fill}"/>'
+
+
+def grass(width: int, base: float, theme: Theme) -> str:
+    """Tufts along the edge of the ground, so that nothing seems to float above it."""
+    rng = random.Random(41)
+    blades, x = [], 4.0
+    while x < width - 4:
+        for _ in range(rng.randint(2, 5)):
+            foot = x + rng.uniform(-4, 4)
+            y = ground(foot, width, base) + 2
+            tall, lean = rng.uniform(4, 10), rng.uniform(-4, 4)
+            blades.append(
+                f"M{foot - .9:.1f} {y:.1f}Q{foot:.1f} {y - tall * .6:.1f} {foot + lean:.1f} {y - tall:.1f}"
+                f"Q{foot + 1:.1f} {y - tall * .5:.1f} {foot + .9:.1f} {y:.1f}Z"
+            )
+        x += rng.choice((7, 11, 16, 30))
+    colour = _blend(theme.grid, "#6D9E65" if theme.name == "dark" else "#617F45", .5)
+    return f'<path class="grass" d="{"".join(blades)}" fill="{colour}"/>'
+
+
+def _pine(x: float, ground: float, height: float, girth: float = 1) -> str:
+    """One continuous outline of a pine; taller ones are slimmer and carry more tiers."""
+    tiers = 4 + (height > 110) + (height > 170) + (height > 230)
+    widest = girth * min(height * .235, 14 + height * .13)
     left, right = [], []
-    for tier in range(1, 5):
-        y = ground - height + height * .23 * tier
-        half = height * (.055 + .045 * tier)
+    for tier in range(1, tiers + 1):
+        y = ground - height + height * .92 * (tier / tiers) ** .9
+        half = widest * (.25 + .75 * tier / tiers)
         right.append(f"L{x + half:.0f} {y:.0f}L{x + half * .45:.0f} {y - 2:.0f}")
         left.append(f"L{x - half * .45:.0f} {y - 2:.0f}L{x - half:.0f} {y:.0f}")
     return (
@@ -41,63 +115,158 @@ def _pine(x: float, ground: float, height: float) -> str:
 
 
 def _pines(rng: random.Random, width: int, ground: float, low: float, high: float, gap: float) -> str:
-    """A row of pines that dips in the middle, so the commit tree stands in a clearing."""
+    """A row of saplings, grown pines and a few old giants, dipping in the middle to leave a clearing."""
     commands, x = [], -6.0
     while x < width + 10:
         edge = abs(x - width / 2) / (width / 2)
-        height = (low + (high - low) * edge**1.6) * rng.uniform(.75, 1.15)
-        commands.append(_pine(x, ground, height))
-        x += gap * rng.uniform(.7, 1.3)
+        age = rng.choices((rng.uniform(.3, .55), rng.uniform(.65, 1.05), rng.uniform(1.3, 1.65)), (4, 5, 2))[0]
+        height = min((low + (high - low) * edge**1.5) * age, 330)
+        commands.append(_pine(x, ground, height, rng.uniform(.85, 1.15)))
+        x += gap * rng.choice((.35, .7, 1, 1.3, 2)) * (.7 + .3 * age)
     return "".join(commands)
 
 
-def backdrop(width: int, base: float, phase: float, theme: Theme) -> str:
+def backdrop(
+    width: int, base: float, phase: float, theme: Theme, halo: tuple[float, float] = (70, .2), stars: str = "",
+) -> str:
     """Everything that stands behind the tree."""
     rng = random.Random(13)
     lit = "#F1E3BC" if theme.name == "dark" else theme.muted
+    radius, strength = halo
+    strength *= 1 if theme.name == "dark" else .6
+    # Moonlight: strongest at the rim of the moon, then falling away quickly.
+    light = "".join(
+        f'<stop offset="{(32 + (radius - 32) * t) / radius:.3f}" stop-color="{lit}" '
+        f'stop-opacity="{strength * (1 - t) ** 2.2:.3f}"/>' for t in (0, .15, .3, .5, .7, 1)
+    )
     parts = [
+        f'<defs><radialGradient id="moonlight">{light}</radialGradient></defs>',
         '<defs><filter id="soft" x="-50%" y="-150%" width="200%" height="400%" '
         'color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="14"/></filter></defs>',
-        f'<circle cx="812" cy="78" r="46" fill="{lit}" opacity=".12" filter="url(#soft)"/>',
+        stars,
+        f'<circle class="halo" cx="812" cy="78" r="{radius:.0f}" fill="url(#moonlight)"/>',
         f'<g class="moon" data-phase="{phase:.3f}"><title>{grimoire.moon_name(phase)}</title>'
         f"{grimoire.moon(812, 78, 32, phase, lit, theme.text)}</g>",
-        f'<path d="{_pines(rng, width, base + 4, 46, 190, 30)}" fill="{theme.panel}" opacity=".6"/>',
+        f'<path d="{_pines(rng, width, base + 14, 80, 235, 44)}" fill="{theme.panel}" opacity=".4"/>',
+        f'<path d="{_pines(rng, width, base + 17, 56, 200, 34)}" fill="{theme.panel}" opacity=".65"/>',
         f'<ellipse class="mist" cx="{width / 2:g}" cy="{base - 34:g}" rx="420" ry="16" '
         f'fill="{theme.muted}" opacity=".16" filter="url(#soft)"/>',
-        f'<path d="{_pines(rng, width, base + 8, 14, 128, 38)}" fill="{theme.panel}"/>',
+        f'<path d="{_pines(rng, width, base + 20, 28, 135, 40)}" fill="{theme.panel}"/>',
     ]
     return "".join(parts)
 
 
-def _cat(x: float, y: float, flip: int, theme: Theme) -> str:
-    """A seated cat, seen from behind the ears forward, on the ground line y."""
-    fur = "#05070F" if theme.name == "dark" else theme.text
-    rim = theme.muted if theme.name == "dark" else theme.text
+CAT, HUT = .68, 1.25  # drawing scales that keep a cat well below the height of the door
+
+
+def _coat(theme: Theme) -> tuple[str, str]:
+    """Fur, and the thin line of light around it."""
+    return ("#05070F", theme.muted) if theme.name == "dark" else (theme.text, theme.text)
+
+
+def _tail(base: str, tip: str, root: tuple[float, float], joint: tuple[float, float], theme: Theme) -> str:
+    """A tail in two parts, so that the tip lags behind the rest."""
+    fur, rim = _coat(theme)
+
+    def strokes(path: str) -> str:
+        return "".join(
+            f'<path d="{path}" fill="none" stroke="{colour}" stroke-width="{width}" stroke-linecap="round"/>'
+            for colour, width in ((rim, 5.8), (fur, 3.8))
+        )
+
     return (
-        f'<g class="cat" transform="translate({x:g} {y:g}) scale({flip} 1)">'
-        f'<path class="tail" d="M9 -3C24 0 27 -10 21 -17" fill="none" stroke="{fur}" stroke-width="4" '
-        f'stroke-linecap="round" style="transform-origin:9px -3px"/>'
-        f'<path d="M-11 0C-13 -13 -9 -20 -7 -23C-11 -27 -11 -32 -10 -40L-4 -35H3L9 -40C10 -32 10 -27 6 -23'
-        f'C10 -18 13 -10 12 0Z" fill="{fur}" stroke="{rim}" stroke-width=".8" stroke-linejoin="round"/>'
-        f'<g class="eyes" fill="{NORD13}"><ellipse cx="-4.4" cy="-29.5" rx="1.9" ry="2.3"/>'
-        f'<ellipse cx="3.6" cy="-29.5" rx="1.9" ry="2.3"/></g></g>'
+        f'<g class="tail" style="transform-origin:{root[0]}px {root[1]}px">{strokes(base)}'
+        f'<g class="tip" style="transform-origin:{joint[0]}px {joint[1]}px">{strokes(tip)}</g>'
+        # The base's fur once more, to hide the seam where the tip begins.
+        f'<path d="{base}" fill="none" stroke="{fur}" stroke-width="3.8" stroke-linecap="round"/></g>'
+    )
+
+
+def _eyes(left: float, right: float, y: float, delay: float = 0) -> str:
+    return (
+        f'<g class="eyes" fill="{NORD13}" style="animation-delay:-{delay}s"><ellipse cx="{left}" cy="{y}" rx="1.9" ry="2.3"/>'
+        f'<ellipse cx="{right}" cy="{y}" rx="1.9" ry="2.3"/></g>'
+    )
+
+
+def _sitting_cat(x: float, y: float, theme: Theme) -> str:
+    """The lookout: sits upright, turns its head and twitches an ear."""
+    fur, rim = _coat(theme)
+    coat = f'fill="{fur}" stroke="{rim}" stroke-width="1.1" stroke-linejoin="round"'
+    return (
+        f'<g class="cat" transform="translate({x:g} {y:g}) scale({CAT})">'
+        + _tail("M9 -3C17 -1 23 -3 25 -8", "M25 -8C27 -13 24 -17 28 -21", (9, -3), (25, -8), theme) +
+        f'<path d="M-11 0C-13 -13 -9 -20 -6 -25H5C10 -18 13 -10 12 0Z" {coat}/>'
+        f'<g class="look" style="transform-origin:0px -24px">'
+        f'<path class="ear" d="M2 -34L9 -41L9.6 -31Z" {coat} style="transform-origin:6px -33px"/>'
+        f'<path d="M-7 -23C-11 -27 -11 -32 -10 -41L-4 -35H3L9.4 -34C10 -30 9 -26 6 -23C3 -21 -4 -21 -7 -23" {coat}/>'
+        f'{_eyes(-4.4, 3.6, -29.5)}</g></g>'
+    )
+
+
+def _stalking_cat(x: float, y: float, theme: Theme) -> str:
+    """The hunter: crouches, follows a firefly with its head and wiggles before the jump it never makes."""
+    fur, rim = _coat(theme)
+    coat = f'fill="{fur}" stroke="{rim}" stroke-width="1.1" stroke-linejoin="round"'
+    glow = NORD13 if theme.name == "dark" else theme.accent
+    return (
+        f'<g class="cat" transform="translate({x:g} {y:g}) scale({CAT})">'
+        f'<g class="wiggle" style="transform-origin:14px 0px">'
+        + _tail("M-20 -7C-27 -5 -31 -8 -32 -14", "M-32 -14C-33 -20 -29 -22 -31 -27", (-20, -7), (-32, -14), theme) +
+        f'<path d="M-20 0C-27 -7 -23 -20 -12 -20C-3 -20 1 -14 9 -14L20 -4C25 -3 25 0 21 0Z" {coat}/>'
+        f'<path d="M-9 0C-4 -3 -5 -10 -11 -11" fill="none" stroke="{rim}" stroke-width=".8" opacity=".6"/></g>'
+        f'<g class="follow" style="transform-origin:10px -13px">'
+        f'<path class="ear" d="M7 -23L7 -31L14 -25Z" {coat} style="transform-origin:10px -24px;animation-delay:-3s"/>'
+        f'<path d="M7 -11C3 -15 4 -21 7 -24L13 -25H16L22 -30C24 -23 25 -17 22 -13C19 -9 11 -8 7 -11Z" {coat}/>'
+        f'{_eyes(11.5, 18.5, -18, 2.1)}</g>'
+        f'<circle class="lure" cx="43" cy="-15" r="2.8" fill="{glow}"/></g>'
     )
 
 
 def _hut(x: float, y: float, theme: Theme) -> str:
-    """A crooked hut with a lit window and a smoking chimney."""
-    wall = theme.bg
-    smoke = "".join(
-        f'<circle class="smoke" cx="{x + 20:g}" cy="{y - 72:g}" r="{r}" fill="{theme.muted}" '
-        f'style="animation-delay:-{delay}s"/>' for r, delay in ((4, 0), (5, 2.3), (3.5, 4.6))
+    """A crooked hut under a roof like a witch's hat, with a fire burning inside."""
+    dark = theme.name == "dark"
+    roof, rim = _coat(theme)
+    roof = "#160B24" if dark else roof
+    wall, timber = ("#3B2853", "#1D1030") if dark else ("#BBA9B8", "#4A3A5C")
+    line = f'stroke="{rim}" stroke-width=".8" stroke-linejoin="round"'
+    # Soft puffs of uneven size, close enough to read as one plume but far enough apart to billow.
+    smoke = '<g class="plume" style="transform-origin:29px -96px">' + "".join(
+        f'<circle class="smoke" cx="29" cy="-99" r="{radius}" fill="url(#puff)" opacity=".12" '
+        f'style="animation-delay:-{delay}s"/>'
+        for radius, delay in ((7, 0), (9.5, 1.2), (6, 2.1), (8.5, 3.5), (10, 4.6), (6.5, 5.6), (9, 6.9), (7.5, 8))
+    ) + "</g>"
+    shingles = (
+        "M-35 -43Q-29 -38 -23 -42Q-16 -37 -9 -41Q-2 -36 6 -41Q13 -37 20 -42Q27 -38 34 -43"
+        "M-24 -56Q-19 -51 -13 -55Q-7 -50 0 -55Q7 -50 13 -55Q18 -51 22 -55"
+        "M-16 -71Q-12 -66 -6 -70Q0 -65 6 -70Q9 -67 12 -71"
     )
     return (
-        f'{smoke}<g fill="{wall}" stroke="{theme.text}" stroke-width="1.5" stroke-linejoin="round">'
-        f'<path d="M{x + 15:g} {y - 48:g}v-20h9v28Z"/><path d="M{x - 24:g} {y:g}l-3 -30h54l-2 30Z"/>'
-        f'<path d="M{x - 37:g} {y - 27:g}Q{x - 12:g} {y - 38:g} {x - 9:g} {y - 72:g}Q{x + 8:g} {y - 38:g} {x + 37:g} {y - 27:g}Z"/>'
-        f'<path d="M{x + 5:g} {y:g}v-15a6 6 0 0 1 12 0v15Z"/>'
-        f'<rect x="{x - 17:g}" y="{y - 21:g}" width="13" height="12" fill="{NORD13}"/></g>'
-        f'<path d="M{x - 10.5:g} {y - 21:g}v12M{x - 17:g} {y - 15:g}h13" stroke="{theme.text}" stroke-width="1"/>'
+        '<defs><radialGradient id="hearth">'
+        f'<stop offset="0" stop-color="{NORD13}" stop-opacity="{.5 if dark else .7}"/>'
+        f'<stop offset="1" stop-color="{NORD13}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="puff"><stop offset="0" stop-color="{theme.muted}" stop-opacity=".75"/>'
+        f'<stop offset=".5" stop-color="{theme.muted}" stop-opacity=".4"/>'
+        f'<stop offset="1" stop-color="{theme.muted}" stop-opacity="0"/></radialGradient></defs>'
+        f'<g class="hut" transform="translate({x:g} {y:g}) scale({HUT})">{smoke}'
+        f'<path d="M23 -52L24 -91L22 -92V-96H36V-92L34 -91L35 -44Z" fill="{wall}" {line}/>'
+        f'<path d="M-33 1C-34 -14 -36 -26 -39 -40H35C34 -26 32 -12 32 1Z" fill="{wall}" {line}/>'
+        f'<path d="M-31 1L-34.5 -36M28 1L30.5 -36M-28 -8H-8" fill="none" '
+        f'stroke="{timber}" stroke-width="2"/>'
+        # The roof, with its tip bent over by the wind.
+        f'<path d="M-53 -33C-36 -40 -23 -60 -15 -86C-11 -100 0 -110 14 -106C7 -103 5 -96 8 -86'
+        f'C14 -61 30 -43 51 -35C44 -31 38 -34 32 -32C24 -30 17 -34 8 -32C-1 -30 -8 -34 -17 -31C-26 -29 -33 -33 -40 -31C-45 -30 -49 -31 -53 -33Z" '
+        f'fill="{roof}" {line}/>'
+        f'<path d="{shingles}" fill="none" stroke="{rim if dark else theme.muted}" stroke-width=".8" opacity=".45"/>'
+        f'<g class="hearth"><circle cx="-18" cy="-19" r="26" fill="url(#hearth)"/>'
+        f'<circle cx="-2" cy="-82" r="11" fill="url(#hearth)"/></g>'
+        f'<path d="M-25 -11V-20C-25 -28 -11 -28 -11 -20V-11Z" fill="{NORD13}" stroke="{timber}" stroke-width="1.6"/>'
+        f'<path d="M-18 -26V-11M-25 -18H-11" stroke="{timber}" stroke-width="1.2"/>'
+        f'<circle cx="-2" cy="-82" r="3.6" fill="{NORD13}" stroke="{timber}" stroke-width="1.2"/>'
+        f'<path d="M-2 -85.6V-78.4M-5.6 -82H1.6" stroke="{timber}" stroke-width=".9"/>'
+        f'<path d="M0 1V-18C0 -30 19 -30 19 -18V1Z" fill="{timber}" {line}/>'
+        f'<path d="M6 1V-25M12.6 1V-25" stroke="{wall}" stroke-width=".7" opacity=".7"/>'
+        f'<circle cx="15.6" cy="-11" r="1.3" fill="{NORD13}"/></g>'
     )
 
 
@@ -113,7 +282,8 @@ def inhabitants(width: int, base: float, theme: Theme) -> str:
         for _ in range(18)
     )
     return (
-        _hut(118, base + 12, theme)
-        + _cat(centre - 62, base + 14, 1, theme) + _cat(centre + 74, base + 14, -1, theme)
-        + fireflies
+        _hut(118, round(ground(118, width, base) + 2, 1), theme)
+        + _sitting_cat(centre - 60, round(ground(centre - 60, width, base) + 2, 1), theme)
+        + _stalking_cat(centre + 78, round(ground(centre + 78, width, base) + 2, 1), theme)
+        + grass(width, base, theme) + fireflies
     )
