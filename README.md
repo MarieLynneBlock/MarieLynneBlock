@@ -98,7 +98,8 @@ Wander into the forest, take a book off the shelf, drop something in the cauldro
 In the clearing stands a tree grown from my **public commits across GitHub**. Every active year is a limb, with the oldest
 at the roots and the newest in the crown. The leaves follow the seasons, and quiet years leave knots.
 
-It grows a little every night, under the moon that was really up there. The cats are supervising.
+It grows a little every night, under the moon that was really up there. Every star is one given to my code.
+The cats are supervising.
 
 The berries are merged pull requests, one each. Please don't feed them to the cats.
 
@@ -106,7 +107,7 @@ The berries are merged pull requests, one each. Please don't feed them to the ca
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=7715cb9ed4755538">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-light.svg?v=4839d22b5c757b60">
-    <img alt="A commit tree with one limb per active season-year, oldest at the roots and newest in the crown. Seasonal foliage shows winter, spring, summer and autumn; empty years are knots. Beside it, one berry bush per year carries a berry for every merged pull request." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=7715cb9ed4755538" width="900">
+    <img alt="A commit tree with one limb per active season-year, oldest at the roots and newest in the crown. Seasonal foliage shows winter, spring, summer and autumn; empty years are knots. Beside it, one berry bush per year carries a berry for every merged pull request. The sky has one star per GitHub star, and a moon in its real phase." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=7715cb9ed4755538" width="900">
   </picture>
 </p>
 
@@ -131,13 +132,17 @@ The berries are merged pull requests, one each. Please don't feed them to the ca
   The bushes count merged public pull requests: one bush per calendar year, one berry per merge. Raspberry ones landed in
   my own repositories, golden ones in someone else's.
 
+  The sky holds one star for every GitHub star on my public repositories. The moon keeps its real phase, but its glow is
+  mine: the more I contributed in the last seven days, the brighter it gets.
+
   The small print, kept small: only public commits that GitHub counts as contributions make it in, so if GitHub
   doesn't see it, neither does the tree. Seasons run on UTC and Northern Hemisphere months, which means December
   already belongs to next year's winter. Leaves are there for the vibes, not one per commit; the real numbers live in
   [`history.json`](generators/garden/history.json).
 
   Curious? Dig into [`forest.py`](generators/garden/forest.py), [`tree.py`](generators/garden/tree.py) and
-  [`lsystem.py`](generators/garden/lsystem.py). The berries grow in [`berries.py`](generators/garden/berries.py). The hut, the pines and the cats live in
+  [`lsystem.py`](generators/garden/lsystem.py). The berries grow in [`berries.py`](generators/garden/berries.py) and
+  the stars come out in [`sky.py`](generators/garden/sky.py). The hut, the pines and the cats live in
   [`forest_floor.py`](generators/garden/forest_floor.py).
 </details>
 
