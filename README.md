@@ -8,7 +8,7 @@
 
 <p align="center">
   <sub>
-    ↑ That potion is really brewing. Its colour comes from <a href="#iii-carmen">the cauldron further down</a>. Add something and watch it change.
+    ↑ That potion is really brewing. Its colour comes from <a href="#capitulum-iii--carmen">the cauldron further down</a>. Add something and watch it change.
   </sub>
 </p>
 
@@ -85,21 +85,20 @@ Wander into the forest, take a book off the shelf, drop something in the cauldro
 
 <p align="center">
   <strong>Contents</strong><br>
-  <a href="#i-silva">I. Silva</a> · <a href="#ii-bibliotheca">II. Bibliotheca</a> · <a href="#iii-carmen">III. Carmen</a> · <a href="#iv-instrumenta">IV. Instrumenta</a> · <a href="#v-artifex">V. Artifex</a> · <a href="#vi-index">VI. Index</a><br>
+  <a href="#capitulum-i--silva">I. Silva</a> · <a href="#capitulum-ii--bibliotheca">II. Bibliotheca</a> · <a href="#capitulum-iii--carmen">III. Carmen</a> · <a href="#capitulum-iv--instrumenta">IV. Instrumenta</a> · <a href="#capitulum-v--artifex">V. Artifex</a> · <a href="#capitulum-vi--index">VI. Index</a><br>
   <sub>the forest · the library · the cauldron · the toolbox · the maker · everything else</sub>
 </p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
 
-## I. Silva
+## Capitulum I · Silva
 
-*The witch forest, grown from commits*
+*Latin for a forest, and also for the raw material of a book*
 
-In the clearing stands a **tree of commits**, grown from my **public commit contributions across GitHub**, including
-repositories I contribute to. Each active season-year grows a limb, with the oldest at the roots and the newest in the crown.
-Its foliage follows the seasons: winter frost, spring greens and blossoms, summer greens, and autumn colours.
-Empty seasons grow no foliage, and years without public commits leave knots. The tree refreshes nightly, and the moon
-above it shows the phase it really had that night. The cats are supervising.
+In the clearing stands a tree grown from my **public commits across GitHub**. Every active year is a limb, with the oldest
+at the roots and the newest in the crown. The leaves follow the seasons, and quiet years leave knots.
+
+It grows a little every night, under the moon that was really up there. The cats are supervising.
 
 <p align="center">
   <picture>
@@ -139,7 +138,7 @@ above it shows the phase it really had that night. The cats are supervising.
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
 
-## II. Bibliotheca
+## Capitulum II · Bibliotheca
 
 *The library: pick a book, any book*
 
@@ -155,7 +154,7 @@ above it shows the phase it really had that night. The cats are supervising.
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
 
-## III. Carmen
+## Capitulum III · Carmen
 
 *Latin for a song, and also for a spell*
 
@@ -209,7 +208,7 @@ later your ingredient colours the flask at the top of this page. The oldest one 
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
 
-## IV. Instrumenta
+## Capitulum IV · Instrumenta
 
 *The toolbox*
 
@@ -225,7 +224,7 @@ later your ingredient colours the flask at the top of this page. The oldest one 
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
 
-## V. Artifex
+## Capitulum V · Artifex
 
 *The maker*
 
@@ -260,7 +259,7 @@ my keyboard and two feline QA engineers who sleep on it.
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg"><img src="./assets/library/moons-dark.svg" alt="" width="100%"></picture></p>
 
-## VI. Index
+## Capitulum VI · Index
 
 *Everything else worth opening*
 
