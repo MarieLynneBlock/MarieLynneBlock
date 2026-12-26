@@ -196,7 +196,7 @@ The books behind the crystal ball stand on their own. So does the cat.
 *Latin for a song, and also for a spell*
 
 **Pick a jar** and submit the issue it opens. About a minute later, your ingredient colours the potion at the top of this page,
-[the forest](#capitulum-i--silva) and even the moons between the chapters.
+[the forest](#capitulum-i--silva), the light from [the toolbox](#capitulum-iv--instrumenta) and even the moons between the chapters.
 
 The cauldron holds seven ingredients. When a new one goes in, the oldest boils off, so the brew is never finished.
 
@@ -248,11 +248,14 @@ The cauldron holds seven ingredients. When a new one goes in, the oldest boils o
 
 *The toolbox*
 
+**What I work with**, sorted by shelf. The light in the chest is the colour of whatever was last dropped into
+[the cauldron](#capitulum-iii--carmen).
+
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/toolbox/toolbox-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/toolbox/toolbox-light.svg">
-    <img alt="Toolbox: AI & data, audio/DSP, creative coding, languages, platforms, creative tools" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/toolbox/toolbox-dark.svg" width="900">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/toolbox/toolbox-dark.svg?v=312c0d75b6ff6257">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/toolbox/toolbox-light.svg?v=f3826872d9999174">
+    <img alt="The Witch Toolbox, an open chest glowing in the colour of the brew above shelves of tools: AI & data, audio/DSP, creative coding, languages, platforms, creative tools" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/toolbox/toolbox-dark.svg?v=312c0d75b6ff6257" width="900">
   </picture>
 </p>
 

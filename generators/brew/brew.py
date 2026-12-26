@@ -136,11 +136,12 @@ def page_data() -> str:
 
 
 def render_all(state: dict) -> list[Path]:
-    """Redraw the banner, the cauldron, the study and the moon rule. Jars and live-page files only change with the code: see main()."""
+    """Redraw the banner, the cauldron, the study, the toolbox and the moon rule. Jars and live-page files only change with the code: see main()."""
     import banner
     import cauldron
     import jars
     from library import library
+    from toolbox import toolbox
 
     state["moon"] = moon_index()
     paths = write_pair(banner.OUT_STEM, lambda t: banner.render(state, t))
@@ -148,7 +149,7 @@ def render_all(state: dict) -> list[Path]:
     pots = write_pair(cauldron.OUT_STEM, lambda t: cauldron.render(state, t))
     jars.update_readme()
     newest = (pot(state) or [None])[-1]
-    return paths + pots + library.render_study(newest, state["moon"]) + library.render_rules(newest)
+    return paths + pots + library.render_study(newest, state["moon"]) + library.render_rules(newest) + toolbox.render_all(newest)
 
 
 def main() -> None:

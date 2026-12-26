@@ -1,6 +1,6 @@
-# Curated toolbox. Rendered by toolbox.py into a single Nord SVG.
-# `icon` is a simple-icons slug; omit it (or use an unknown one) to get a text chip.
-# `colour` is a Nord hex used for the icon/chip accent.
+# Curated toolbox. Rendered by toolbox.py into a single SVG: a shelf per category, a pill per tool.
+# `icon` is a simple-icons slug or a name in glyphs.py; omit it (or use an unknown one) to get a star.
+# `colour` is a Nord hex used for the pills of the category.
 
 - category: AI & Data
   colour: "#88C0D0"
@@ -10,7 +10,7 @@
     - { name: TensorFlow, icon: tensorflow }
     - { name: scikit-learn, icon: scikitlearn }
     - { name: Hugging Face, icon: huggingface }
-    - { name: LangChain }
+    - { name: LangChain, icon: langchain }
     - { name: OpenAI, icon: openai }
     - { name: pandas, icon: pandas }
     - { name: NumPy, icon: numpy }
@@ -23,16 +23,16 @@
 - category: Audio · DSP · Music tech
   colour: "#B48EAD"
   items:
-    - { name: librosa }
+    - { name: librosa, icon: librosa }
     - { name: SciPy, icon: scipy }
-    - { name: JUCE }
-    - { name: ChucK }
-    - { name: SuperCollider }
-    - { name: Pure Data }
+    - { name: JUCE, icon: juce }
+    - { name: ChucK, icon: chuck }
+    - { name: SuperCollider, icon: supercollider }
+    - { name: Pure Data, icon: puredata }
     - { name: Max/MSP, icon: max }
-    - { name: Faust }
+    - { name: Faust, icon: faust }
     - { name: Ableton Live, icon: abletonlive }
-    - { name: Logic Pro }
+    - { name: Logic Pro, icon: logicpro }
     - { name: Pro Tools, icon: protools }
     - { name: Bitwig, icon: bitwig }
     - { name: MIDI, icon: midi }
@@ -45,12 +45,12 @@
     - { name: Processing, icon: processingfoundation }
     - { name: Three.js, icon: threedotjs }
     - { name: D3.js, icon: d3dotjs }
-    - { name: openFrameworks }
-    - { name: TouchDesigner }
-    - { name: Hydra }
-    - { name: Sonic Pi }
-    - { name: TidalCycles }
-    - { name: L-systems }
+    - { name: openFrameworks, icon: openframeworks }
+    - { name: TouchDesigner, icon: touchdesigner }
+    - { name: Hydra, icon: hydra }
+    - { name: Sonic Pi, icon: sonicpi }
+    - { name: TidalCycles, icon: tidalcycles }
+    - { name: L-systems, icon: lsystems }
 
 - category: Languages
   colour: "#EBCB8B"

@@ -1,6 +1,6 @@
 name: toolbox
 
-# Regenerates the toolbox SVG whenever its config or renderer changes.
+# Regenerates the toolbox SVG whenever its config or renderer changes. A new brew recolours it in playground.yml.
 
 on:
   push:
@@ -34,7 +34,7 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/toolbox
+          git add assets/toolbox README.md
           git diff --cached --quiet && exit 0
           git commit -m "toolbox: regenerate"
           git pull --rebase origin master
