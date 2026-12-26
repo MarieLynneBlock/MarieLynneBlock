@@ -520,7 +520,7 @@ class ForestTests(unittest.TestCase):
                 self.assert_garden_versions(updated, stem)
                 self.assertEqual(output.read_text(), "status=ok\n")
 
-    def test_brew_issue_does_not_change_tree_history_or_rendering(self):
+    def test_brew_issue_recolours_the_forest_without_changing_its_history(self):
         history, _ = self.collect_fixture()
         snapshot = copy.deepcopy(history)
         with tempfile.TemporaryDirectory() as directory:
@@ -542,7 +542,10 @@ class ForestTests(unittest.TestCase):
                 refresh.assert_not_called()
                 self.assertEqual(
                     (Path(directory) / "garden-dark.svg").read_text(),
-                    forest.render(history, THEMES[0]),
+                    forest.render(history, THEMES[0], "stardust"),
+                )
+                self.assertNotEqual(
+                    forest.render(history, THEMES[0], "stardust"), forest.render(history, THEMES[0], "moonwater"),
                 )
         self.assertEqual(history, snapshot)
 

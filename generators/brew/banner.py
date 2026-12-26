@@ -18,7 +18,7 @@ sys.path.insert(0, str(HERE.parent))
 import brew  # noqa: E402
 import grimoire  # noqa: E402
 from nord import (  # noqa: E402
-    ASSETS, REPO_ROOT, Theme, contrast, esc, legible, svg_open, text, update_readme_asset_links,
+    ASSETS, COVER, REPO_ROOT, Theme, contrast, cover_gradient, esc, legible, svg_open, text, update_readme_asset_links,
 )
 
 OUT_STEM = ASSETS / "header" / "brew"
@@ -30,8 +30,6 @@ WIDTH, HEIGHT = 1200, 300
 EMBLEM_X, EMBLEM_Y, EMBLEM_R = 154, 150, 108
 FLASK_Y, FLASK_SCALE = 14, .88     # sits low in the ring, leaving room for the vapour
 MOUTH_Y = FLASK_Y - 66 * FLASK_SCALE   # relative to the centre of the ring
-# The cover fades from Arcanum purple to Munchkin blue, or from bone to a breath of lilac.
-COVER = {"dark": ("#2C1945", "#1F1A4C", "#1B2558"), "light": ("#F4F0EE", "#EDE9E6", "#E6DFEA")}
 ACCENT = "var(--accent)"   # the single colour of the banner, set by the newest ingredient
 FIRST, LAST = "Marie-Lynne", "Block"
 NAME = f"{FIRST} {LAST}"
@@ -162,9 +160,7 @@ def scene(keys: list[str], moons: tuple[int, ...], theme: Theme) -> str:
     return (
         svg_open(WIDTH, HEIGHT, theme, f"{NAME}. Now brewing: {brew.potion_name(keys)}", f'style="--accent:{colour}"')
         + f"<defs><style>{grimoire.font_css('roman', 'italic')}{grimoire.RING_CSS}{CSS}</style>"
-        '<linearGradient id="cover" x2="1" y2=".25">'
-        + "".join(f'<stop offset="{at}" stop-color="{c}"/>' for at, c in zip((0, .55, 1), COVER[theme.name]))
-        + f'</linearGradient></defs><rect width="{WIDTH}" height="{HEIGHT}" rx="12" fill="url(#cover)"/>'
+        + cover_gradient(theme) + f'</defs><rect width="{WIDTH}" height="{HEIGHT}" rx="12" fill="url(#cover)"/>'
         + moon(moons, theme) + stars(theme)
         + f'<g transform="translate({EMBLEM_X} {EMBLEM_Y})">{grimoire.ring(EMBLEM_R, theme.text, theme.accent)}{vapour()}'
         f'<g transform="translate(0 {FLASK_Y}) scale({FLASK_SCALE})">{flask(theme)}</g></g>'

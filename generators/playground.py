@@ -103,7 +103,7 @@ def refresh_readme(state: dict) -> None:
 
 
 def render_everything(state: dict) -> None:
-    forest.render_all()
+    forest.render_all((brew.pot(state) or [None])[-1])  # the state is only saved once everything is drawn
     brew.render_all(state)
     brew.save_state(state)
     refresh_readme(state)
