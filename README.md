@@ -214,13 +214,13 @@ moons between the chapters glow in it.
 
 <p align="center">
 <!-- BREW:CREDITS:START -->
-<strong>Now brewing: Moonlit Potion of Dragon's Breath</strong><br><sub>in the pot: stardust · moonwater · nightshade · ember ×2 · cat's whisker · rune</sub><br><sub>recent brewers: <a href="https://github.com/MarieLynneBlock">@MarieLynneBlock</a></sub><br><sub>latest: @MarieLynneBlock added ember</sub>
+<strong>Now brewing: Moonlit Potion of Dragon's Breath</strong><br><sub>in the pot: stardust · moonwater · nightshade · ember ×2 · cat's whisker · rune</sub><br><sub>latest: <a href="https://github.com/MarieLynneBlock">@MarieLynneBlock</a> added ember</sub>
 <!-- BREW:CREDITS:END -->
 </p>
 
 <p align="center">
   <a href="https://marielynneblock.github.io/MarieLynneBlock/"><strong>Try a recipe first</strong></a><br>
-  <sub>mix a brew and preview the banner in your browser, then send it here</sub>
+  mix a brew and preview the banner in your browser, then send it here
 </p>
 
 <details>
