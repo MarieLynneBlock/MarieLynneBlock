@@ -50,20 +50,42 @@ class GrimoireTests(unittest.TestCase):
                 self.assertEqual((library.OUT_DIR / f"{book.key}.svg").read_text(encoding="utf-8"), rendered)
                 self.assertIn(f"assets/library/{book.key}.svg", readme)
 
-    def test_shelf_and_stand_are_current_and_hold_every_book(self):
+    def test_study_is_current_and_holds_every_book(self):
         readme = README.read_text(encoding="utf-8")
         self.assertIn(library.shelf_html(), readme)
         self.assertIn(library.covers_html(), readme)
-        self.assertIsNone(re.search(r">\s+<", library.shelf_html()), "white space would show as gaps in the board")
-        stand = library.render_stand()
-        ET.fromstring(stand)
-        self.assertEqual((library.OUT_DIR / "stand.svg").read_text(encoding="utf-8"), stand)
-        for book in library.BOOKS:
-            with self.subTest(book=book.key):
-                rendered = library.render_spine(book)
+        self.assertIsNone(re.search(r">\s+<", library.shelf_html()), "white space would show as gaps in the room")
+        images = library.study()
+        for name, rendered in images.items():
+            with self.subTest(image=name):
                 ET.fromstring(rendered)
-                self.assertEqual((library.OUT_DIR / f"{book.key}-spine.svg").read_text(encoding="utf-8"), rendered)
-                self.assertIn(f'id="cover-{book.key}"', stand)
+                self.assertIn(library.FILL, rendered, "rounding would leave steps in the board")
+                self.assertTrue((library.OUT_DIR / name).read_text(encoding="utf-8") == rendered, "stale; run library.py")
+        for book in library.BOOKS:
+            self.assertIn(f"{book.key}-spine-dark.svg", images)
+            self.assertIn(f'id="cover-{book.key}"', images["stand-dark.svg"])
+
+    def test_study_follows_the_brew_without_redrawing_the_spines(self):
+        fern, ember = library.study(ingredient="fern", moon=1), library.study(ingredient="ember", moon=4)
+        self.assertEqual(
+            {name for name in fern if fern[name] != ember[name]},
+            {f"{part}-{theme.name}.svg" for part in ("stand", "nook") for theme in THEMES},
+        )
+        for theme in THEMES:
+            for part in ("stand", "nook"):
+                self.assertIn(library.banner.accent("fern", theme), fern[f"{part}-{theme.name}.svg"])
+
+    def test_every_row_of_the_study_fills_the_page(self):
+        for books in (library.BOOKS[:1], library.BOOKS, library.BOOKS * 2, library.BOOKS * 5):
+            slices = library.layout(books)
+            self.assertEqual([piece.book for piece in slices if piece.book], list(books))
+            for row in range(slices[-1].row + 1):
+                x = 0
+                for piece in (piece for piece in slices if piece.row == row):
+                    self.assertEqual(piece.x, x)
+                    self.assertGreater(piece.pixels, 0)
+                    x += piece.pixels
+                self.assertEqual(x, library.PAGE)
 
     def test_moon_rule_glows_with_the_newest_ingredient(self):
         readme = README.read_text(encoding="utf-8")
