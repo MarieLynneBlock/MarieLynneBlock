@@ -365,5 +365,39 @@
         }
       }
     }
+  ],
+  "pull_requests": [
+    {
+      "year": 2018,
+      "repositories": {
+        "MarieLynneBlock/Nanodegree-FrontEndWebDevelopment": 1
+      }
+    },
+    {
+      "year": 2023,
+      "repositories": {
+        "MarieLynneBlock/nanodegree_AI-product-management": 8
+      }
+    },
+    {
+      "year": 2024,
+      "repositories": {
+        "DimitriGeers/DimitriGeers": 4,
+        "MarieLynneBlock/MarieLynneBlock.github.io": 7,
+        "MarieLynneBlock/sonic-alchemy-lab": 3
+      }
+    },
+    {
+      "year": 2026,
+      "repositories": {
+        "ByteBuddies-HQ/SDLC-Atelier": 7,
+        "MarieLynneBlock/MarieLynneBlock": 9,
+        "MarieLynneBlock/TheMunchkinAlgorithm_website": 8,
+        "MarieLynneBlock/arcanum-artifex": 17,
+        "MarieLynneBlock/bestiarium-artificis": 3,
+        "MarieLynneBlock/claude-lab": 3,
+        "MarieLynneBlock/familiaris": 2
+      }
+    }
   ]
 }

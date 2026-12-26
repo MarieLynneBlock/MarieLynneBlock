@@ -6,7 +6,7 @@ import math
 import random
 from datetime import date
 
-from generators.garden import forest_floor, lsystem
+from generators.garden import berries, forest_floor, lsystem
 import grimoire
 from nord import AURORA, Theme, esc, svg_open, text
 
@@ -206,6 +206,7 @@ def _render(
 ) -> tuple[str, float]:
     """Render the tree with headroom extra pixels above it; returns the image and its crown's top y."""
     years = history["years"]
+    pull_requests = history.get("pull_requests", [])
     totals = validate_history(years, seasons)
     maximum_year = max(totals)
     maximum_season = max(
@@ -217,6 +218,8 @@ def _render(
     width = 900
     height = 570 + max(0, 18 * (len(years) - 1) - 196) + headroom
     centre, base, top = width / 2, height - 98, 214 + headroom
+    if pull_requests:
+        height += 18  # room for the berry caption
     crown = math.inf
     rng = random.Random(years[0]["year"])
     title = f"Commit tree for {history['login']}: {summary}"
@@ -225,6 +228,8 @@ def _render(
         "The oldest year is at the roots, the newest at the crown, and empty years are knots. "
         "Winter starts in the previous December."
     )
+    if pull_requests:
+        description += f" Beside the tree stand berry bushes. {berries.caption(pull_requests)}"
     parts = [svg_open(width, height, theme, title), f"<desc>{esc(description)}</desc>"]
     parts.append(
         "<defs>"
@@ -387,6 +392,7 @@ def _render(
     if not maximum_year:
         parts.append(text(width / 2, 130, "No public commit contributions recorded yet.", theme.muted, 13, anchor="middle"))
 
+    parts.append(berries.render(pull_requests, history["login"], base + 14, theme))
     parts.append(forest_floor.inhabitants(width, base, theme))
     parts.append(_legend(seasons, palettes, theme, base + 34))
     parts.append(text(
@@ -401,5 +407,8 @@ def _render(
         f"Public commit contributions through {through_text} UTC. Winter begins in the previous December; empty years are knots.",
         theme.muted, 10,
     ))
+    if pull_requests:
+        parts.append(berries.legend(theme, 568, base + 34))
+        parts.append(text(28, base + 104, berries.caption(pull_requests), theme.muted, 10))
     parts.append("</svg>")
     return "".join(parts), crown
