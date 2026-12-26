@@ -160,8 +160,7 @@ The books before the crystal ball are one agentic workflow, bound in separate vo
 swap it or use it on its own, and only write the next one when I need it. Deterministic checks keep the agents honest,
 and feedback loops turn their mistakes into better agents.
 
-[Sonic Alchemy Lab](https://github.com/MarieLynneBlock/sonic-alchemy-lab), [Harmony in Algorithmic Beauty](https://github.com/MarieLynneBlock/MarieLynneBlock.github.io)
-and [The Munchkin Algorithm](https://themunchkinalgorithm.world) stand on their own. So does the cat.
+Sonic Alchemy Lab, Harmony in Algorithmic Beauty and The Munchkin Algorithm stand on their own. So does the cat.
 
 <!-- LIBRARY:SHELF:START -->
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/stand-dark.svg?v=13d9a38d812e416c"><source media="(prefers-color-scheme: light)" srcset="./assets/library/stand-light.svg?v=dd7861ca02ce8734"><img src="./assets/library/stand-dark.svg?v=13d9a38d812e416c" alt="The Witch Library: a shelf of books. The first one stands face out and keeps changing." width="30.260048%" align="top"></picture
