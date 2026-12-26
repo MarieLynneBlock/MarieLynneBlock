@@ -133,8 +133,11 @@ The berries are merged pull requests, one each. Please don't feed them to the ca
   public pull request. Raspberry ones landed in my own repositories, golden ones in someone else's.
 
   The sky holds one star for every GitHub star on my public repositories. The moon keeps its real phase, but its glow is
-  mine: the more I contributed in the last seven days, the brighter it gets. Its colour comes from the newest ingredient
-  in [the cauldron](#capitulum-iii--carmen).
+  mine: the more I contributed in the last seven days, the brighter it gets.
+
+  The newest ingredient in [the cauldron](#capitulum-iii--carmen) tints the whole scene: the moonlight, the halos around
+  the brightest stars, the smoke from the hut. Even the moons between the chapters pick it up. Drop something in and
+  watch the forest change.
 
   The small print, kept small: only public commits that GitHub counts as contributions make it in, so if GitHub
   doesn't see it, neither does the tree. Seasons run on UTC and Northern Hemisphere months, which means December
