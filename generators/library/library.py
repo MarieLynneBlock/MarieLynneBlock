@@ -1,7 +1,7 @@
 """Bind the README's bookshelf: python generators/library/library.py.
 
-One animated cover per book in BOOKS, the witch's study in which the books stand on a shelf,
-and the moon-phase rule between chapters. To add a book, add it to BOOKS and run this file:
+The witch's study, in which the books in BOOKS stand on a shelf and turn round one by one to show
+their animated covers, and the moon-phase rule between chapters. To add a book, add it to BOOKS and run this file:
 it also rewrites the shelf in the README.
 
 An image in a README can carry only one link, so the study is cut into upright slices, one per
@@ -73,12 +73,13 @@ class Book:
     accent: str
     emblem: str         # name of the drawing function below
     about: str          # what the book holds, for the alt text
-    url: str
+    url: str = ""       # empty until the book is available: it is on the shelf, but does not link anywhere
     one_word: bool = False  # first and second are halves of one word, set on one line
     solo: bool = False      # stands on its own, outside the agentic workflow
 
 
 # The books of the agentic workflow first, then the ones that stand on their own.
+# To release a book, give it its url: the spine becomes a link and the book takes its turn on the stand.
 BOOKS = (
     Book("arcanum-artifex", "Arcanum", "Artifex", ("Occasionally ", "heretical", "."),
          "#0F0719", "#29173F", "#6FC07C", "eye",
@@ -89,6 +90,36 @@ BOOKS = (
     Book("familiaris", "Famili", "aris", ("Who is walking ", "whom", "?"),
          "#031115", "#0D3B47", "#C9B4FF", "tracks",
          "a personal feedback loop for working with AI", "https://github.com/MarieLynneBlock/familiaris", one_word=True),
+    Book("homunculus", "Homun", "culus", ("Mostly ", "supervised", "."),
+         "#1A0A05", "#47200F", "#F79A5E", "flask",
+         "an agent loop in plain Python, no framework", one_word=True),
+    Book("probatio-diabolica", "Probatio", "Diabolica", ("Innocent until ", "deployed", "."),
+         "#1C0408", "#4F101F", "#FF8F8F", "devil",
+         "trials that tempt an agent to break its own rules"),
+    Book("grammatica-arcana", "Grammatica", "Arcana", ("Mind your ", "musts", "."),
+         "#080F1A", "#1D3350", "#9CC8FF", "quill",
+         "research into whether a must not holds, and whether the language matters"),
+    Book("clavis-sigillata", "Clavis", "Sigillata", ("One spirit, one ", "door", "."),
+         "#1A0617", "#481640", "#F7B65C", "key",
+         "sealed handovers between agents, across projects and repos"),
+    Book("ars-memoriae", "Ars", "Memoriae", ("Forgets on ", "purpose", "."),
+         "#100E20", "#35315C", "#A9BBFF", "forget_me_not",
+         "research into what an agent should keep, forget and never believe"),
+    Book("malleus-daemonum", "Malleus", "Daemonum", ("Knock ", "first", "."),
+         "#0D0E10", "#34373D", "#FFA366", "hammer",
+         "checks agent files for trouble before anyone runs them"),
+    Book("speculum-agentium", "Speculum", "Agentium", ("It saw ", "everything", "."),
+         "#05171A", "#134A50", "#A5F0EA", "mirror",
+         "a trace viewer for decisions, tool calls, cost and handovers"),
+    Book("ratio-ponderis", "Ratio", "Ponderis", ("Worth its weight in ", "tokens", "."),
+         "#180F03", "#4A330D", "#F7CB6B", "scales",
+         "what a flow costs, what it delivers, and which steps earn their tokens"),
+    Book("liber-paenitentialis", "Liber", "Paenitentialis", ("Forgiven, not ", "forgotten", "."),
+         "#14052A", "#3B1868", "#E3B5FF", "rosary",
+         "failures confessed, diagnosed, fixed and retested"),
+    Book("conventus", "Conven", "tus", ("This could have been one ", "agent", "."),
+         "#04160F", "#114632", "#8BE8B9", "assembly",
+         "one agent against a whole team, on the same budget", one_word=True),
     Book("sonic-alchemy-lab", "Sonic", "Alchemy Lab", ("Sound, ", "distilled", "."),
          "#04141B", "#0E3442", "#7FD1E0", "spectrum",
          "notebooks for sound analysis", "https://github.com/MarieLynneBlock/sonic-alchemy-lab", solo=True),
@@ -98,6 +129,15 @@ BOOKS = (
     Book("munchkin", "The Munchkin", "Algorithm", ("No ", "static", " pixels."),
          "#0A0F2C", "#1F2A60", "#F2A7C8", "jellyfish",
          "my website", "https://themunchkinalgorithm.world", solo=True),
+    Book("cantus-firmus", "Cantus", "Firmus", ("Does not ", "sing", "."),
+         "#1D0713", "#541A38", "#FFA9BF", "neumes",
+         "a Pro Tools MCP server and offline audio analysis", solo=True),
+    Book("herbarium-verborum", "Herbarium", "Verborum", ("Roots ", "reconstructed", "."),
+         "#1A120B", "#4B3524", "#EDB99A", "pressed",
+         "word histories drawn as pressed plants", solo=True),
+    Book("ars-notoria", "Ars", "Notoria", ("Carved, then ", "played", "."),
+         "#0E1312", "#35413D", "#9FE3CF", "runes",
+         "runes and ogham as live-coding scores", solo=True),
 )
 
 CSS = (
@@ -256,29 +296,171 @@ def jellyfish(book: Book) -> str:
     )
 
 
-EMBLEMS = {f.__name__: f for f in (eye, pangolin, tracks, spectrum, plant, jellyfish)}
+def flask(book: Book) -> str:
+    """A little man in a round flask."""
+    return (
+        '<path d="M-13 -58H13M-9 -58V-28A43 43 0 1 0 9 -28V-58"/>'
+        f'<path d="M-39 24Q-20 16 0 24T39 24" stroke="{book.accent}"/>'
+        f'<g class="swim" style="animation-duration:8s"><circle cy="-9" r="8" fill="{book.accent}" stroke="none"/>'
+        f'<path d="M0 0V19M-14 -2L0 6L14 -2M0 19L-9 35M0 19L9 35" stroke="{book.accent}" stroke-width="4" stroke-linecap="round"/></g>'
+    )
+
+
+def devil(book: Book) -> str:
+    """A horned mask, not entirely unfriendly."""
+    return (
+        '<path d="M-28 -18C-52 -22 -56 -42 -46 -60C-42 -42 -30 -38 -14 -34Q0 -39 14 -34C30 -38 42 -42 46 -60C56 -42 52 -22 28 -18'
+        'C32 12 20 34 0 56C-20 34 -32 12 -28 -18Z"/>'
+        f'<g fill="{book.accent}" stroke="none"><path class="blink" d="M-22 -10L-5 -1Q-17 6 -22 -10Z"/>'
+        f'<path class="blink" d="M22 -10L5 -1Q17 6 22 -10Z"/></g>'
+        '<path d="M-13 20Q0 30 13 20" stroke-linecap="round"/>'
+    )
+
+
+def quill(book: Book) -> str:
+    """A quill, and the line it has just written."""
+    return (
+        '<g class="sway" style="transform-origin:-30px 44px"><path d="M-30 44L38 -44"/>'
+        '<path d="M-14 23C-26 -14 6 -52 48 -58C50 -18 24 18 -14 23Z"/>'
+        '<path d="M2 2L0 -20M14 -13L13 -34M2 2L24 0M14 -13L36 -16"/></g>'
+        f'<path d="M-30 52q8 -9 16 0t16 0t16 0t16 0" stroke="{book.accent}" stroke-linecap="round"/>'
+    )
+
+
+def key(book: Book) -> str:
+    return (
+        '<circle cy="-34" r="22"/><circle cy="-34" r="12"/><path d="M-4 -12V56H4V-12M4 30H22V38H14V46H22V54H4M-9 -6H9"/>'
+        f'<circle class="pulse" cy="-34" r="5" fill="{book.accent}" stroke="none"/>'
+    )
+
+
+def forget_me_not(book: Book) -> str:
+    """Five petals, one of which is letting go."""
+    petal = "M0 -10C-20 -22 -17 -50 0 -50C17 -50 20 -22 0 -10Z"
+    return (
+        "".join(f'<path d="{petal}" transform="rotate({index * 72})"/>' for index in (0, 1, 3, 4))
+        + f'<g class="swim"><path d="{petal}" transform="translate(9 13) rotate(152)" stroke="{book.accent}" stroke-dasharray="5 5"/></g>'
+        f'<circle r="8" fill="{book.accent}" stroke="none"/>'
+    )
+
+
+def hammer(book: Book) -> str:
+    return (
+        '<g transform="rotate(35)"><path d="M-32 -48H26L38 -36V-16H-32Z"/><path d="M-22 -48V-16M-5 -16V58H7V-16"/></g>'
+        f'<path class="pulse" d="M-50 14L-40 8M-48 34L-38 24M-32 46L-28 34" stroke="{book.accent}" stroke-width="4" stroke-linecap="round"/>'
+    )
+
+
+def mirror(book: Book) -> str:
+    """A hand mirror that shows a trace."""
+    return (
+        '<ellipse cy="-20" rx="33" ry="39"/><ellipse cy="-20" rx="25" ry="31"/><path d="M-5 19L-7 56Q0 63 7 56L5 19"/>'
+        f'<path d="M-15 -34H3V-20H-7V-6H13" stroke="{book.accent}"/>'
+        f'<g fill="{book.accent}" stroke="none"><circle cx="-15" cy="-34" r="4"/><circle class="blink" cx="13" cy="-6" r="4"/></g>'
+    )
+
+
+def scales(book: Book) -> str:
+    pan = "M{0} -30L{1} 14H{2}Z M{1} 14Q{0} 34 {2} 14"
+    return (
+        '<path d="M0 -46V50M-22 52H22"/><circle cy="-51" r="5"/>'
+        '<g class="sway" style="transform-origin:0 -34px"><path d="M-40 -30Q-20 -40 0 -34Q20 -40 40 -30"/>'
+        f'<path d="{pan.format(-40, -56, -24)}{pan.format(40, 24, 56)}"/>'
+        f'<circle cx="-40" cy="7" r="6" fill="{book.accent}" stroke="none"/></g>'
+    )
+
+
+def rosary(book: Book) -> str:
+    """Beads in a loop: confess, repair, try again."""
+    beads = "".join(
+        f'<circle cx="{36 * math.sin(a):.1f}" cy="{-20 - 36 * math.cos(a):.1f}" r="5" fill="{book.accent if index % 4 == 0 else CREAM}" stroke="none"/>'
+        for index, a in ((index, index * math.tau / 16) for index in range(16))
+    )
+    return (
+        f'<circle cy="-20" r="36" stroke-width="1.4"/>{beads}<path d="M0 24h.01M0 33h.01" stroke-width="7" stroke-linecap="round"/>'
+        f'<path d="M0 40V64M-8 48H8" stroke="{book.accent}" stroke-width="4"/>'
+    )
+
+
+def assembly(book: Book) -> str:
+    """Hooded figures round a table, and the one who could have done it alone."""
+    hood = "M-12 14V0C-12 -12 -5 -17 0 -21C5 -17 12 -12 12 0V14Z"
+    ring = "".join(
+        f'<path d="{hood}" transform="translate({44 * math.sin(a):.1f} {-44 * math.cos(a):.1f}) scale(.82)"/>'
+        for a in (index * math.tau / 7 for index in range(7))
+    )
+    return f'{ring}<path class="breathe" d="{hood}" fill="{book.accent}" stroke="none"/>'
+
+
+def neumes(book: Book) -> str:
+    """Square notes on a stave of four lines. One of them holds."""
+    notes = "".join(f"M{x} {y - 6}h11v12h-11Z" for x, y in ((-46, 15), (-28, 0), (-10, -15), (26, 0)))
+    return (
+        '<path d="M-56 -30H56M-56 -10H56M-56 10H56M-56 30H56" stroke-width="1.6" opacity=".7"/>'
+        f'<path d="{notes}" fill="{CREAM}" stroke="none"/>'
+        f'<path class="pulse" d="M8 -21h11v12h-11Z" fill="{book.accent}" stroke="none" style="transform-origin:13px -15px"/>'
+        '<path d="M37 0V26" stroke-width="2"/>'
+    )
+
+
+def pressed(book: Book) -> str:
+    """A leaf taped to its sheet, roots and all."""
+    return (
+        '<path d="M0 22C-34 4 -28 -36 0 -60C28 -36 34 4 0 22Z"/>'
+        '<path d="M0 -46V30M0 8L-18 -8M0 8L18 -8M0 -12L-17 -26M0 -12L17 -26"/>'
+        f'<path d="M0 28Q-4 42 -24 48M0 28Q-2 46 -8 60M0 28Q3 46 11 60M0 28Q6 40 26 46" stroke="{book.accent}" stroke-linecap="round"/>'
+        f'<path d="M-13 27L13 19" stroke="{book.accent}" stroke-width="7" opacity=".6"/>'
+    )
+
+
+def runes(book: Book) -> str:
+    """A standing stone with three runes: ansuz, raido, sowilo."""
+    return (
+        '<path d="M-40 56L-44 -18C-42 -46 -20 -60 2 -58C28 -56 42 -38 42 -14L38 56Z"/>'
+        f'<path d="M-26 28V-26L-14 -14M-26 -8L-14 4M-5 28V-26L8 -14L-5 -2L9 28M20 -26V-4L30 6V28" stroke="{book.accent}" '
+        'stroke-width="3.4" stroke-linecap="round"/><path d="M-54 56H54"/>'
+    )
+
+
+EMBLEMS = {f.__name__: f for f in (
+    eye, pangolin, tracks, spectrum, plant, jellyfish, flask, devil, quill, key, forget_me_not, hammer, mirror, scales,
+    rosary, assembly, neumes, pressed, runes,
+)}
 
 
 # ------------------------------------------------------------------ bands: the raised cords across a spine
 
 # One repeat of the gilt pattern on each book's bands, echoing its emblem: the drawing (the width of
 # a repeat is 2h) and how wide a repeat would like to be. Lines are stroked, "fill" shapes are solid.
+# Few, wide repeats of one simple shape: on a shelf full of books, anything denser turns into noise.
 MOTIFS = {
-    "eye": (13, lambda h: (f"M{-h:.2f} 4.5L0 -4.5L{h:.2f} 4.5", "M0 .2a1.5 1.5 0 1 0 .01 0Z")),
-    "pangolin": (11, lambda h: (
-        f"M{-h:.2f} -4.5Q{-h:.2f} 1 0 1Q{h:.2f} 1 {h:.2f} -4.5M{-h:.2f} 5Q0 5 0 1Q0 5 {h:.2f} 5", "")),
-    "tracks": (16, lambda h: ("", f"M1.8 -4.6A4.6 4.6 0 1 0 4.6 1.6A3.9 3.9 0 0 1 1.8 -4.6ZM{h - 1.2:.2f} 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0Z")),
-    "spectrum": (16, lambda h: (f"M{-h:.2f} 0Q{-h / 2:.2f} -9.5 0 0T{h:.2f} 0", "")),
-    "plant": (20, lambda h: (
-        f"M{-h:.2f} 0Q{-h / 2:.2f} -5 0 0T{h:.2f} 0",
-        f"M{-h / 2:.2f} -2.4q.4 5 5 6.6q.6 -5 -5 -6.6ZM{h / 2:.2f} 2.4q.4 -5 5 -6.6q.6 5 -5 6.6Z")),
-    "jellyfish": (13, lambda h: (f"M{-h:.2f} 4Q{-h:.2f} -4.6 0 -4.6T{h:.2f} 4", "M0 -.8a1.6 1.6 0 1 0 .01 0Z")),
+    "eye": (26, lambda h: (f"M{-h:.2f} 3.5L0 -3.5L{h:.2f} 3.5", "")),
+    "pangolin": (20, lambda h: (f"M{-h:.2f} -3Q{-h:.2f} 3.5 0 3.5Q{h:.2f} 3.5 {h:.2f} -3", "")),
+    "tracks": (26, lambda h: ("", "M1.6 -4A4 4 0 1 0 4 1.4A3.4 3.4 0 0 1 1.6 -4Z")),
+    "spectrum": (27, lambda h: (f"M{-h:.2f} 0Q{-h / 2:.2f} -7 0 0T{h:.2f} 0", "")),
+    "plant": (34, lambda h: (
+        f"M{-h:.2f} 0Q{-h / 2:.2f} -4 0 0T{h:.2f} 0",
+        f"M{-h / 2:.2f} -2q.4 5 5 6.6q.6 -5 -5 -6.6ZM{h / 2:.2f} 2q.4 -5 5 -6.6q.6 5 -5 6.6Z")),
+    "jellyfish": (21, lambda h: (f"M{-h:.2f} 3.5Q{-h:.2f} -3.5 0 -3.5T{h:.2f} 3.5", "")),
+    "flask": (20, lambda h: ("M3 0A3 3 0 1 0 -3 0A3 3 0 1 0 3 0", "")),
+    "devil": (22, lambda h: ("M-5 -3.5Q-5 3 0 3Q5 3 5 -3.5", "")),
+    "quill": (16, lambda h: ("M-3 3.5L3 -3.5", "")),
+    "key": (22, lambda h: ("", "M0 -4L4 0L0 4L-4 0Z")),
+    "forget_me_not": (27, lambda h: (f"M{-h:.2f} 0Q{-h / 2:.2f} -7 0 0T{h:.2f} 0M{-h:.2f} 0Q{-h / 2:.2f} 7 0 0T{h:.2f} 0", "")),
+    "hammer": (24, lambda h: (f"M{-h:.2f} 3H{-h / 2:.2f}V-3H{h / 2:.2f}V3H{h:.2f}", "")),
+    "mirror": (24, lambda h: ("M7 0A7 3.5 0 1 0 -7 0A7 3.5 0 1 0 7 0", "")),
+    "scales": (22, lambda h: ("M-5 -3H5L0 3.5Z", "")),
+    "rosary": (18, lambda h: (f"M{-h:.2f} 0H{h:.2f}", "M3 0A3 3 0 1 0 -3 0A3 3 0 1 0 3 0Z")),
+    "assembly": (18, lambda h: ("M-4 4V0Q-4 -4 0 -4Q4 -4 4 0V4", "")),
+    "neumes": (24, lambda h: (f"M{-h:.2f} 0H{h:.2f}", "M-2.5 -5h5v5h-5Z")),
+    "pressed": (24, lambda h: ("", "M-7 0Q0 -6 7 0Q0 6 -7 0Z")),
+    "runes": (18, lambda h: ("M-2 4V-4L3 0", "")),
 }
 BAND = 21  # height of a band
 
 
 def bands(book: Book, width: float, tops: tuple[float, ...]) -> str:
-    """Raised bands: rounded like the spine, lit from above, with a gilt pattern between double lines."""
+    """Raised bands: rounded like the spine, lit from above, with a faded gilt pattern between two lines."""
     wish, motif = MOTIFS[book.emblem]
     count = max(1, round(width / wish))
     half = width / count / 2
@@ -300,10 +482,9 @@ def bands(book: Book, width: float, tops: tuple[float, ...]) -> str:
     ) + "".join(
         f'<g transform="translate(0 {top:g})"><path d="M0 {BAND}h{width:g}v4h{-width:g}Z" fill="#000" opacity=".35"/>'
         f'{across} fill="url(#{name})"/>{across} fill="url(#{name}-lit)"/>'
-        f'<g fill="none" stroke="{book.accent}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" '
+        f'<g fill="none" stroke="{book.accent}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".7" '
         f'clip-path="url(#{name}-edge)">{repeats}</g>'
-        f'<g stroke="{book.accent}"><path d="M0 .8H{width:g}M0 {BAND - .8}H{width:g}" stroke-width="1.6"/>'
-        f'<path d="M0 3.4H{width:g}M0 {BAND - 3.4}H{width:g}" stroke-width=".7" opacity=".7"/></g></g>'
+        f'<path d="M0 .6H{width:g}M0 {BAND - .6}H{width:g}" stroke="{book.accent}" stroke-width="1.2" opacity=".7"/></g>'
         for top in tops
     )
 
@@ -373,11 +554,7 @@ def cover(book: Book) -> str:
 
 
 def label(book: Book) -> str:
-    return f"{title(book)}. {''.join(book.tagline)}"
-
-
-def render(book: Book) -> str:
-    return svg(WIDTH, HEIGHT, label(book), BOOK_CSS, cover(book))
+    return f"{title(book)}. {''.join(book.tagline)}{'' if book.url else ' Not available yet.'}"
 
 
 # ------------------------------------------------------------------ spines and the turning book
@@ -650,7 +827,7 @@ def render_slice(piece: Slice, rows: int, theme: Theme, books: tuple[Book, ...],
         css, name = BOOK_CSS, label(piece.book)
         body += f'<g transform="translate({left:.2f} {base - SPINE_HEIGHT * scale:.2f}) scale({scale:.4f})">{spine(piece.book)}</g>'
     elif piece.name == "stand":
-        moves, drawing = turning_books(books)
+        moves, drawing = turning_books(tuple(book for book in books if book.url))
         css, name = BOOK_CSS + moves, "The books on this shelf, turning round one by one to show their covers"
         body += (
             grimoire.heading(MARGIN, 42, "The Witch ", theme.text, 24, second="Library", second_fill=glow)
@@ -711,31 +888,22 @@ def shelf_html(books: tuple[Book, ...] = BOOKS) -> str:
             f'<source media="(prefers-color-scheme: light)" srcset="{light}">'
             f'<img src="{dark}" alt="{esc(words)}" width="{share:.6f}%" align="top"></picture>'
         )
-        tiles.append(f'<a href="{esc(piece.book.url)}">{picture}</a>' if piece.book else picture)
+        tiles.append(f'<a href="{esc(piece.book.url)}">{picture}</a>' if piece.book and piece.book.url else picture)
     # The line breaks sit inside the tags, where they do not count as white space.
     return '<p align="center">' + "\n>".join(tile[:-1] for tile in tiles) + "></p>"
 
 
-def covers_html() -> str:
-    links = "\n".join(
-        f'  <a href="{esc(book.url)}"><img src="./assets/library/{book.key}.svg" alt="{esc(alt(book))}" width="32%"></a>'
-        for book in BOOKS
-    )
-    return f'<p align="center">\n{links}\n</p>'
-
-
 def alt(book: Book) -> str:
-    return f"{title(book)}: {book.about}. {''.join(book.tagline)}"
+    return f"{title(book)}: {book.about}. {''.join(book.tagline)}{'' if book.url else ' Not available yet.'}"
 
 
 def update_shelf() -> None:
     text = banner.README_PATH.read_text(encoding="utf-8")
-    for marker, content in (("LIBRARY:SHELF", shelf_html()), ("LIBRARY:COVERS", covers_html())):
-        start, end = f"<!-- {marker}:START -->", f"<!-- {marker}:END -->"
-        if start not in text or end not in text:
-            raise RuntimeError(f"The README is missing the {marker} markers")
-        head, rest = text.split(start, 1)
-        text = f"{head}{start}\n{content}\n{end}{rest.split(end, 1)[1]}"
+    start, end = "<!-- LIBRARY:SHELF:START -->", "<!-- LIBRARY:SHELF:END -->"
+    if start not in text or end not in text:
+        raise RuntimeError("The README is missing the LIBRARY:SHELF markers")
+    head, rest = text.split(start, 1)
+    text = f"{head}{start}\n{shelf_html()}\n{end}{rest.split(end, 1)[1]}"
     banner.README_PATH.write_text(text, encoding="utf-8")
 
 
@@ -795,12 +963,7 @@ def render_study(ingredient: str | None = None, moon: int | None = None) -> list
 
 def render_all() -> list[Path]:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    paths = []
-    for book in BOOKS:
-        path = OUT_DIR / f"{book.key}.svg"
-        path.write_text(render(book), encoding="utf-8")
-        paths.append(path)
-    return paths + render_study() + render_rules()
+    return render_study() + render_rules()
 
 
 if __name__ == "__main__":

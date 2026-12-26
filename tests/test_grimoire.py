@@ -40,20 +40,9 @@ class GrimoireTests(unittest.TestCase):
                 self.assertGreaterEqual(contrast(library.CREAM, book.light), 4.5)
                 self.assertGreaterEqual(contrast(book.accent, book.light), 4.5)
 
-    def test_published_books_are_current_and_on_the_shelf(self):
-        readme = README.read_text(encoding="utf-8")
-        for book in library.BOOKS:
-            with self.subTest(book=book.key):
-                rendered = library.render(book)
-                ET.fromstring(rendered)
-                self.assertIn("prefers-reduced-motion", rendered)
-                self.assertEqual((library.OUT_DIR / f"{book.key}.svg").read_text(encoding="utf-8"), rendered)
-                self.assertIn(f"assets/library/{book.key}.svg", readme)
-
     def test_study_is_current_and_holds_every_book(self):
         readme = README.read_text(encoding="utf-8")
         self.assertIn(library.shelf_html(), readme)
-        self.assertIn(library.covers_html(), readme)
         self.assertIsNone(re.search(r">\s+<", library.shelf_html()), "white space would show as gaps in the room")
         images = library.study()
         for name, rendered in images.items():
@@ -63,7 +52,14 @@ class GrimoireTests(unittest.TestCase):
                 self.assertTrue((library.OUT_DIR / name).read_text(encoding="utf-8") == rendered, "stale; run library.py")
         for book in library.BOOKS:
             self.assertIn(f"{book.key}-spine-dark.svg", images)
-            self.assertIn(f'id="cover-{book.key}"', images["stand-dark.svg"])
+            self.assertIn("prefers-reduced-motion", images[f"{book.key}-spine-dark.svg"])
+            released = self.assertIn if book.url else self.assertNotIn
+            released(f'id="cover-{book.key}"', images["stand-dark.svg"])
+            released(f'<a href="{book.url or "#"}"><picture><source media="(prefers-color-scheme: dark)" '
+                     f'srcset="./assets/library/{book.key}-spine-dark.svg', library.shelf_html())
+            self.assertEqual("Not available yet." in images[f"{book.key}-spine-dark.svg"], not book.url)
+        self.assertNotIn('href=""', library.shelf_html())
+        self.assertIn("prefers-reduced-motion", images["stand-dark.svg"])
 
     def test_study_follows_the_brew_without_redrawing_the_spines(self):
         fern, ember = library.study(ingredient="fern", moon=1), library.study(ingredient="ember", moon=4)
