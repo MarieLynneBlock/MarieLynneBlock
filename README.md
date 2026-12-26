@@ -195,10 +195,10 @@ The books behind the crystal ball stand on their own. So does the cat.
 
 *Latin for a song, and also for a spell*
 
-This cauldron holds **seven ingredients**. Pick a jar, submit the issue it opens, and about a minute
-later your ingredient colours the flask at the top of this page. The oldest one boils off to make room, so the brew is never finished.
-It also tints [the forest](#capitulum-i--silva): the moonlight, the stars and the smoke from the witch's chimney. Even the
-moons between the chapters glow in it.
+**Pick a jar** and submit the issue it opens. About a minute later, your ingredient colours the potion at the top of this page,
+[the forest](#capitulum-i--silva) and even the moons between the chapters.
+
+The cauldron holds seven ingredients. When a new one goes in, the oldest boils off, so the brew is never finished.
 
 <!-- BREW:SHELF:START -->
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=2934631cf3f0d8d4"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-light.svg?v=fcad6cc1dab2f7ae"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=2934631cf3f0d8d4" alt="The Witch Cauldron: a pot over a fire, bubbling in the colours of its seven ingredients. Beside it, a spell book sings and a cat stalks a spark." width="100.000000%" align="top"></picture
@@ -220,19 +220,20 @@ moons between the chapters glow in it.
 
 <p align="center">
   <a href="https://marielynneblock.github.io/MarieLynneBlock/"><strong>Try a recipe first</strong></a><br>
-  mix a brew and preview the banner in your browser, then send it here
+  <sub>mix up to three, preview the banner, then send it here</sub>
 </p>
 
 <details>
   <summary><sub>what is in this potion?</sub></summary>
   <br>
 
-  Every ingredient has its own colour, and the newest one sets the accent of the whole banner: the potion, its vapour and
-  my last name. In the room above it colours the title, the candles, the steam and the notes that rise from the spell book.
-  The cauldron shows all seven, in the liquid, the bubbles and the drips down its side, and the potion is named after the
-  two strongest. The moon is not up for a vote: it shows tonight's real phase, checked nightly.
+  The newest ingredient sets the accent: the potion, its vapour and my last name in the banner, and the title, candles,
+  steam and rising notes in the room above.
 
-  *Carmen* means both song and spell, which is why the book sings. Nobody has checked what is in the cat's whisker jar.
+  The cauldron shows all seven, and the two strongest name the potion. The moon is not up for a vote: it shows tonight's
+  real phase.
+
+  The book sings because a *carmen* is both song and spell. Nobody has checked what is in the cat's whisker jar.
 
   The jars are just issue titles, so you can write your own recipe of up to three: `brew: nightshade ember rune`.
 
