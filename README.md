@@ -157,20 +157,15 @@ The berries are merged pull requests, one each. Please don't feed them to the ca
 *The library: pick a book, any book*
 
 <!-- LIBRARY:SHELF:START -->
-<p align="center"><img src="./assets/library/stand.svg" width="255" alt="A shelf of books. The first one stands face out and keeps changing."><a href="https://github.com/MarieLynneBlock/arcanum-artifex"
-><img src="./assets/library/arcanum-artifex-spine.svg" width="60" alt="Arcanum Artifex: prompts, skills and agents. Occasionally heretical."></a
-><a href="https://github.com/MarieLynneBlock/bestiarium-artificis"
-><img src="./assets/library/bestiarium-artificis-spine.svg" width="63" alt="Bestiarium Artificis: a bestiary of AI agents. Mostly tame."></a
-><a href="https://github.com/MarieLynneBlock/familiaris"
-><img src="./assets/library/familiaris-spine.svg" width="63" alt="Familiaris: a personal feedback loop for working with AI. Who is walking whom?"></a
-><a href="https://github.com/MarieLynneBlock/sonic-alchemy-lab"
-><img src="./assets/library/sonic-alchemy-lab-spine.svg" width="63" alt="Sonic Alchemy Lab: notebooks for sound analysis. Sound, distilled."></a
-><a href="https://github.com/MarieLynneBlock/claude-lab"
-><img src="./assets/library/claude-lab-spine.svg" width="63" alt="Claude Lab: notes on Claude Code. Tested, verified, opinionated."></a
-><a href="https://github.com/MarieLynneBlock/MarieLynneBlock.github.io"
-><img src="./assets/library/harmony-spine.svg" width="78" alt="Harmony in Algorithmic Beauty: bachelor thesis on L-systems. Plants you can hear."></a
-><a href="https://themunchkinalgorithm.world"
-><img src="./assets/library/munchkin-spine.svg" width="78" alt="The Munchkin Algorithm: my website. No static pixels."></a></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/stand-dark.svg?v=175bb92aab09d696"><source media="(prefers-color-scheme: light)" srcset="./assets/library/stand-light.svg?v=5a79d3c3d406d566"><img src="./assets/library/stand-dark.svg?v=175bb92aab09d696" alt="The Witch Library: a shelf of books. The first one stands face out and keeps changing." width="30.260048%" align="top"></picture
+><a href="https://github.com/MarieLynneBlock/arcanum-artifex"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/arcanum-artifex-spine-dark.svg?v=4efc8d4fa7c50cf9"><source media="(prefers-color-scheme: light)" srcset="./assets/library/arcanum-artifex-spine-light.svg?v=621ffadca2d41e62"><img src="./assets/library/arcanum-artifex-spine-dark.svg?v=4efc8d4fa7c50cf9" alt="Arcanum Artifex: prompts, skills and agents. Occasionally heretical." width="6.264776%" align="top"></picture></a
+><a href="https://github.com/MarieLynneBlock/bestiarium-artificis"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/bestiarium-artificis-spine-dark.svg?v=d672e2fa9463d8db"><source media="(prefers-color-scheme: light)" srcset="./assets/library/bestiarium-artificis-spine-light.svg?v=edb220b524b52ce2"><img src="./assets/library/bestiarium-artificis-spine-dark.svg?v=d672e2fa9463d8db" alt="Bestiarium Artificis: a bestiary of AI agents. Mostly tame." width="6.737589%" align="top"></picture></a
+><a href="https://github.com/MarieLynneBlock/familiaris"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/familiaris-spine-dark.svg?v=38dc627d4961eb79"><source media="(prefers-color-scheme: light)" srcset="./assets/library/familiaris-spine-light.svg?v=54eab84de5cc68c0"><img src="./assets/library/familiaris-spine-dark.svg?v=38dc627d4961eb79" alt="Familiaris: a personal feedback loop for working with AI. Who is walking whom?" width="6.619386%" align="top"></picture></a
+><a href="https://github.com/MarieLynneBlock/sonic-alchemy-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/sonic-alchemy-lab-spine-dark.svg?v=c243a73c62de7337"><source media="(prefers-color-scheme: light)" srcset="./assets/library/sonic-alchemy-lab-spine-light.svg?v=eac48caf08b1d7ec"><img src="./assets/library/sonic-alchemy-lab-spine-dark.svg?v=c243a73c62de7337" alt="Sonic Alchemy Lab: notebooks for sound analysis. Sound, distilled." width="6.619386%" align="top"></picture></a
+><a href="https://github.com/MarieLynneBlock/claude-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/claude-lab-spine-dark.svg?v=49227043cfc8c67a"><source media="(prefers-color-scheme: light)" srcset="./assets/library/claude-lab-spine-light.svg?v=9ef34474a28c697e"><img src="./assets/library/claude-lab-spine-dark.svg?v=49227043cfc8c67a" alt="Claude Lab: notes on Claude Code. Tested, verified, opinionated." width="6.737589%" align="top"></picture></a
+><a href="https://github.com/MarieLynneBlock/MarieLynneBlock.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/harmony-spine-dark.svg?v=294c9582ac8f4884"><source media="(prefers-color-scheme: light)" srcset="./assets/library/harmony-spine-light.svg?v=4ba723b105910e3f"><img src="./assets/library/harmony-spine-dark.svg?v=294c9582ac8f4884" alt="Harmony in Algorithmic Beauty: bachelor thesis on L-systems. Plants you can hear." width="8.392435%" align="top"></picture></a
+><a href="https://themunchkinalgorithm.world"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/munchkin-spine-dark.svg?v=4fdd7e8c49d33e55"><source media="(prefers-color-scheme: light)" srcset="./assets/library/munchkin-spine-light.svg?v=506cd1b75b6583c4"><img src="./assets/library/munchkin-spine-dark.svg?v=4fdd7e8c49d33e55" alt="The Munchkin Algorithm: my website. No static pixels." width="8.392435%" align="top"></picture></a
+><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/nook-dark.svg?v=aa2fc644f32e6757"><source media="(prefers-color-scheme: light)" srcset="./assets/library/nook-light.svg?v=ff6e7520524f8eab"><img src="./assets/library/nook-dark.svg?v=aa2fc644f32e6757" alt="At the end of the shelf, a black cat and a candle under a window with tonight&#x27;s moon." width="19.976360%" align="top"></picture></p>
 <!-- LIBRARY:SHELF:END -->
 
 <details>
@@ -388,7 +383,7 @@ I'm always up for learning something new, collaborating on odd projects or talki
   | banner and cauldron | [`generators/brew/banner.py`](generators/brew/banner.py) · [`cauldron.py`](generators/brew/cauldron.py) | visitor issues, and nightly for the moon |
   | social buttons | [`generators/social.py`](generators/social.py) | manually: `python generators/social.py` |
   | commit tree | [`generators/garden/forest.py`](generators/garden/forest.py) · [`tree.py`](generators/garden/tree.py) · [`lsystem.py`](generators/garden/lsystem.py) · [`forest_floor.py`](generators/garden/forest_floor.py) | nightly history sync, and visitor issues for the colour |
-  | bookshelf, covers and moon rule | [`generators/library/library.py`](generators/library/library.py) | manually: `python generators/library/library.py`, and visitor issues for the moons' glow |
+  | bookshelf, covers and moon rule | [`generators/library/library.py`](generators/library/library.py) | manually: `python generators/library/library.py`, and visitor issues for the glow |
   | ingredient jars and live-page files | [`generators/brew/brew.py`](generators/brew/brew.py) · [`jars.py`](generators/brew/jars.py) | manually: `python generators/brew/brew.py` |
   | live brew page | [`docs/index.html`](docs/index.html) | GitHub Pages, reads the brew state |
   | toolbox | [`generators/toolbox/toolbox.py`](generators/toolbox/toolbox.py) | on push to its config |

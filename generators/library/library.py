@@ -1,13 +1,16 @@
 """Bind the README's bookshelf: python generators/library/library.py.
 
-One animated cover and one spine per book in BOOKS, a stand on which the books take turns
-showing their covers, and the moon-phase rule between chapters. To add a book, add it to BOOKS
-and run this file: it also rewrites the shelf in the README.
-A book is an object with its own colours, so it has no light and dark variants.
+One animated cover per book in BOOKS, the witch's study in which the books stand on a shelf,
+and the moon-phase rule between chapters. To add a book, add it to BOOKS and run this file:
+it also rewrites the shelf in the README.
+
+An image in a README can carry only one link, so the study is cut into upright slices, one per
+book. A book is an object with its own colours, but the room around it is light or dark.
 """
 
 from __future__ import annotations
 
+import hashlib
 import math
 import re
 import sys
@@ -16,12 +19,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "brew"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "garden"))
 
 import banner  # noqa: E402
 import brew  # noqa: E402
+import forest_floor  # noqa: E402
 import grimoire  # noqa: E402
 from nord import (  # noqa: E402
-    ASSETS, COVER, Theme, esc, legible, update_readme_asset_links, write_pair,
+    ASSETS, COVER, THEMES, Theme, cover_gradient, esc, legible, update_readme_asset_links, write_pair,
 )
 
 OUT_DIR = ASSETS / "library"
@@ -33,13 +38,26 @@ SPINE = 22
 CENTRE = SPINE + (WIDTH - SPINE - 8) / 2
 CREAM = "#EFE3C6"
 
-# The shelf, in the same units as the covers. Spine images stand edge to edge in the README,
-# so each one carries its own piece of the board and the shelf grows by wrapping.
-SHELF_SCALE = .75
-SHELF_HEIGHT = 448
-BOARD = 428         # top of the board
 SPINE_HEIGHT = 412
-STAND_WIDTH = 340
+STAND_WIDTH = 340   # room for a book to turn round in, in the units of the covers
+
+# The study, in the units of the forest and the banner: a panel 900 wide.
+ROOM = 900
+SCALE = .75         # of the books
+MARGIN = 28
+BOARD = 392         # top of the first board
+STOREY = 340        # from one board to the next
+PLINTH = 46         # below the top of the last board
+# The slices are measured in pixels of GitHub's profile page, where the room is PAGE wide. Whole pixels
+# there mean that neighbouring slices come out equally tall; fractions would leave steps between them.
+PAGE = 846
+UNIT = ROOM / PAGE
+STAND = 256         # the slice with the title and the turning book
+EDGE = 26           # the empty wall at the start and end of the other boards
+NOOK = 132          # what the window, the cat and the candle need at the end of the first board
+# Browsers round each image to whole pixels. Without this the drawing would keep its proportions and
+# shift inside the rounded box, which leaves steps in the board.
+FILL = ' preserveAspectRatio="none"'
 TURN = 6.4          # seconds each book spends on the stand
 
 
@@ -279,12 +297,17 @@ def tagline(book: Book, x: float, y: float, size: float) -> str:
     )
 
 
-def svg(width: float, height: float, label: str, css: str, body: str, scale: float = 1) -> str:
+def svg(width: float, height: float, label: str, css: str, body: str, *,
+        left: float = 0, top: float = 0, fit: str = "", shown: tuple[int, int] | None = None) -> str:
+    shown = shown or (width, height)
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width * scale:g}" height="{height * scale:g}" '
-        f'viewBox="0 0 {width:g} {height:g}" role="img" aria-label="{esc(label)}"><title>{esc(label)}</title>'
-        f'<style>{grimoire.font_css("display", "text", "text-italic")}{CSS}{css}</style>{body}</svg>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{shown[0]}" height="{shown[1]}" '
+        f'viewBox="{left:.8g} {top:g} {width:.8g} {height:g}"{fit} role="img" aria-label="{esc(label)}">'
+        f'<title>{esc(label)}</title><style>{css}</style>{body}</svg>'
     )
+
+
+BOOK_CSS = grimoire.font_css("display", "text", "text-italic") + CSS
 
 
 def cover(book: Book) -> str:
@@ -317,10 +340,10 @@ def label(book: Book) -> str:
 
 
 def render(book: Book) -> str:
-    return svg(WIDTH, HEIGHT, label(book), "", cover(book))
+    return svg(WIDTH, HEIGHT, label(book), BOOK_CSS, cover(book))
 
 
-# ------------------------------------------------------------------ spines, stand and shelf
+# ------------------------------------------------------------------ spines and the turning book
 
 def spine_lines(book: Book) -> tuple[bool, float]:
     """Whether the title fits on one line of the spine, and its type size."""
@@ -367,27 +390,10 @@ def spine(book: Book) -> str:
     )
 
 
-def board(width: float) -> str:
-    return (
-        f'<rect y="{BOARD}" width="{width:g}" height="16" fill="#3D2A55"/>'
-        f'<rect y="{BOARD}" width="{width:g}" height="3" fill="#7A6096"/>'
-        f'<rect y="{BOARD + 16}" width="{width:g}" height="4" fill="#1C1029"/>'
-    )
-
-
 def spine_size(book: Book) -> tuple[float, int]:
-    """Scale of the book on the shelf, a little different for each, and the width of its image."""
-    scale = (1, .95, .98, .93, .965)[sum(book.key.encode()) % 5]
-    return scale, math.ceil((thickness(book) * scale + 2) / 4) * 4  # a multiple of 4 shows at whole pixels
-
-
-def render_spine(book: Book) -> str:
-    scale, width = spine_size(book)
-    left, top = (width - thickness(book) * scale) / 2, BOARD - SPINE_HEIGHT * scale
-    return svg(
-        width, SHELF_HEIGHT, label(book), "",
-        f'{board(width)}<g transform="translate({left:.2f} {top:.2f}) scale({scale:g})">{spine(book)}</g>', SHELF_SCALE,
-    )
+    """Scale of the book in the study, a little different for each, and the width of its slice in pixels."""
+    scale = SCALE * (1, .95, .98, .93, .965)[sum(book.key.encode()) % 5]
+    return scale, math.ceil(thickness(book) * scale / UNIT + .5)
 
 
 def turning(name: str, width: float, count: int) -> str:
@@ -428,9 +434,11 @@ def turning(name: str, width: float, count: int) -> str:
     )
 
 
-def render_stand(books: tuple[Book, ...] = ()) -> str:
-    """The books, one after the other, come off the shelf and turn round to show their covers."""
-    books = books or BOOKS
+def turning_books(books: tuple[Book, ...]) -> tuple[str, str]:
+    """CSS and drawing of the books that come off the shelf, one after the other, and show their covers.
+
+    They stand on y = 0, in a space STAND_WIDTH wide.
+    """
     count = len(books)
     height = HEIGHT - 1  # of a closed cover with its pages
     grow = height / SPINE_HEIGHT
@@ -462,24 +470,180 @@ def render_stand(books: tuple[Book, ...] = ()) -> str:
             f'<g class="t front front-{kind}" {delay}>{cover(book)}'
             f'<rect class="t dim dimfront-{kind}" {delay} width="{WIDTH - 1}" height="{height}" rx="7"/></g></g>'
         )
-    return svg(
-        STAND_WIDTH, SHELF_HEIGHT, "The books on this shelf, turning round one by one to show their covers", css,
-        f'{board(STAND_WIDTH)}<g transform="translate(0 {BOARD - height})">{"".join(visits)}</g>', SHELF_SCALE,
+    return css, f'<g transform="translate(0 {-height})">{"".join(visits)}</g>'
+
+
+# ------------------------------------------------------------------ the study
+
+@dataclass(frozen=True)
+class Slice:
+    """An upright strip of the study, and the image that shows it."""
+    name: str
+    x: int              # in pixels of the page
+    pixels: int
+    row: int
+    book: Book | None = None
+
+    @property
+    def left(self) -> float:
+        return self.x * UNIT
+
+    @property
+    def width(self) -> float:
+        return self.pixels * UNIT
+
+
+def layout(books: tuple[Book, ...]) -> list[Slice]:
+    """Cut the room into slices. Together the slices of a row are exactly as wide as the page."""
+    slices, row, x = [Slice("stand", 0, STAND, 0)], 0, STAND
+
+    def finish() -> None:
+        slices.append(Slice(f"wall-{row}" if row else "nook", x, PAGE - x, row))
+
+    for book in books:
+        width = spine_size(book)[1]
+        if x + width > PAGE - (EDGE if row else NOOK):
+            finish()
+            row, x = row + 1, EDGE
+            slices.append(Slice(f"edge-{row}", 0, EDGE, row))
+        slices.append(Slice(f"{book.key}-spine", x, width, row, book))
+        x += width
+    finish()
+    return slices
+
+
+def wall(piece: Slice, rows: int, theme: Theme) -> tuple[float, float, str]:
+    """Top and height of a slice, with the wallpaper and the board that run through it."""
+    top = BOARD + 16 + STOREY * (piece.row - 1) if piece.row else 0
+    base = BOARD + STOREY * piece.row
+    bottom = base + (PLINTH if piece.row == rows - 1 else 16)
+    stars = "".join(
+        f"M{x} {y - 5}q1 4 5 5q-4 1 -5 5q-1 -4 -5 -5q4 -1 5 -5Z"
+        for line, y in enumerate(range(30, BOARD + STOREY * (rows - 1), 44)) for x in range(20 + 22 * (line % 2), ROOM, 44)
+        if top - 5 < y < base + 5 and piece.left - 5 < x < piece.left + piece.width + 5
+    )
+    wood, edge, shade = ("#3D2A55", "#7A6096", "#1C1029") if theme.name == "dark" else ("#8E7A9E", "#B7A6C4", "#5F4B72")
+    return top, bottom - top, (
+        f'<defs>{cover_gradient(theme)}</defs>'
+        f'<rect width="{ROOM}" height="{BOARD + STOREY * (rows - 1) + PLINTH}" rx="12" fill="url(#cover)"/>'
+        f'<path d="{stars}" fill="{theme.grid}" opacity=".35"/>'
+        f'<path d="M0 {base}H{ROOM}V{base + 13}H0Z" fill="{wood}"/><path d="M0 {base}H{ROOM}v2.5H0Z" fill="{edge}"/>'
+        f'<path d="M0 {base + 13}H{ROOM}v3H0Z" fill="{shade}"/>'
     )
 
 
-def shelf_html() -> str:
-    """The stand and the spines. No white space between the images, or the board would show gaps."""
-    tiles = [
-        f'<img src="./assets/library/stand.svg" width="{STAND_WIDTH * SHELF_SCALE:g}" '
-        'alt="A shelf of books. The first one stands face out and keeps changing.">'
-    ] + [
-        f'<a href="{esc(book.url)}"><img src="./assets/library/{book.key}-spine.svg" '
-        f'width="{spine_size(book)[1] * SHELF_SCALE:g}" alt="{esc(alt(book))}"></a>'
-        for book in BOOKS
-    ]
+def window(x: float, phase: float, theme: Theme) -> str:
+    """An arched window on the forest, under the moon of tonight."""
+    dark = theme.name == "dark"
+    sky, frame = ("#2B3272", "#7A6096") if dark else ("#CFC6E6", "#8E7A9E")
+    pines = ("#1D1B4F", "#17143F", "#100D2E") if dark else ("#B9AECB", "#A99CBE", "#988AB0")
+    lit = forest_floor.MOONLIGHT[theme.name][0]
+    arch = f"M{x - 52} 236V96A52 60 0 0 1 {x + 52} 96V236Z"
+    trees = "".join(
+        f'<path d="{forest_floor._pine(x + offset, 244, height)}" fill="{fill}"/>'
+        for offset, height, fill in ((-10, 78, pines[0]), (22, 70, pines[0]), (-38, 96, pines[1]), (6, 60, pines[2]), (44, 112, pines[2]))
+    )
+    return (
+        f'<clipPath id="arch"><path d="{arch}"/></clipPath><g clip-path="url(#arch)"><path d="{arch}" fill="{sky}"/>'
+        f'<circle cx="{x + 16}" cy="90" r="36" fill="{lit}" opacity=".16"/>'
+        f'{grimoire.moon(x + 16, 90, 20, phase, lit, lit)}{trees}</g>'
+        f'<g fill="none" stroke="{frame}"><path d="{arch}" stroke-width="5"/>'
+        f'<path d="M{x} 36V236M{x - 52} 146H{x + 52}" stroke-width="2.6"/></g>'
+        f'<path d="M{x - 60} 234h120v8h-120Z" fill="{frame}"/>'
+    )
+
+
+def candle(x: float, y: float, glow: str) -> str:
+    """A stub of a candle that burns in the colour of the newest ingredient."""
+    return (
+        f'<path d="M{x - 7} {y - 3}V{y - 25}H{x + 7}V{y - 3}Z" fill="{CREAM}"/>'
+        f'<path d="M{x - 7} {y - 25}h14v7q-2 5 -4 0q-2 -4 -4 2q-3 6 -6 -3Z" fill="#CFBF9A"/>'
+        f'<path d="M{x - 15} {y}q-2 -4 0 -5h30q2 1 0 5Z" fill="{glow}"/><path d="M{x} {y - 25}v-4" stroke="#5A4668" stroke-width="1.4"/>'
+        f'<g class="flicker" style="transform-origin:{x}px {y - 28}px"><path d="M{x} {y - 48}q10 13 0 21q-10 -8 0 -21Z" fill="{glow}"/>'
+        f'<path d="M{x} {y - 39}q5 7 0 11q-5 -4 0 -11Z" fill="{CREAM}"/></g>'
+    )
+
+
+def jars(left: float, width: float, base: float, theme: Theme) -> str:
+    """Ingredients for the cauldron, wherever a board has room to spare."""
+    glass = "M-7 -44V-34C-20 -30 -22 -20 -22 -14V-6Q-22 0 -16 0H16Q22 0 22 -6V-14C22 -20 20 -30 7 -34V-44Z"
+    return "".join(
+        f'<g transform="translate({left + 52 + index * 60:g} {base})"><path d="{glass}" fill="{item.colour}" fill-opacity=".5" '
+        f'stroke="{theme.text}" stroke-width="1.6"/><path d="M-9 -51h18v8h-18Z" fill="{theme.accent}"/></g>'
+        for index, item in enumerate(brew.INGREDIENTS) if 52 + index * 60 + 40 < width
+    )
+
+
+def render_slice(piece: Slice, rows: int, theme: Theme, books: tuple[Book, ...], ingredient: str | None, moon: int) -> str:
+    glow = banner.accent(ingredient, theme) if ingredient else theme.accent
+    top, height, body = wall(piece, rows, theme)
+    base = BOARD + STOREY * piece.row
+    css, name = "", ""
+    if piece.book:
+        scale, _ = spine_size(piece.book)
+        left = piece.left + (piece.width - thickness(piece.book) * scale) / 2
+        css, name = BOOK_CSS, label(piece.book)
+        body += f'<g transform="translate({left:.2f} {base - SPINE_HEIGHT * scale:.2f}) scale({scale:.4f})">{spine(piece.book)}</g>'
+    elif piece.name == "stand":
+        moves, drawing = turning_books(books)
+        css, name = BOOK_CSS + moves, "The books on this shelf, turning round one by one to show their covers"
+        body += (
+            grimoire.heading(MARGIN, 42, "The Witch ", theme.text, 24, second="Library", second_fill=glow)
+            + f'<g transform="translate({MARGIN - (STAND_WIDTH - WIDTH) / 2 * SCALE:g} {base}) scale({SCALE})">{drawing}</g>'
+        )
+    elif piece.name == "nook":
+        flame = 866
+        css, name = forest_floor.CSS + CSS, "A cat keeps the candle company, under tonight's moon"
+        body += (
+            window(ROOM - 78, moon / 8, theme)
+            + f'<radialGradient id="light"><stop stop-color="{glow}" stop-opacity=".5"/>'
+            f'<stop offset="1" stop-color="{glow}" stop-opacity="0"/></radialGradient>'
+            f'<clipPath id="room"><rect width="{ROOM}" height="{top + height}" rx="{12 if rows == 1 else 0}"/></clipPath>'
+            f'<circle cx="{flame}" cy="{base - 36}" r="{min(110, flame - piece.left):g}" fill="url(#light)" clip-path="url(#room)"/>'
+            f'<g transform="translate(797 {base + 1}) scale(2.7)">{forest_floor._sitting_cat(0, 0, theme)}</g>'
+            + candle(flame, base, glow)
+        )
+    elif piece.name.startswith("wall"):
+        body += jars(piece.left, piece.width, base, theme)
+    return svg(
+        piece.width, height, name, css, body, left=piece.left, top=top, fit=FILL, shown=(piece.pixels, round(height / UNIT)),
+    )
+
+
+def study(books: tuple[Book, ...] = BOOKS, ingredient: str | None = None, moon: int | None = None) -> dict[str, str]:
+    """Every image of the study by file name."""
+    state = brew.load_state()
+    ingredient = ingredient or (brew.pot(state) or [None])[-1]
+    moon = state["moon"] if moon is None else moon
+    slices = layout(books)
+    return {
+        f"{piece.name}-{theme.name}.svg": render_slice(piece, slices[-1].row + 1, theme, books, ingredient, moon)
+        for piece in slices for theme in THEMES
+    }
+
+
+def shelf_html(books: tuple[Book, ...] = BOOKS) -> str:
+    """The slices side by side. No white space between them, or the room would show gaps."""
+    def source(name: str) -> str:
+        return f"./assets/library/{name}?v={hashlib.sha256((OUT_DIR / name).read_bytes()).hexdigest()[:16]}"
+
+    tiles = []
+    for piece in layout(books):
+        words = alt(piece.book) if piece.book else {
+            "stand": "The Witch Library: a shelf of books. The first one stands face out and keeps changing.",
+            "nook": "At the end of the shelf, a black cat and a candle under a window with tonight's moon.",
+        }.get(piece.name, "")
+        dark, light = source(f"{piece.name}-dark.svg"), source(f"{piece.name}-light.svg")
+        # Rounded up a hair, or browsers would drop a fraction of a pixel. Aligned to the top, so that rows touch.
+        share = math.ceil(piece.pixels / PAGE * 1e8) / 1e6
+        picture = (
+            f'<picture><source media="(prefers-color-scheme: dark)" srcset="{dark}">'
+            f'<source media="(prefers-color-scheme: light)" srcset="{light}">'
+            f'<img src="{dark}" alt="{esc(words)}" width="{share:.6f}%" align="top"></picture>'
+        )
+        tiles.append(f'<a href="{esc(piece.book.url)}">{picture}</a>' if piece.book else picture)
     # The line breaks sit inside the tags, where they do not count as white space.
-    return '<p align="center">' + "".join(tiles).replace("><img", "\n><img").replace("</a><a ", "</a\n><a ") + "</p>"
+    return '<p align="center">' + "\n>".join(tile[:-1] for tile in tiles) + "></p>"
 
 
 def covers_html() -> str:
@@ -548,19 +712,25 @@ def render_rules(ingredient: str | None = None) -> list[Path]:
     return paths
 
 
+def render_study(ingredient: str | None = None, moon: int | None = None) -> list[Path]:
+    """Draw the study. Files that did not change stay as they are, so a new brew only touches a few."""
+    paths = []
+    for name, drawing in study(BOOKS, ingredient, moon).items():
+        path = OUT_DIR / name
+        path.write_text(drawing, encoding="utf-8")
+        paths.append(path)
+    update_shelf()
+    return paths
+
+
 def render_all() -> list[Path]:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     paths = []
     for book in BOOKS:
-        for name, drawing in ((book.key, render(book)), (f"{book.key}-spine", render_spine(book))):
-            path = OUT_DIR / f"{name}.svg"
-            path.write_text(drawing, encoding="utf-8")
-            paths.append(path)
-    stand = OUT_DIR / "stand.svg"
-    stand.write_text(render_stand(), encoding="utf-8")
-    paths.append(stand)
-    update_shelf()
-    return paths + render_rules()
+        path = OUT_DIR / f"{book.key}.svg"
+        path.write_text(render(book), encoding="utf-8")
+        paths.append(path)
+    return paths + render_study() + render_rules()
 
 
 if __name__ == "__main__":
