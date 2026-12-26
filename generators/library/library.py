@@ -1,7 +1,7 @@
 """Bind the README's bookshelf: python generators/library/library.py.
 
-One animated cover per book in BOOKS, the witch's study in which the books stand on a shelf,
-and the moon-phase rule between chapters. To add a book, add it to BOOKS and run this file:
+The witch's study, in which the books in BOOKS stand on a shelf and turn round one by one to show
+their animated covers, and the moon-phase rule between chapters. To add a book, add it to BOOKS and run this file:
 it also rewrites the shelf in the README.
 
 An image in a README can carry only one link, so the study is cut into upright slices, one per
@@ -376,10 +376,6 @@ def label(book: Book) -> str:
     return f"{title(book)}. {''.join(book.tagline)}"
 
 
-def render(book: Book) -> str:
-    return svg(WIDTH, HEIGHT, label(book), BOOK_CSS, cover(book))
-
-
 # ------------------------------------------------------------------ spines and the turning book
 
 def spine_lines(book: Book) -> tuple[bool, float]:
@@ -716,26 +712,17 @@ def shelf_html(books: tuple[Book, ...] = BOOKS) -> str:
     return '<p align="center">' + "\n>".join(tile[:-1] for tile in tiles) + "></p>"
 
 
-def covers_html() -> str:
-    links = "\n".join(
-        f'  <a href="{esc(book.url)}"><img src="./assets/library/{book.key}.svg" alt="{esc(alt(book))}" width="32%"></a>'
-        for book in BOOKS
-    )
-    return f'<p align="center">\n{links}\n</p>'
-
-
 def alt(book: Book) -> str:
     return f"{title(book)}: {book.about}. {''.join(book.tagline)}"
 
 
 def update_shelf() -> None:
     text = banner.README_PATH.read_text(encoding="utf-8")
-    for marker, content in (("LIBRARY:SHELF", shelf_html()), ("LIBRARY:COVERS", covers_html())):
-        start, end = f"<!-- {marker}:START -->", f"<!-- {marker}:END -->"
-        if start not in text or end not in text:
-            raise RuntimeError(f"The README is missing the {marker} markers")
-        head, rest = text.split(start, 1)
-        text = f"{head}{start}\n{content}\n{end}{rest.split(end, 1)[1]}"
+    start, end = "<!-- LIBRARY:SHELF:START -->", "<!-- LIBRARY:SHELF:END -->"
+    if start not in text or end not in text:
+        raise RuntimeError("The README is missing the LIBRARY:SHELF markers")
+    head, rest = text.split(start, 1)
+    text = f"{head}{start}\n{shelf_html()}\n{end}{rest.split(end, 1)[1]}"
     banner.README_PATH.write_text(text, encoding="utf-8")
 
 
@@ -795,12 +782,7 @@ def render_study(ingredient: str | None = None, moon: int | None = None) -> list
 
 def render_all() -> list[Path]:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    paths = []
-    for book in BOOKS:
-        path = OUT_DIR / f"{book.key}.svg"
-        path.write_text(render(book), encoding="utf-8")
-        paths.append(path)
-    return paths + render_study() + render_rules()
+    return render_study() + render_rules()
 
 
 if __name__ == "__main__":

@@ -174,22 +174,6 @@ Sonic Alchemy Lab, Harmony in Algorithmic Beauty and The Munchkin Algorithm stan
 ><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/nook-dark.svg?v=27e46c2aaf14708a"><source media="(prefers-color-scheme: light)" srcset="./assets/library/nook-light.svg?v=d31fd00d3fadc1ee"><img src="./assets/library/nook-dark.svg?v=27e46c2aaf14708a" alt="At the end of the shelf, a black cat and a candle under a window with tonight&#x27;s moon." width="19.858157%" align="top"></picture></p>
 <!-- LIBRARY:SHELF:END -->
 
-<details>
-  <summary><strong>take them all off the shelf</strong> <sub>and look at the covers</sub></summary>
-  <br>
-
-<!-- LIBRARY:COVERS:START -->
-<p align="center">
-  <a href="https://github.com/MarieLynneBlock/arcanum-artifex"><img src="./assets/library/arcanum-artifex.svg" alt="Arcanum Artifex: prompts, skills and agents. Occasionally heretical." width="32%"></a>
-  <a href="https://github.com/MarieLynneBlock/bestiarium-artificis"><img src="./assets/library/bestiarium-artificis.svg" alt="Bestiarium Artificis: a bestiary of AI agents. Mostly tame." width="32%"></a>
-  <a href="https://github.com/MarieLynneBlock/familiaris"><img src="./assets/library/familiaris.svg" alt="Familiaris: a personal feedback loop for working with AI. Who is walking whom?" width="32%"></a>
-  <a href="https://github.com/MarieLynneBlock/sonic-alchemy-lab"><img src="./assets/library/sonic-alchemy-lab.svg" alt="Sonic Alchemy Lab: notebooks for sound analysis. Sound, distilled." width="32%"></a>
-  <a href="https://github.com/MarieLynneBlock/MarieLynneBlock.github.io"><img src="./assets/library/harmony.svg" alt="Harmony in Algorithmic Beauty: bachelor thesis on L-systems. Plants you can hear." width="32%"></a>
-  <a href="https://themunchkinalgorithm.world"><img src="./assets/library/munchkin.svg" alt="The Munchkin Algorithm: my website. No static pixels." width="32%"></a>
-</p>
-<!-- LIBRARY:COVERS:END -->
-</details>
-
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="./assets/library/moons-light.svg?v=d432ce667689829c"><img src="./assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
 
 ## Capitulum III · Carmen
@@ -378,7 +362,7 @@ my keyboard and two feline QA engineers who sleep on it.
   | banner and cauldron | [`generators/brew/banner.py`](generators/brew/banner.py) · [`cauldron.py`](generators/brew/cauldron.py) | visitor issues, and nightly for the moon |
   | social buttons | [`generators/social.py`](generators/social.py) | manually: `python generators/social.py` |
   | commit tree | [`generators/garden/forest.py`](generators/garden/forest.py) · [`tree.py`](generators/garden/tree.py) · [`lsystem.py`](generators/garden/lsystem.py) · [`forest_floor.py`](generators/garden/forest_floor.py) | nightly history sync, and visitor issues for the colour |
-  | bookshelf, covers and moon rule | [`generators/library/library.py`](generators/library/library.py) | manually: `python generators/library/library.py`, and visitor issues for the glow |
+  | bookshelf and moon rule | [`generators/library/library.py`](generators/library/library.py) | manually: `python generators/library/library.py`, and visitor issues for the glow |
   | ingredient jars and live-page files | [`generators/brew/brew.py`](generators/brew/brew.py) · [`jars.py`](generators/brew/jars.py) | manually: `python generators/brew/brew.py` |
   | live brew page | [`docs/index.html`](docs/index.html) | GitHub Pages, reads the brew state |
   | toolbox | [`generators/toolbox/toolbox.py`](generators/toolbox/toolbox.py) | on push to its config |
@@ -389,7 +373,7 @@ my keyboard and two feline QA engineers who sleep on it.
   The banner and tree generators update their image URL versions whenever their SVGs change, avoiding stale caches.
   The purple, bone and pink, borrowed from the books, are set in [`nord.py`](generators/nord.py); the lettering (Metamorphous for titles, IM Fell English for the taglines of the books), the ringed emblem and the moon maths
   in [`grimoire.py`](generators/grimoire.py). Books are the exception to the light and dark rule: a book is a book.
-  A new entry in `BOOKS` gets its spine, its cover and its turn on the stand when `library.py` runs.
+  A new entry in `BOOKS` gets its spine and its turn on the stand when `library.py` runs.
   When the social buttons' artwork changes, bump `EDITION` in `social.py` and the README paths to avoid stale image caches;
   older assets remain available for existing links.
   Fork it, change the owner in `forest.py` and `playground.py`, refresh the history, and customise
