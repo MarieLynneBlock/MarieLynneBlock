@@ -26,9 +26,10 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE / "garden"))
 sys.path.insert(0, str(HERE / "brew"))
 
+import banner  # noqa: E402
 import brew  # noqa: E402
 from generators.garden import forest  # noqa: E402
-from nord import REPO_ROOT  # noqa: E402
+from nord import LIGHT, REPO_ROOT  # noqa: E402
 
 README = REPO_ROOT / "README.md"
 OWNER = "MarieLynneBlock"
@@ -48,7 +49,7 @@ def parse_title(title: str) -> str:
     m = TITLE_RE.match(title or "")
     if not m:
         raise ValueError(
-            "I could not read that title. Click a jar in the README — titles look like `brew: stardust`."
+            "I could not read that title. Click a jar in the README: titles look like `brew: stardust`."
         )
     return m.group(1)
 
@@ -58,8 +59,8 @@ def check_rate_limit(actor: str, now: float) -> None:
     recent = [t for t in data.get(actor, []) if now - t < RATE_WINDOW]
     if len(recent) >= RATE_LIMIT and actor != OWNER:
         raise Refusal(
-            f"@{actor} has already made {RATE_LIMIT} changes in the last 24 hours — "
-            "thank you for the enthusiasm! Come back tomorrow and stir again. 🌙"
+            f"@{actor} has already made {RATE_LIMIT} changes in the last 24 hours. "
+            "Thank you for the enthusiasm! Come back tomorrow and stir again. 🌙"
         )
     recent.append(now)
     data[actor] = recent
@@ -78,7 +79,7 @@ def update_readme_marker(marker: str, content: str) -> None:
 
 
 def handles(names: list[str]) -> str:
-    return " · ".join(f'<a href="https://github.com/{n}">@{n}</a>' for n in names) if names else "<em>nobody yet — be the first!</em>"
+    return " · ".join(f'<a href="https://github.com/{n}">@{n}</a>' for n in names) if names else "<em>nobody yet, be the first!</em>"
 
 
 def brewer_credit(state: dict) -> str:
@@ -91,6 +92,21 @@ def brewer_credit(state: dict) -> str:
     if earlier:
         credit += f"<br><sub>before that: {handles(earlier)}</sub>"
     return credit
+
+
+def visitors_badge(keys: list[str]) -> str:
+    """The visitor counter, in the colour of the newest ingredient on the purple of the books.
+
+    The service writes in white, so both page themes get the light theme's accent: it is the deep one.
+    """
+    accent = banner.accent(keys[-1], LIGHT) if keys else LIGHT.accent
+    page = f"path=https%3A%2F%2Fgithub.com%2F{OWNER}"
+    colours = f"labelColor=%23{LIGHT.text[1:]}&countColor=%23{accent[1:]}"
+    return (
+        f'<a href="https://visitorbadge.io/status?{page}">'
+        f'<img src="https://api.visitorbadge.io/api/visitors?{page}&label=visitors&{colours}&style=flat-square" '
+        'alt="visitors"></a>'
+    )
 
 
 def refresh_readme(state: dict) -> None:
@@ -106,6 +122,7 @@ def refresh_readme(state: dict) -> None:
     )
     b_credit = f"<strong>Now brewing: {brew.potion_name(keys)}</strong><br><sub>in the pot: {inside}</sub>{brewer_credit(state)}"
     update_readme_marker("BREW:CREDITS", b_credit)
+    update_readme_marker("BREW:VISITORS", visitors_badge(keys))
 
 
 def render_everything(state: dict) -> None:
@@ -120,7 +137,7 @@ def run(title: str, actor: str, number: int | None, now: float) -> str:
     keys = brew.parse_request(parse_title(title))
     if len(keys) > brew.MAX_PER_ISSUE and actor != OWNER:
         raise Refusal(
-            f"That is more than {brew.MAX_PER_ISSUE} ingredients in one go — the cauldron would boil over. "
+            f"That is more than {brew.MAX_PER_ISSUE} ingredients in one go: the cauldron would boil over. "
             "Pick your favourites and try again. 🫧"
         )
     check_rate_limit(actor, now)
@@ -134,7 +151,7 @@ def run(title: str, actor: str, number: int | None, now: float) -> str:
         f"![the banner, freshly brewed](https://raw.githubusercontent.com/{OWNER}/{OWNER}/master/assets/header/brew-dark.svg?v={stamp})\n\n"
         f"That is the banner on [the profile](https://github.com/{OWNER}) now; give GitHub a minute to fetch it. "
         f"You can also [try another recipe]({LIVE_URL}).\n\n"
-        "_Closing this issue — it did its job._"
+        "_Closing this issue: it did its job._"
     )
 
 

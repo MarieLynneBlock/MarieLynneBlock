@@ -91,7 +91,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ ! -s "$COMMENT_FILE" ]; then
-            printf '🤖 Something went wrong while rendering — the owner will check the workflow log.\n\n_Closing this issue._' > "$COMMENT_FILE"
+            printf '🤖 Something went wrong while rendering. The owner will check the workflow log.\n\n_Closing this issue._' > "$COMMENT_FILE"
           fi
           gh issue comment "$ISSUE_NUMBER" --body-file "$COMMENT_FILE"
           gh issue close "$ISSUE_NUMBER" --reason completed

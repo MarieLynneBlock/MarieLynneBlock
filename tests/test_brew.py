@@ -11,7 +11,7 @@ import banner
 import brew
 import cauldron
 import jars
-from nord import THEMES, contrast
+from nord import LIGHT, THEMES, contrast
 from maker import steam
 from toolbox import toolbox
 
@@ -142,6 +142,15 @@ class ReadmeTests(unittest.TestCase):
 
     def test_credits_name_the_current_potion(self):
         self.assertIn(f"Now brewing: {brew.potion_name(brew.pot(brew.load_state()))}", self.readme)
+
+    def test_visitors_badge_wears_the_newest_ingredient(self):
+        self.assertIn(playground.visitors_badge(brew.pot(brew.load_state())), self.readme)
+        for keys in ([], *([key] for key in brew.BY_KEY)):
+            with self.subTest(keys=keys):
+                label, count = re.findall(r"Color=%23(\w{6})", playground.visitors_badge(keys))
+                self.assertEqual(f"#{count}", banner.accent(keys[0], LIGHT) if keys else LIGHT.accent)
+                for colour in (label, count):
+                    self.assertGreaterEqual(contrast(f"#{colour}", "#FFFFFF"), 4.5)
 
 
 class ToolboxTests(unittest.TestCase):

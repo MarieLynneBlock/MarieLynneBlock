@@ -28,7 +28,7 @@ from nord import ASSETS, DARK, THEMES, Theme, esc, write_pair  # noqa: E402
 OUT_DIR = ASSETS / "brew"
 IMAGES = "https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew"  # see library.IMAGES
 ISSUES = "https://github.com/MarieLynneBlock/MarieLynneBlock/issues/new"
-ISSUE_BODY = "Just press **Submit new issue** — a workflow will drop this into the cauldron, redraw the banner, then close this issue. 🫧"
+ISSUE_BODY = "Just press **Submit new issue**. A workflow will drop this into the cauldron, redraw the banner, then close this issue. 🫧"
 START, END = "<!-- BREW:SHELF:START -->", "<!-- BREW:SHELF:END -->"
 
 WIDTH, HEIGHT = 220, 250    # of a jar on its own
