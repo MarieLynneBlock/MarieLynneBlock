@@ -388,18 +388,6 @@ A collection of the languages, frameworks and instruments I work with, professio
 </details>
 
 <details>
-  <summary><strong>GitHub statistics</strong> <sub>(click to expand)</sub></summary>
-  <br>
-
-  <p align="center">
-    <img alt="GitHub metrics" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/metrics/overview.svg" width="900">
-    <br>
-    <img alt="Coding habits" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/metrics/habits.svg" width="900">
-  </p>
-  <p align="center"><sub>rendered daily by <a href="https://github.com/lowlighter/metrics">lowlighter/metrics</a> running in this repo's Actions — self-hosted, so it does not vanish when a free service does.</sub></p>
-</details>
-
-<details>
   <summary><strong>How this page is built</strong> <sub>(click to expand)</sub></summary>
   <br>
 
@@ -414,7 +402,6 @@ A collection of the languages, frameworks and instruments I work with, professio
   | live brew page | [`docs/index.html`](docs/index.html) | GitHub Pages, reads the brew state |
   | STEAM emblems | [`generators/maker/steam.py`](generators/maker/steam.py) | visitor issues for the glow, and nightly |
   | toolbox | [`generators/toolbox/toolbox.py`](generators/toolbox/toolbox.py) | on push to its config |
-  | metrics | [lowlighter/metrics](https://github.com/lowlighter/metrics) | daily |
   | glue | [`generators/playground.py`](generators/playground.py) · [`.github/workflows/`](.github/workflows) | — |
 
   Every SVG exists in a dark and a light variant, picked with `<picture>` and `prefers-color-scheme`.
