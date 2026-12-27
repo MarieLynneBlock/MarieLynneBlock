@@ -227,8 +227,6 @@ Some books are already on the shelf; others are still being written. The books b
 
 ### How the books connect
 
-This is the design. So far, only Arcanum, Bestiarium and Familiaris have been published.
-
 Homunculus runs the agents. Probatio puts them to the test. Clavis carries the verdicts, Liber proposes improvements, and Arcanum houses the revised instructions, skills and agents. Malleus checks them before they are put back to work.
 
 Speculum observes what happens, Ratio weighs what it costs and delivers, and Memoria determines what is carried into the next session.
@@ -241,70 +239,33 @@ Familiaris studies the other participant in the system: the human. It examines h
   <summary><strong>A closer look at the architecture</strong> <sub>(click to expand)</sub></summary>
   <br>
 
-  There is one loop, in which agents are run, tested and revised. The other volumes observe it, inform it or stand beside it.
-  Solid boxes are published, the thick one is in progress and dashed ones are planned.
+  There is one loop, in which agents are run, tested and revised. The human working with them is part of it too. The research behind Grammatica happens outside the loop, but its findings feed into it. The other volumes observe or support it, and Bestiarium documents agents and skills alongside.
 
-  ```mermaid
-  flowchart TB
-    subgraph loop["The improvement loop"]
-      direction TB
-      arcanum["Arcanum Artifex"]
-      malleus["Malleus Daemonum"]
-      homunculus["Homunculus"]
-      probatio["Probatio Diabolica"]
-      clavis["Clavis Sigillata"]
-      liber["Liber Paenitentialis"]
-      arcanum -->|"instructions, skills, agents"| malleus
-      malleus -->|"checked files"| homunculus
-      homunculus -->|"behaviour"| probatio
-      probatio -->|"verdict"| clavis
-      clavis -->|"handover"| liber
-      liber -->|"proposed fix"| arcanum
-    end
+  <p align="center">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/workflow/loop-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/workflow/loop-light.svg">
+      <img alt="How the books connect. In the improvement loop, Arcanum Artifex passes instructions, skills and agents to Malleus Daemonum, which checks them for Homunculus to run. Three paths lead back to Arcanum: through Conventus, through Familiaris, and through Probatio Diabolica, Clavis Sigillata and Liber Paenitentialis. Research into instruction adherence feeds Grammatica Arcana, which tells Malleus which rules are worth checking. Outside the loop, Homunculus shares session context with Ars Memoriae and sends traces to Speculum Agentium, whose recorded runs go to Ratio Ponderis. Bestiarium Artificis stands on its own." src="./assets/workflow/loop-dark.svg" width="100%">
+    </picture>
+  </p>
 
-    memoria["Ars Memoriae"]
-    speculum["Speculum Agentium"]
-    ratio["Ratio Ponderis"]
-    grammatica["Grammatica Arcana"]
+  | Volume | Responsibility |
+  |---|---|
+  | Arcanum Artifex | Reusable prompts, instructions, skills, agents and workflows |
+  | Bestiarium Artificis | Agent and skill documentation, as a deck of cards |
+  | Familiaris | Human–AI interaction, habits and learning |
+  | Homunculus | Agent runtime and execution, in plain Python without a framework |
+  | Probatio Diabolica | Behavioural evaluation and adversarial testing |
+  | Grammatica Arcana | Research into instruction adherence, and whether the language matters |
+  | Clavis Sigillata | Structured handovers between agents, across projects and repositories |
+  | Ars Memoriae | Memory and context management: what to keep, forget and never believe |
+  | Malleus Daemonum | Pre-execution validation of agent files |
+  | Speculum Agentium | Tracing and observability: decisions, tool calls, cost and handovers |
+  | Ratio Ponderis | Cost and value analysis, down to the individual step |
+  | Liber Paenitentialis | Failure-driven improvement: diagnose, fix and retest |
+  | Conventus | Comparative evaluation of one agent against a team, on the same budget |
 
-    homunculus <-.->|"session context"| memoria
-    homunculus -.->|"traces"| speculum
-    speculum -.->|"recorded runs"| ratio
-    grammatica -.->|"rules worth checking"| malleus
-
-    subgraph beside["Useful on their own"]
-      bestiarium["Bestiarium Artificis"]
-      conventus["Conventus"]
-      familiaris["Familiaris"]
-    end
-
-    classDef published fill:#5E81AC,stroke:#88C0D0,color:#ECEFF4
-    classDef progress fill:#434C5E,stroke:#EBCB8B,stroke-width:3px,color:#ECEFF4
-    classDef planned fill:transparent,stroke:#81A1C1,stroke-width:2px,stroke-dasharray:5 4
-    class arcanum,bestiarium,familiaris published
-    class homunculus progress
-    class malleus,probatio,clavis,liber,memoria,speculum,ratio,grammatica,conventus planned
-    style loop fill:transparent,stroke:#81A1C1
-    style beside fill:transparent,stroke:#81A1C1
-  ```
-
-  | Volume | Responsibility | Status |
-  |---|---|---|
-  | [Arcanum Artifex](https://github.com/MarieLynneBlock/arcanum-artifex) | Reusable prompts, instructions, skills, agents and workflows | Published |
-  | [Bestiarium Artificis](https://github.com/MarieLynneBlock/bestiarium-artificis) | Agent and skill documentation, as a deck of cards | Published |
-  | [Familiaris](https://github.com/MarieLynneBlock/familiaris) | Human–AI interaction, habits and learning | Published, ongoing |
-  | Homunculus | Agent runtime and execution, in plain Python without a framework | In progress |
-  | Probatio Diabolica | Behavioural evaluation and adversarial testing | Planned, once Homunculus can run an agent with tools |
-  | Grammatica Arcana | Research into instruction adherence, and whether the language matters | Planned, once a first trial gives repeatable results |
-  | Clavis Sigillata | Structured handovers between agents, across projects and repositories | Planned, once Probatio has a verdict to hand over |
-  | Ars Memoriae | Memory and context management: what to keep, forget and never believe | Planned, once Homunculus can hand over between sessions |
-  | Malleus Daemonum | Pre-execution validation of agent files | Planned, once Grammatica shows which rules are worth checking |
-  | Speculum Agentium | Tracing and observability: decisions, tool calls, cost and handovers | Planned, once the logs can no longer be followed by eye |
-  | Ratio Ponderis | Cost and value analysis, down to the individual step | Planned, once Speculum has recorded 20 runs of one flow |
-  | Liber Paenitentialis | Failure-driven improvement: diagnose, fix and retest | Planned, once there are five real failures to learn from |
-  | Conventus | Comparative evaluation of one agent against a team, on the same budget | Planned, once a single agent has a solid baseline |
-
-  A volume only gets its own repository once its first version works, and most are waiting for evidence that they are needed.
+  A volume gets its own repository and a link on the shelf.
 </details>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-light.svg?v=d432ce667689829c"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
@@ -448,6 +409,7 @@ A collection of the languages, frameworks and instruments I work with, professio
   | social buttons | [`generators/social.py`](generators/social.py) | manually: `python generators/social.py` |
   | commit tree | [`generators/garden/forest.py`](generators/garden/forest.py) · [`tree.py`](generators/garden/tree.py) · [`lsystem.py`](generators/garden/lsystem.py) · [`forest_floor.py`](generators/garden/forest_floor.py) | nightly history sync, and visitor issues for the colour |
   | bookshelf and moon rule | [`generators/library/library.py`](generators/library/library.py) | manually: `python generators/library/library.py`, and visitor issues for the glow |
+  | diagram of the books | [`generators/workflow/loop.py`](generators/workflow/loop.py) | manually: `python generators/workflow/loop.py` |
   | ingredient jars and live-page files | [`generators/brew/brew.py`](generators/brew/brew.py) · [`jars.py`](generators/brew/jars.py) | manually: `python generators/brew/brew.py` |
   | live brew page | [`docs/index.html`](docs/index.html) | GitHub Pages, reads the brew state |
   | STEAM emblems | [`generators/maker/steam.py`](generators/maker/steam.py) | visitor issues for the glow, and nightly |
