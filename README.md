@@ -49,21 +49,22 @@ This README is a creative computing experiment of its own.
   <sub>a happy advocate of the full STEAM 💨</sub>
 </p>
 
-My first programs made noise. On purpose.
-
-I came to computing through music and audio engineering, taking a somewhat unconventional route through teaching, software engineering, data science and healthcare AI. These days, I'm an **AI Technology Coach at [CM/MC](https://www.linkedin.com/company/cm-mc)**, helping software teams develop the architecture, practices and skills to work with AI.
+My first programs made noise. On purpose...
+I came to computing through music and audio engineering, taking a somewhat unconventional route through teaching, software engineering, data science and healthcare AI. These days, I'm an **AI Technology Coach at [CM/MC](https://www.cm.be/en)**, helping software teams develop the architecture, practices and skills to work with AI.
 
 Having worked with AI long before its rather spectacular rise to fame, I'm still particularly interested in what happens beneath the interface. What makes a system behave the way it does? What happens when we change its instructions? Can we understand, reproduce and improve its behaviour?
 
 These questions are behind much of what I'm currently exploring in the [Bibliotheca](#capitulum-iii--bibliotheca).
 
-Computing has never been an exclusively technical pursuit for me. I find it rather wonderful that the same algorithm can grow a tree, produce a piece of music or make something visible that previously wasn't. I experiment with generative systems, music information retrieval, DSP and live coding, collaborate with the [Sound of AI](https://www.linkedin.com/company/the-sound-of-ai/) community, and occasionally trade my keyboard for a camera or a mixing console.
+Computing has never been an exclusively technical pursuit for me. I find it rather wonderful that the same craft can grow a tree, produce a piece of music or help somebody find their way through a difficult process. I experiment with generative systems, music information retrieval, DSP and live coding, collaborate on sound research projects, and occasionally trade my keyboard for a camera or a mixing console.
 
 [The Munchkin Algorithm](https://themunchkinalgorithm.world/) is where many of these interests come together. GitHub is where I get to leave the wires exposed.
 
-I have a background in creative computing and the humanities, am currently pursuing an MBA in healthcare management, and have yet to outgrow my enthusiasm for studying things. I also coach at [Django Girls](https://djangogirls.org/), collect languages and have a habit of turning things I've just learnt into workshops.
+I have a background in creative computing and the humanities, am currently pursuing an MBA in healthcare management, and have yet to outgrow my enthusiasm for studying things. Languages are a particular weakness, and I mean the ones people speak.
 
-Most of my personal experiments are conducted somewhere between Belgium and Sweden, under the supervision of two junior programmers and two feline QA engineers.
+The best way I know to learn something is to explain it to somebody else. It's one of the reasons I enjoy coaching kids, teens and adults through various organisations, and why anything I've just learnt is at risk of becoming a workshop.
+
+*Most of my personal experiments are conducted somewhere between Belgium and Sweden, with my two young children as junior programmers and two cats in quality assurance.*
 
 <br>
 
