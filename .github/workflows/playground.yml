@@ -89,9 +89,13 @@ jobs:
         if: github.event_name == 'issues' && always()
         env:
           GH_TOKEN: ${{ github.token }}
+          JOB_STATUS: ${{ job.status }}
         run: |
-          if [ ! -s "$COMMENT_FILE" ]; then
+          # Without a pushed commit there is no new banner to show, so do not say thank you for it.
+          if [ "$JOB_STATUS" != "success" ] || [ ! -s "$COMMENT_FILE" ]; then
             printf '🤖 Something went wrong while rendering. The owner will check the workflow log.\n\n_Closing this issue._' > "$COMMENT_FILE"
           fi
+          # GitHub caches files on master for five minutes and ignores ?v=, so show the banner of this very commit.
+          sed -i "s|/master/assets/|/$(git rev-parse HEAD)/assets/|g" "$COMMENT_FILE"
           gh issue comment "$ISSUE_NUMBER" --body-file "$COMMENT_FILE"
           gh issue close "$ISSUE_NUMBER" --reason completed

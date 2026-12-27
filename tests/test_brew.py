@@ -226,6 +226,8 @@ class RequestTests(unittest.TestCase):
         comment, state = self.run_request("brew: nightshade", "visitor")
         self.assertIn("nightshade (dusky violet)", comment)
         self.assertIn(brew.potion_name(["fern", "nightshade"]), comment)
+        # The workflow swaps this for the commit it pushed, so that the reply shows its own banner.
+        self.assertIn("/master/assets/header/brew-dark.svg", comment)
         self.assertEqual(state["last"], {"by": "visitor", "ingredients": ["nightshade"]})
         json.dumps(state)
 
