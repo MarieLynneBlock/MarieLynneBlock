@@ -8,7 +8,7 @@
 
 <p align="center">
   <sub>
-    ↑ That potion is really brewing. Its colour comes from <a href="#capitulum-iii--carmen">the cauldron further down</a>. Add something and watch it change.
+    ↑ That potion is really brewing. Its colour comes from <a href="#capitulum-iv--carmen">the cauldron further down</a>. Add something and watch it change.
   </sub>
 </p>
 
@@ -16,11 +16,54 @@
 
 ## Hej! I'm Marie-Lynne <img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" width="28px" alt="👋">
 
-I've worked with AI since long before the hype, and I still like it best with the lid off, when you can see what's in it,
-question it and change the recipe. I help other people do the same.
+Somewhere between sound engineering, software development and data science, I developed a particular fondness for making computers do interesting things.
 
-Inspired by [my website](https://themunchkinalgorithm.world), this profile follows one rule: **no static pixels**.
-Wander into the forest, take a book off the shelf, drop something in the cauldron, and make yourself at home in the code.
+This corner of GitHub is where I pursue my own technical curiosities, creative experiments and occasionally rather ambitious ideas.
+
+> **Most of the code here is me monkeying around 🐒**  
+experiments, courses and hobby projects. A glimpse into my exploration 🧪, rather than testament to professional work.
+
+This README is a creative computing experiment of its own.
+
+<br>
+
+<p align="center">
+  <strong>Contents</strong><br>
+  <a href="#capitulum-i--artifex">I. Artifex</a> · <a href="#capitulum-ii--silva">II. Silva</a> · <a href="#capitulum-iii--bibliotheca">III. Bibliotheca</a> · <a href="#capitulum-iv--carmen">IV. Carmen</a> · <a href="#capitulum-v--instrumenta">V. Instrumenta</a> · <a href="#capitulum-vi--index">VI. Index</a><br>
+  <sub>the maker · the forest · the library · the cauldron · the toolbox · everything else</sub>
+</p>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-light.svg?v=d432ce667689829c"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
+
+## Capitulum I · Artifex
+
+*The maker*
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/maker/steam-dark.svg?v=8447c955df2844bf">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/maker/steam-light.svg?v=dc1380d92b55d8cb">
+    <img alt="Science, Technology, Engineering, Art and Maths: five ringed emblems showing a microscope, a light bulb, two gears, a palette and a golden spiral. A black cat naps in the corner below them and now and then looks up" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/maker/steam-dark.svg?v=8447c955df2844bf" width="100%">
+  </picture>
+  <br>
+  <sub>a happy advocate of the full STEAM 💨</sub>
+</p>
+
+My first programs made noise. On purpose.
+
+I came to computing through music and audio engineering, taking a somewhat unconventional route through teaching, software engineering, data science and healthcare AI. These days, I'm an **AI Technology Coach at [CM/MC](https://www.linkedin.com/company/cm-mc)**, helping software teams develop the architecture, practices and skills to work with AI.
+
+Having worked with AI long before its rather spectacular rise to fame, I'm still particularly interested in what happens beneath the interface. What makes a system behave the way it does? What happens when we change its instructions? Can we understand, reproduce and improve its behaviour?
+
+These questions are behind much of what I'm currently exploring in the [Bibliotheca](#capitulum-iii--bibliotheca).
+
+Computing has never been an exclusively technical pursuit for me. I find it rather wonderful that the same algorithm can grow a tree, produce a piece of music or make something visible that previously wasn't. I experiment with generative systems, music information retrieval, DSP and live coding, collaborate with the [Sound of AI](https://www.linkedin.com/company/the-sound-of-ai/) community, and occasionally trade my keyboard for a camera or a mixing console.
+
+[The Munchkin Algorithm](https://themunchkinalgorithm.world/) is where many of these interests come together. GitHub is where I get to leave the wires exposed.
+
+I have a background in creative computing and the humanities, am currently pursuing an MBA in healthcare management, and have yet to outgrow my enthusiasm for studying things. I also coach at [Django Girls](https://djangogirls.org/), collect languages and have a habit of turning things I've just learnt into workshops.
+
+Most of my personal experiments are conducted somewhere between Belgium and Sweden, under the supervision of two junior programmers and two feline QA engineers.
 
 <br>
 
@@ -79,27 +122,17 @@ Wander into the forest, take a book off the shelf, drop something in the cauldro
     alt="Instagram / Photography" width="250" height="44"></picture></a>
 </p>
 
-<br>
-
-<p align="center">
-  <strong>Contents</strong><br>
-  <a href="#capitulum-i--silva">I. Silva</a> · <a href="#capitulum-ii--bibliotheca">II. Bibliotheca</a> · <a href="#capitulum-iii--carmen">III. Carmen</a> · <a href="#capitulum-iv--instrumenta">IV. Instrumenta</a> · <a href="#capitulum-v--artifex">V. Artifex</a> · <a href="#capitulum-vi--index">VI. Index</a><br>
-  <sub>the forest · the library · the cauldron · the toolbox · the maker · everything else</sub>
-</p>
-
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-light.svg?v=d432ce667689829c"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
 
-## Capitulum I · Silva
+## Capitulum II · Silva
 
-*Latin for a forest, and also for the raw material of a book*
+*The forest*
 
-In the clearing stands a tree grown from my **public commits across GitHub**. Every active year is a limb, with the oldest
-at the roots and the newest in the crown. The leaves follow the seasons, and quiet years leave knots.
+This forest is grown from my public GitHub activity.
 
-It grows a little every night, under the moon that was really up there. Every star is one given to my code.
-The cats are supervising.
+My commit history determines the branches of the tree, merged pull requests become berries, and each star in the night sky represents one given to my repositories.
 
-The berries are merged pull requests, one each. Please don't feed them to the cats.
+The foliage changes with the seasons, the moon follows its actual phase, and the cats are supervising.
 
 <p align="center">
   <picture>
@@ -133,7 +166,7 @@ The berries are merged pull requests, one each. Please don't feed them to the ca
   The sky holds one star for every GitHub star on my public repositories. The moon keeps its real phase, but its glow is
   mine: the more I contributed in the last seven days, the brighter it gets.
 
-  The newest ingredient in [the cauldron](#capitulum-iii--carmen) tints the whole scene: the moonlight, the halos around
+  The newest ingredient in [the cauldron](#capitulum-iv--carmen) tints the whole scene: the moonlight, the halos around
   the brightest stars, the smoke from the hut. Even the moons between the chapters pick it up. Drop something in and
   watch the forest change.
 
@@ -150,15 +183,19 @@ The berries are merged pull requests, one each. Please don't feed them to the ca
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-light.svg?v=d432ce667689829c"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
 
-## Capitulum II · Bibliotheca
+## Capitulum III · Bibliotheca
 
-*The library: pick a book, any book*
+*An agentic workflow, bound in separate volumes*
 
-The books before the crystal ball are one agentic workflow, bound in separate volumes. Each has one job, so I can update it,
-swap it or use it on its own, and only write the next one when I need it. Deterministic checks keep the agents honest,
-and feedback loops turn their mistakes into better agents.
+I'm gradually building an end-to-end modular agentic workflow to develop, run, evaluate and improve AI agents.
 
-The books behind the crystal ball stand on their own. So does the cat.
+The field is evolving at a rather uncomfortable pace. Models, tools, frameworks and practices change frequently, and I don't particularly fancy rebuilding an entire workflow every time one of its components becomes obsolete.
+
+Each volume therefore has a distinct responsibility and is designed to be useful both independently and as part of the wider architecture. Components can evolve, be replaced or be extended without requiring the entire system to be redesigned.
+
+The areas I'm particularly interested in include deterministic validation, instruction adherence, structured handovers, memory management, observability and feedback-driven improvement.
+
+Some books are already on the shelf; others are still being written. The books beyond the crystal ball are independent creative experiments.
 
 <!-- LIBRARY:SHELF:START -->
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/stand-dark.svg?v=3dbcb9129b753872"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/stand-light.svg?v=0a067c6a625c0728"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/stand-dark.svg?v=3dbcb9129b753872" alt="The Witch Library: a shelf of books. The first one stands face out and keeps changing." width="30.260048%" align="top"></picture
@@ -187,16 +224,99 @@ The books behind the crystal ball stand on their own. So does the cat.
 ><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/wall-1-dark.svg?v=31b216cbdcf51d88"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/wall-1-light.svg?v=d187d983f03fe987"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/wall-1-dark.svg?v=31b216cbdcf51d88" alt="" width="9.692672%" align="top"></picture></p>
 <!-- LIBRARY:SHELF:END -->
 
+### How the books connect
+
+This is the design. So far, only Arcanum, Bestiarium and Familiaris have been published.
+
+Homunculus runs the agents. Probatio puts them to the test. Clavis carries the verdicts, Liber proposes improvements, and Arcanum houses the revised instructions, skills and agents. Malleus checks them before they are put back to work.
+
+Speculum observes what happens, Ratio weighs what it costs and delivers, and Memoria determines what is carried into the next session.
+
+Grammatica investigates why particular instructions work, or don't.
+
+Familiaris studies the other participant in the system: the human. It examines how working with AI influences my own habits, knowledge and learning, introducing changes one at a time.
+
+<details>
+  <summary><strong>A closer look at the architecture</strong> <sub>(click to expand)</sub></summary>
+  <br>
+
+  There is one loop, in which agents are run, tested and revised. The other volumes observe it, inform it or stand beside it.
+  Solid boxes are published, the thick one is in progress and dashed ones are planned.
+
+  ```mermaid
+  flowchart TB
+    subgraph loop["The improvement loop"]
+      direction TB
+      arcanum["Arcanum Artifex"]
+      malleus["Malleus Daemonum"]
+      homunculus["Homunculus"]
+      probatio["Probatio Diabolica"]
+      clavis["Clavis Sigillata"]
+      liber["Liber Paenitentialis"]
+      arcanum -->|"instructions, skills, agents"| malleus
+      malleus -->|"checked files"| homunculus
+      homunculus -->|"behaviour"| probatio
+      probatio -->|"verdict"| clavis
+      clavis -->|"handover"| liber
+      liber -->|"proposed fix"| arcanum
+    end
+
+    memoria["Ars Memoriae"]
+    speculum["Speculum Agentium"]
+    ratio["Ratio Ponderis"]
+    grammatica["Grammatica Arcana"]
+
+    homunculus <-.->|"session context"| memoria
+    homunculus -.->|"traces"| speculum
+    speculum -.->|"recorded runs"| ratio
+    grammatica -.->|"rules worth checking"| malleus
+
+    subgraph beside["Useful on their own"]
+      bestiarium["Bestiarium Artificis"]
+      conventus["Conventus"]
+      familiaris["Familiaris"]
+    end
+
+    classDef published fill:#5E81AC,stroke:#88C0D0,color:#ECEFF4
+    classDef progress fill:#434C5E,stroke:#EBCB8B,stroke-width:3px,color:#ECEFF4
+    classDef planned fill:transparent,stroke:#81A1C1,stroke-width:2px,stroke-dasharray:5 4
+    class arcanum,bestiarium,familiaris published
+    class homunculus progress
+    class malleus,probatio,clavis,liber,memoria,speculum,ratio,grammatica,conventus planned
+    style loop fill:transparent,stroke:#81A1C1
+    style beside fill:transparent,stroke:#81A1C1
+  ```
+
+  | Volume | Responsibility | Status |
+  |---|---|---|
+  | [Arcanum Artifex](https://github.com/MarieLynneBlock/arcanum-artifex) | Reusable prompts, instructions, skills, agents and workflows | Published |
+  | [Bestiarium Artificis](https://github.com/MarieLynneBlock/bestiarium-artificis) | Agent and skill documentation, as a deck of cards | Published |
+  | [Familiaris](https://github.com/MarieLynneBlock/familiaris) | Human–AI interaction, habits and learning | Published, ongoing |
+  | Homunculus | Agent runtime and execution, in plain Python without a framework | In progress |
+  | Probatio Diabolica | Behavioural evaluation and adversarial testing | Planned, once Homunculus can run an agent with tools |
+  | Grammatica Arcana | Research into instruction adherence, and whether the language matters | Planned, once a first trial gives repeatable results |
+  | Clavis Sigillata | Structured handovers between agents, across projects and repositories | Planned, once Probatio has a verdict to hand over |
+  | Ars Memoriae | Memory and context management: what to keep, forget and never believe | Planned, once Homunculus can hand over between sessions |
+  | Malleus Daemonum | Pre-execution validation of agent files | Planned, once Grammatica shows which rules are worth checking |
+  | Speculum Agentium | Tracing and observability: decisions, tool calls, cost and handovers | Planned, once the logs can no longer be followed by eye |
+  | Ratio Ponderis | Cost and value analysis, down to the individual step | Planned, once Speculum has recorded 20 runs of one flow |
+  | Liber Paenitentialis | Failure-driven improvement: diagnose, fix and retest | Planned, once there are five real failures to learn from |
+  | Conventus | Comparative evaluation of one agent against a team, on the same budget | Planned, once a single agent has a solid baseline |
+
+  A volume only gets its own repository once its first version works, and most are waiting for evidence that they are needed.
+</details>
+
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-light.svg?v=d432ce667689829c"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
 
-## Capitulum III · Carmen
+## Capitulum IV · Carmen
 
-*Latin for a song, and also for a spell*
+*Latin for both song and spell*
 
-**Pick a jar** and submit the issue it opens. About a minute later, your ingredient colours the potion at the top of this page,
-[the forest](#capitulum-i--silva), the light from [the toolbox](#capitulum-iv--instrumenta) and even the moons between the chapters.
+Pick an ingredient and submit the GitHub issue it opens. Your contribution will change the colours of the banner, the [forest](#capitulum-ii--silva), the [toolbox](#capitulum-v--instrumenta) and the moons between chapters.
 
-The cauldron holds seven ingredients. When a new one goes in, the oldest boils off, so the brew is never finished.
+The cauldron holds seven ingredients at a time. When a new one goes in, the oldest boils off.
+
+The brew is never quite finished.
 
 <!-- BREW:SHELF:START -->
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=acc4c7b474b2414d"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-light.svg?v=fba88652e0446faa"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/brew/cauldron-dark.svg?v=acc4c7b474b2414d" alt="The Witch Cauldron: a pot over a fire, bubbling in the colours of its seven ingredients. Beside it, a spell book sings and a cat stalks a spark." width="100.000000%" align="top"></picture
@@ -231,7 +351,7 @@ The cauldron holds seven ingredients. When a new one goes in, the oldest boils o
   The cauldron shows all seven, and the two strongest name the potion. The moon is not up for a vote: it shows tonight's
   real phase.
 
-  The book sings because a *carmen* is both song and spell. Nobody has checked what is in the cat's whisker jar.
+  The book sings because it is a *carmen*. Nobody has checked what is in the cat's whisker jar.
 
   The jars are just issue titles, so you can write your own recipe of up to three: `brew: nightshade ember rune`.
 
@@ -242,12 +362,15 @@ The cauldron holds seven ingredients. When a new one goes in, the oldest boils o
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-light.svg?v=d432ce667689829c"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
 
-## Capitulum IV · Instrumenta
+## Capitulum V · Instrumenta
 
 *The toolbox*
 
-**What I work with**, sorted by shelf. The light in the chest is the colour of whatever was last dropped into
-[the cauldron](#capitulum-iii--carmen).
+A collection of the languages, frameworks and instruments I work with, professionally and creatively.
+
+I'm also a bit of a theme purist. I cannot look at an unstyled Matplotlib plot, and Nord has spread considerably beyond my editor.
+
+Even the potions are Nord.
 
 <p align="center">
   <picture>
@@ -256,44 +379,6 @@ The cauldron holds seven ingredients. When a new one goes in, the oldest boils o
     <img alt="The Witch Toolbox, an open chest glowing in the colour of the brew above shelves of tools: AI & data, audio/DSP, creative coding, languages, platforms, creative tools" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/toolbox/toolbox-dark.svg?v=312c0d75b6ff6257" width="900">
   </picture>
 </p>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-light.svg?v=d432ce667689829c"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
-
-## Capitulum V · Artifex
-
-*The maker*
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/maker/steam-dark.svg?v=8447c955df2844bf">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/maker/steam-light.svg?v=dc1380d92b55d8cb">
-    <img alt="Science, Technology, Engineering, Art and Maths: five ringed emblems showing a microscope, a light bulb, two gears, a palette and a golden spiral. A black cat naps in the corner below them and now and then looks up" src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/maker/steam-dark.svg?v=8447c955df2844bf" width="100%">
-  </picture>
-  <br>
-  <sub>a happy advocate of the full STEAM 💨</sub>
-</p>
-
-**Professionally**, I'm an AI technology coach at [CM/MC](https://www.linkedin.com/company/cm-mc), where I combine technical expertise with working
-with people. I bring almost a decade of data science, AI and software engineering. I hold a **BSc (Hons) Creative Computing**
-from Goldsmiths, University of London (magna cum laude) and I'm working on an **MBA in Health**.
-
-**Creatively**, I'm a coder who came in through music, with a **B.Ed. in Music and audio engineering**. The sound never left: I make generative music,
-L-systems that draw *and* play, and live algorithms for the stage. You'll find it all at [The Munchkin Algorithm](https://themunchkinalgorithm.world), my studio.
-
-**As a human**, I've taught and coached kids, teens and adults since 2018. I read everything and collect languages. I live between Belgium and Sweden
-with two junior programmers who commandeer my keyboard and two feline QA engineers who sleep on it.
-
-> **Most of the code here is me monkeying around 🐒**: experiments, courses and hobby projects.
-> It's a glimpse into my exploration 🧪, not a testament to my day job 🦸.
-
-<details>
-  <summary><sub>a few more things</sub></summary>
-  <br>
-
-  - **Theme purist** — I cannot look at an unstyled Matplotlib plot. Nord on everything (yes, even here: the potions, leaves and icons are Nord, steeped in ink).
-  - **Live coding** — I would love to perform live-coded music more often. Encouragement and tips from fellow algoravers welcome.
-  - **Teaching** — I learn fastest when I have to explain it; workshops are my favourite excuse.
-</details>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-light.svg?v=d432ce667689829c"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
 
@@ -314,23 +399,23 @@ with two junior programmers who commandeer my keyboard and two feline QA enginee
 </details>
 
 <details>
-  <summary><strong>AI, data & agents</strong> <sub>(click to expand)</sub></summary>
+  <summary><strong>Other AI & data experiments</strong> <sub>(click to expand)</sub></summary>
   <br>
 
-  - 🧙🏻‍♀️ [**arcanum-artifex**](https://github.com/MarieLynneBlock/arcanum-artifex) — prompts, skills and agents that survive contact with real workflows. No vendor loyalty. Occasionally heretical.
-  - 🐾 [**bestiarium-artificis**](https://github.com/MarieLynneBlock/bestiarium-artificis) — a bestiary of AI agents: what each creature does, how it fails and what it must never do. Mostly tame.
-  - 🌙 [**familiaris**](https://github.com/MarieLynneBlock/familiaris) — a personal feedback loop for working with AI: one change at a time, and a check on what I still know a month later. Who is walking whom?
-  - 📖 [**claude-lab**](https://github.com/MarieLynneBlock/claude-lab) — everything I actually know about Claude Code; tested, verified, opinionated.
+  The agentic projects have [a chapter of their own](#capitulum-iii--bibliotheca).
+
   - 🔍 [**LearnLab_OCR**](https://github.com/MarieLynneBlock/LearnLab_OCR) — material to teach basic OCR concepts.
-  - 🏥 [**AI-in-healthcare_KULeuvenX**](https://github.com/MarieLynneBlock/AI-in-healthcare_KULeuvenX) · 🧠 [**nanodegree_generative-AI**](https://github.com/MarieLynneBlock/nanodegree_generative-AI) · 📦 [**nanodegree_AI-product-management**](https://github.com/MarieLynneBlock/nanodegree_AI-product-management)
+  - 📖 [**claude-lab**](https://github.com/MarieLynneBlock/claude-lab) — my earlier guides to Claude Code. Retired and merged into Arcanum Artifex.
+  - 🏥 [**AI-in-healthcare_KULeuvenX**](https://github.com/MarieLynneBlock/AI-in-healthcare_KULeuvenX) · 🧠 [**nanodegree_generative-AI**](https://github.com/MarieLynneBlock/nanodegree_generative-AI) · 📦 [**nanodegree_AI-product-management**](https://github.com/MarieLynneBlock/nanodegree_AI-product-management) — coursework.
 </details>
 
 <details>
-  <summary><strong>Studies</strong> <sub>(click to expand)</sub></summary>
+  <summary><strong>Studies & academic background</strong> <sub>(click to expand)</sub></summary>
   <br>
 
-  - 🎓 **BSc (Hons) Creative Computing** — University of London · magna cum laude (GPA 3.9)
-  - 🎓 **MBA, Healthcare Management**
+  - 🎓 **BSc (Hons) Creative Computing** — Goldsmiths, University of London · magna cum laude (GPA 3.9)
+  - 🎓 **B.Ed. in Music and audio engineering**
+  - 🎓 **MBA, Healthcare Management** — in progress
   - 🎓 **AI for Music & Audio** — Berklee College of Music summer programme · summa cum laude (GPA 4.0)
   - 🎓 **Music Information Retrieval** — [UVic professional programme](https://github.com/MarieLynneBlock/music-information-retrieval_UVAC)
   - 🎓 **Generative Art & Computational Creativity** — [SFU professional programme](https://github.com/MarieLynneBlock/generative-art-and-computational-creativity_SFU)
@@ -346,7 +431,7 @@ with two junior programmers who commandeer my keyboard and two feline QA enginee
 </details>
 
 <details>
-  <summary><sub>show stats (click to expand)</sub></summary>
+  <summary><strong>GitHub statistics</strong> <sub>(click to expand)</sub></summary>
   <br>
 
   <p align="center">
@@ -357,18 +442,8 @@ with two junior programmers who commandeer my keyboard and two feline QA enginee
   <p align="center"><sub>rendered daily by <a href="https://github.com/lowlighter/metrics">lowlighter/metrics</a> running in this repo's Actions — self-hosted, so it does not vanish when a free service does.</sub></p>
 </details>
 
-<br>
-
-<p align="center">
-  <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2FMarieLynneBlock">
-    <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FMarieLynneBlock&label=visitors&labelColor=%231a2240&countColor=%23c97a45&style=flat-square" alt="visitors">
-  </a>
-</p>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-light.svg?v=d432ce667689829c"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
-
 <details>
-  <summary><sub>🔧 how this page is built</sub></summary>
+  <summary><strong>How this page is built</strong> <sub>(click to expand)</sub></summary>
   <br>
 
   | piece | source | trigger |
@@ -379,6 +454,7 @@ with two junior programmers who commandeer my keyboard and two feline QA enginee
   | bookshelf and moon rule | [`generators/library/library.py`](generators/library/library.py) | manually: `python generators/library/library.py`, and visitor issues for the glow |
   | ingredient jars and live-page files | [`generators/brew/brew.py`](generators/brew/brew.py) · [`jars.py`](generators/brew/jars.py) | manually: `python generators/brew/brew.py` |
   | live brew page | [`docs/index.html`](docs/index.html) | GitHub Pages, reads the brew state |
+  | STEAM emblems | [`generators/maker/steam.py`](generators/maker/steam.py) | visitor issues for the glow, and nightly |
   | toolbox | [`generators/toolbox/toolbox.py`](generators/toolbox/toolbox.py) | on push to its config |
   | metrics | [lowlighter/metrics](https://github.com/lowlighter/metrics) | daily |
   | glue | [`generators/playground.py`](generators/playground.py) · [`.github/workflows/`](.github/workflows) | — |
@@ -393,5 +469,15 @@ with two junior programmers who commandeer my keyboard and two feline QA enginee
   Fork it, change the owner in `forest.py` and `playground.py`, refresh the history, and customise
   `toolbox.yaml`, `BOOKS` in `library.py` and the brew `state.json` for your own living README.
 </details>
+
+<br>
+
+<p align="center">
+  <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2FMarieLynneBlock">
+    <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FMarieLynneBlock&label=visitors&labelColor=%231a2240&countColor=%23c97a45&style=flat-square" alt="visitors">
+  </a>
+</p>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-light.svg?v=d432ce667689829c"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
 
 <p align="center"><sub>Created with 🫀 and 🧠 by Marie-Lynne Block · ©2027</sub></p>
