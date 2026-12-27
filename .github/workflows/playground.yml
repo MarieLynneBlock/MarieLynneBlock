@@ -74,7 +74,7 @@ jobs:
             echo "nothing changed"; exit 0
           fi
           if [ "$EVENT_NAME" = "issues" ]; then
-            msg="playground: $ISSUE_TITLE (#$ISSUE_NUMBER by @$ISSUE_AUTHOR)"
+            msg="chore(playground): $ISSUE_TITLE (#$ISSUE_NUMBER by @$ISSUE_AUTHOR)"
           else
             msg="chore(garden): refresh commit tree and moon"
           fi
