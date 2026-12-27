@@ -344,6 +344,18 @@ A collection of the languages, frameworks and instruments I work with, professio
 *Everything else worth opening*
 
 <details>
+  <summary><strong>Studies & academic background</strong> <sub>(click to expand)</sub></summary>
+  <br>
+
+  - 🎓 **BSc (Hons) Creative Computing** — Goldsmiths, University of London · magna cum laude (GPA 3.9)
+  - 🎓 **B.Ed. in Music and audio engineering**
+  - 🎓 **MBA, Healthcare Management** — in progress
+  - 🎓 **AI for Music & Audio** — Berklee College of Music summer programme · summa cum laude (GPA 4.0)
+  - 🎓 **Music Information Retrieval** — [UVic professional programme](https://github.com/MarieLynneBlock/music-information-retrieval_UVAC)
+  - 🎓 **Generative Art & Computational Creativity** — [SFU professional programme](https://github.com/MarieLynneBlock/generative-art-and-computational-creativity_SFU)
+</details>
+
+<details>
   <summary><strong>Creative computing, sound & generative art</strong> <sub>(click to expand)</sub></summary>
   <br>
 
@@ -364,18 +376,6 @@ A collection of the languages, frameworks and instruments I work with, professio
   - 🔍 [**LearnLab_OCR**](https://github.com/MarieLynneBlock/LearnLab_OCR) — material to teach basic OCR concepts.
   - 📖 [**claude-lab**](https://github.com/MarieLynneBlock/claude-lab) — my earlier guides to Claude Code. Retired and merged into Arcanum Artifex.
   - 🏥 [**AI-in-healthcare_KULeuvenX**](https://github.com/MarieLynneBlock/AI-in-healthcare_KULeuvenX) · 🧠 [**nanodegree_generative-AI**](https://github.com/MarieLynneBlock/nanodegree_generative-AI) · 📦 [**nanodegree_AI-product-management**](https://github.com/MarieLynneBlock/nanodegree_AI-product-management) — coursework.
-</details>
-
-<details>
-  <summary><strong>Studies & academic background</strong> <sub>(click to expand)</sub></summary>
-  <br>
-
-  - 🎓 **BSc (Hons) Creative Computing** — Goldsmiths, University of London · magna cum laude (GPA 3.9)
-  - 🎓 **B.Ed. in Music and audio engineering**
-  - 🎓 **MBA, Healthcare Management** — in progress
-  - 🎓 **AI for Music & Audio** — Berklee College of Music summer programme · summa cum laude (GPA 4.0)
-  - 🎓 **Music Information Retrieval** — [UVic professional programme](https://github.com/MarieLynneBlock/music-information-retrieval_UVAC)
-  - 🎓 **Generative Art & Computational Creativity** — [SFU professional programme](https://github.com/MarieLynneBlock/generative-art-and-computational-creativity_SFU)
 </details>
 
 <details>
