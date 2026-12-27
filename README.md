@@ -349,8 +349,7 @@ The brew is never quite finished.
   The newest ingredient sets the accent: the potion, its vapour and my last name in the banner, and the title, candles,
   steam and rising notes in the room above.
 
-  The cauldron shows all seven, and the two strongest name the potion. The moon is not up for a vote: it shows tonight's
-  real phase.
+  The cauldron shows all seven, and the two strongest name the potion. The moon is not up for a vote: it shows tonight's real phase.
 
   The book sings because it is a *carmen*. Nobody has checked what is in the cat's whisker jar.
 
@@ -368,10 +367,6 @@ The brew is never quite finished.
 *The toolbox*
 
 A collection of the languages, frameworks and instruments I work with, professionally and creatively.
-
-I'm also a bit of a theme purist. I cannot look at an unstyled Matplotlib plot, and Nord has spread considerably beyond my editor.
-
-Even the potions are Nord.
 
 <p align="center">
   <picture>
