@@ -26,9 +26,10 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE / "garden"))
 sys.path.insert(0, str(HERE / "brew"))
 
+import banner  # noqa: E402
 import brew  # noqa: E402
 from generators.garden import forest  # noqa: E402
-from nord import REPO_ROOT  # noqa: E402
+from nord import LIGHT, REPO_ROOT  # noqa: E402
 
 README = REPO_ROOT / "README.md"
 OWNER = "MarieLynneBlock"
@@ -93,6 +94,21 @@ def brewer_credit(state: dict) -> str:
     return credit
 
 
+def visitors_badge(keys: list[str]) -> str:
+    """The visitor counter, in the colour of the newest ingredient on the purple of the books.
+
+    The service writes in white, so both page themes get the light theme's accent: it is the deep one.
+    """
+    accent = banner.accent(keys[-1], LIGHT) if keys else LIGHT.accent
+    page = f"path=https%3A%2F%2Fgithub.com%2F{OWNER}"
+    colours = f"labelColor=%23{LIGHT.text[1:]}&countColor=%23{accent[1:]}"
+    return (
+        f'<a href="https://visitorbadge.io/status?{page}">'
+        f'<img src="https://api.visitorbadge.io/api/visitors?{page}&label=visitors&{colours}&style=flat-square" '
+        'alt="visitors"></a>'
+    )
+
+
 def refresh_readme(state: dict) -> None:
     history = forest.load_history()
     g_credit = f"<strong>{forest.summary(history)}</strong>" + "".join(
@@ -106,6 +122,7 @@ def refresh_readme(state: dict) -> None:
     )
     b_credit = f"<strong>Now brewing: {brew.potion_name(keys)}</strong><br><sub>in the pot: {inside}</sub>{brewer_credit(state)}"
     update_readme_marker("BREW:CREDITS", b_credit)
+    update_readme_marker("BREW:VISITORS", visitors_badge(keys))
 
 
 def render_everything(state: dict) -> None:
