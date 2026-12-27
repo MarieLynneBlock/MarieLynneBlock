@@ -5,6 +5,7 @@ import xml.etree.ElementTree as ET
 from datetime import date
 
 from generators.library import library  # first: puts generators/ on sys.path
+from generators.workflow import loop
 from nord import THEMES
 import grimoire
 
@@ -112,6 +113,22 @@ class GrimoireTests(unittest.TestCase):
                 version = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
                 versions = re.findall(rf"assets/library/{path.name}([^\"]*)", readme)
                 self.assertEqual(set(versions), {f"?v={version}"})
+
+    def test_diagram_of_the_loop_is_current_and_holds_every_book_of_the_workflow(self):
+        readme = README.read_text(encoding="utf-8")
+        for theme in THEMES:
+            with self.subTest(theme=theme.name):
+                rendered = loop.render(theme)
+                ET.fromstring(rendered)
+                path = loop.OUT_STEM.with_name(f"loop-{theme.name}.svg")
+                self.assertTrue(path.read_text(encoding="utf-8") == rendered, "stale; run loop.py")
+                self.assertIn(f"assets/workflow/{path.name}", readme)
+        names = {f"{box.first} {box.second}" for box in loop.BOXES}
+        for book in library.BOOKS:
+            if not book.solo:
+                name = book.first + book.second if book.one_word else f"{book.first} {book.second}"
+                self.assertTrue(any(drawn.startswith(name) for drawn in names), name)
+        self.assertIn(loop.TITLE, readme)
 
     def test_local_files_and_chapters_linked_in_readme_exist(self):
         readme = README.read_text(encoding="utf-8")
