@@ -133,7 +133,7 @@ This forest is grown from my public GitHub activity.
 
 My commit history determines the branches of the tree, merged pull requests become berries, and each star in the night sky represents one given to my repositories.
 
-The foliage changes with the seasons, the moon follows its actual phase, and the cats are supervising.
+The foliage changes with the seasons, the moon glows brighter after a busy week, and the cats are supervising.
 
 <p align="center">
   <picture>
