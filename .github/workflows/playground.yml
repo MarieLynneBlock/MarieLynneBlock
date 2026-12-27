@@ -21,7 +21,7 @@ permissions:
 
 concurrency:
   group: playground
-  cancel-in-progress: false
+  queue: max # by default a new run cancels the one that is waiting, and a visitor loses their brew
 
 jobs:
   play:
