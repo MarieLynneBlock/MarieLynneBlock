@@ -1,10 +1,6 @@
 {
   "pot": [
     {
-      "ingredient": "moonwater",
-      "by": "MarieLynneBlock"
-    },
-    {
       "ingredient": "ember",
       "by": "MarieLynneBlock"
     },
@@ -27,16 +23,20 @@
     {
       "ingredient": "stardust",
       "by": "MarieLynneBlock"
+    },
+    {
+      "ingredient": "fern",
+      "by": "MarieLynneBlock"
     }
   ],
-  "added": 7,
+  "added": 8,
   "brewers": [
     "MarieLynneBlock"
   ],
   "last": {
     "by": "MarieLynneBlock",
     "ingredients": [
-      "stardust"
+      "fern"
     ]
   },
   "moon": 5
