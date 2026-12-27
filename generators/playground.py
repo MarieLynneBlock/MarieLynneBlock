@@ -49,7 +49,7 @@ def parse_title(title: str) -> str:
     m = TITLE_RE.match(title or "")
     if not m:
         raise ValueError(
-            "I could not read that title. Click a jar in the README — titles look like `brew: stardust`."
+            "I could not read that title. Click a jar in the README: titles look like `brew: stardust`."
         )
     return m.group(1)
 
@@ -59,8 +59,8 @@ def check_rate_limit(actor: str, now: float) -> None:
     recent = [t for t in data.get(actor, []) if now - t < RATE_WINDOW]
     if len(recent) >= RATE_LIMIT and actor != OWNER:
         raise Refusal(
-            f"@{actor} has already made {RATE_LIMIT} changes in the last 24 hours — "
-            "thank you for the enthusiasm! Come back tomorrow and stir again. 🌙"
+            f"@{actor} has already made {RATE_LIMIT} changes in the last 24 hours. "
+            "Thank you for the enthusiasm! Come back tomorrow and stir again. 🌙"
         )
     recent.append(now)
     data[actor] = recent
@@ -79,7 +79,7 @@ def update_readme_marker(marker: str, content: str) -> None:
 
 
 def handles(names: list[str]) -> str:
-    return " · ".join(f'<a href="https://github.com/{n}">@{n}</a>' for n in names) if names else "<em>nobody yet — be the first!</em>"
+    return " · ".join(f'<a href="https://github.com/{n}">@{n}</a>' for n in names) if names else "<em>nobody yet, be the first!</em>"
 
 
 def brewer_credit(state: dict) -> str:
@@ -137,7 +137,7 @@ def run(title: str, actor: str, number: int | None, now: float) -> str:
     keys = brew.parse_request(parse_title(title))
     if len(keys) > brew.MAX_PER_ISSUE and actor != OWNER:
         raise Refusal(
-            f"That is more than {brew.MAX_PER_ISSUE} ingredients in one go — the cauldron would boil over. "
+            f"That is more than {brew.MAX_PER_ISSUE} ingredients in one go: the cauldron would boil over. "
             "Pick your favourites and try again. 🫧"
         )
     check_rate_limit(actor, now)
@@ -151,7 +151,7 @@ def run(title: str, actor: str, number: int | None, now: float) -> str:
         f"![the banner, freshly brewed](https://raw.githubusercontent.com/{OWNER}/{OWNER}/master/assets/header/brew-dark.svg?v={stamp})\n\n"
         f"That is the banner on [the profile](https://github.com/{OWNER}) now; give GitHub a minute to fetch it. "
         f"You can also [try another recipe]({LIVE_URL}).\n\n"
-        "_Closing this issue — it did its job._"
+        "_Closing this issue: it did its job._"
     )
 
 

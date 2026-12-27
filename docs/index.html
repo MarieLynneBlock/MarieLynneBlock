@@ -101,7 +101,7 @@
   const RAW = `https://raw.githubusercontent.com/${OWNER}/${OWNER}/master`;
   const local = ["localhost", "127.0.0.1"].includes(location.hostname);
   const ROOT = local ? ".." : RAW; // Pages only serves docs/, so jars and state come from the repository
-  const ISSUE_BODY = "Just press **Submit new issue** — a workflow will drop this into the cauldron, "
+  const ISSUE_BODY = "Just press **Submit new issue**. A workflow will drop this into the cauldron, "
     + "redraw the banner, then close this issue. 🫧";
 
   const $ = (id) => document.getElementById(id);
