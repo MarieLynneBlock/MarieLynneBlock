@@ -21,7 +21,7 @@ Somewhere between sound engineering, software development and data science, I de
 This corner of GitHub is where I pursue my own technical curiosities, creative experiments and occasionally rather ambitious ideas.
 
 > **Most of the code here is me monkeying around 🐒**  
-experiments, courses and hobby projects. A glimpse into my exploration 🧪, rather than testament to professional work.
+> Experiments, courses and hobby projects. A glimpse into my exploration 🧪, rather than a testament to my professional work.
 
 This README is a creative computing experiment of its own.
 
