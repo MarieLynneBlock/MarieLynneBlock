@@ -1,10 +1,6 @@
 {
   "pot": [
     {
-      "ingredient": "ember",
-      "by": "MarieLynneBlock"
-    },
-    {
       "ingredient": "toadstool",
       "by": "MarieLynneBlock"
     },
@@ -27,16 +23,20 @@
     {
       "ingredient": "fern",
       "by": "MarieLynneBlock"
+    },
+    {
+      "ingredient": "ember",
+      "by": "MarieLynneBlock"
     }
   ],
-  "added": 8,
+  "added": 9,
   "brewers": [
     "MarieLynneBlock"
   ],
   "last": {
     "by": "MarieLynneBlock",
     "ingredients": [
-      "fern"
+      "ember"
     ]
   },
   "moon": 5
