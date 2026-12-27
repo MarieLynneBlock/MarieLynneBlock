@@ -229,31 +229,44 @@ def pangolin(book: Book) -> str:
 
 
 def tracks(book: Book) -> str:
-    """Paws and shoes walking each other round the moon, as on the familiaris banner."""
+    """Paws and shoes following each other round the moon, as on the familiaris banner.
+
+    They share twelve places, half a round apart, and each print fades until the other walker gets there.
+    """
     paw = (
-        '<ellipse cy="6" rx="9.5" ry="7.5"/><ellipse cx="-4" cy="-10" rx="3.7" ry="5.4"/>'
-        '<ellipse cx="4" cy="-10" rx="3.7" ry="5.4"/>'
-        '<ellipse cx="-11" cy="-4" rx="3.6" ry="5" transform="rotate(-25 -11 -4)"/>'
-        '<ellipse cx="11" cy="-4" rx="3.6" ry="5" transform="rotate(25 11 -4)"/>'
+        '<path d="M0 0C5 0 7 5 9.5 8.5C12 12.5 8.5 16 5 15C2.5 14.2 -2.5 14.2 -5 15C-8.5 16 -12 12.5 -9.5 8.5C-7 5 -5 0 0 0Z"/>'
+        '<ellipse cx="-4.7" cy="-8.5" rx="3.7" ry="5.7" transform="rotate(-6 -4.7 -8.5)"/>'
+        '<ellipse cx="4.7" cy="-8.5" rx="3.7" ry="5.7" transform="rotate(6 4.7 -8.5)"/>'
+        '<ellipse cx="-12" cy="-.5" rx="3.5" ry="5.2" transform="rotate(-24 -12 -.5)"/>'
+        '<ellipse cx="12" cy="-.5" rx="3.5" ry="5.2" transform="rotate(24 12 -.5)"/>'
     )
-    shoe = '<path d="M-7 3C-9 -5 -10 -18 -1 -20C8 -20 9 -8 6 3ZM-6 7H6C7 15 5 19 0 19C-5 19 -7 15 -6 7Z"/>'
+    shoe = (
+        '<path d="M-5 4C-6 -2 -10 -8 -8.5 -15C-7 -21 -1 -23.5 3 -21.5C9 -18.5 10 -10 7.5 -4C6.5 -1 6 1 6 4Z'
+        'M-4.8 8H6C7 14 5 19 .6 19C-4 19 -6 14 -4.8 8Z"/>'
+    )
+    places, pace = 12, .9  # seconds per step
     prints = []
-    for index in range(8):
-        angle = -67.5 + index * 45
-        radius = 53 if index % 2 else 44
-        x, y = radius * math.cos(math.radians(angle)), radius * math.sin(math.radians(angle))
-        is_paw = index < 4
-        scale = .9 if is_paw else .8
-        mirror = -scale if index % 2 == 0 else scale  # left and right foot
-        prints.append(
-            f'<g class="step" fill="{book.accent if is_paw else CREAM}" style="animation-delay:{index * .6 - 4.8:.1f}s" '
-            f'transform="translate({x:.1f} {y:.1f}) rotate({angle + 180:g}) scale({mirror:g} {scale:g})">'
-            f'{paw if is_paw else shoe}</g>'
-        )
+    for index in range(places):
+        angle = 15 + index * 30  # clockwise from the top
+        side = 1 if index % 2 else -1  # left foot on the outside, right foot on the inside
+        for drawing, colour, first, offset, scale in ((shoe, CREAM, 11, 11, 1.18), (paw, book.accent, 5, 9, 1.3)):
+            age = (first - index) % places + .4  # steps since this print was made
+            # Without animation: the newest prints are clear, older ones fainter, the next ones not there yet.
+            shown = max(.3, min(1, 1 - .7 * (age - 1.44) / 3.96)) if age < places / 2 else 0
+            radius = 93 + side * offset
+            x, y = radius * math.sin(math.radians(angle)), -radius * math.cos(math.radians(angle))
+            prints.append(
+                f'<g class="step" fill="{colour}" opacity="{shown:.2f}" style="animation-delay:-{age * pace:.2f}s" '
+                f'transform="translate({x:.1f} {y:.1f}) rotate({angle + 90}) scale({side * scale:g} {scale:g})">{drawing}</g>'
+            )
     return (
-        "<style>@keyframes step{0%,100%{opacity:.35}12%,45%{opacity:1}}.step{animation:step 4.8s linear infinite}</style>"
-        f'<g stroke="none">{"".join(prints)}'
-        f'<path d="M4.5 -15.7A16.3 16.3 0 1 0 14.6 6.7A13.5 13.5 0 0 1 4.5 -15.7Z" fill="{CREAM}"/></g>'
+        "<style>@keyframes step{0%{opacity:0}2%,12%{opacity:1}45%{opacity:.3}50%,100%{opacity:0}}"
+        f".step{{animation:step {places * pace:g}s linear infinite}}"
+        "@keyframes twinkle{50%{opacity:.35}}.twinkle{animation:twinkle 5.4s ease-in-out infinite}</style>"
+        f'<g stroke="none" transform="scale(.54)">{"".join(prints)}'
+        f'<circle r="33" fill="{CREAM}" fill-opacity=".05" stroke="{CREAM}" stroke-opacity=".3"/>'
+        f'<path d="M11.3 -31A33 33 0 1 0 29.9 13.9A25 25 0 0 1 11.3 -31Z" fill="{CREAM}"/>'
+        f'<path class="twinkle" d="M19 -20Q20.5 -9.5 29 -8Q20.5 -6.5 19 4Q17.5 -6.5 9 -8Q17.5 -9.5 19 -20Z" fill="{book.accent}"/></g>'
     )
 
 
