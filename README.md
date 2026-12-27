@@ -389,12 +389,12 @@ A collection of the languages, frameworks and instruments I work with, professio
 
 <br>
 
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-light.svg?v=d432ce667689829c"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
+
 <p align="center">
 <!-- BREW:VISITORS:START -->
 <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2FMarieLynneBlock"><img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FMarieLynneBlock&label=visitors&labelColor=%2329173F&countColor=%23A93E1D&style=flat-square" alt="visitors"></a>
 <!-- BREW:VISITORS:END -->
+<br>
+<sub>Created with 🫀 and 🧠 by Marie-Lynne Block · ©2027</sub>
 </p>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-light.svg?v=d432ce667689829c"><img src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library/moons-dark.svg?v=405c965b85c62a8b" alt="" width="100%"></picture></p>
-
-<p align="center"><sub>Created with 🫀 and 🧠 by Marie-Lynne Block · ©2027</sub></p>
