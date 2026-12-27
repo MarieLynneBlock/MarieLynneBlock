@@ -5,18 +5,6 @@
       "by": "MarieLynneBlock"
     },
     {
-      "ingredient": "ember",
-      "by": "MarieLynneBlock"
-    },
-    {
-      "ingredient": "ember",
-      "by": "MarieLynneBlock"
-    },
-    {
-      "ingredient": "toadstool",
-      "by": "MarieLynneBlock"
-    },
-    {
       "ingredient": "stardust",
       "by": "MarieLynneBlock"
     },
@@ -27,15 +15,29 @@
     {
       "ingredient": "ember",
       "by": "MarieLynneBlock"
+    },
+    {
+      "ingredient": "stardust",
+      "by": "MarieLynneBlock"
+    },
+    {
+      "ingredient": "stardust",
+      "by": "MarieLynneBlock"
+    },
+    {
+      "ingredient": "ember",
+      "by": "MarieLynneBlock"
     }
   ],
-  "added": 9,
+  "added": 12,
   "brewers": [
     "MarieLynneBlock"
   ],
   "last": {
     "by": "MarieLynneBlock",
     "ingredients": [
+      "stardust",
+      "stardust",
       "ember"
     ]
   },
