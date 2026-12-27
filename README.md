@@ -387,35 +387,6 @@ A collection of the languages, frameworks and instruments I work with, professio
   - 👩‍💻 [**Django Girls**](https://djangogirls.org) — code coach and guest speaker since 2018.
 </details>
 
-<details>
-  <summary><strong>How this page is built</strong> <sub>(click to expand)</sub></summary>
-  <br>
-
-  | piece | source | trigger |
-  |---|---|---|
-  | banner and cauldron | [`generators/brew/banner.py`](generators/brew/banner.py) · [`cauldron.py`](generators/brew/cauldron.py) | visitor issues, and nightly for the moon |
-  | social buttons | [`generators/social.py`](generators/social.py) | manually: `python generators/social.py` |
-  | commit tree | [`generators/garden/forest.py`](generators/garden/forest.py) · [`tree.py`](generators/garden/tree.py) · [`lsystem.py`](generators/garden/lsystem.py) · [`forest_floor.py`](generators/garden/forest_floor.py) | nightly history sync, and visitor issues for the colour |
-  | bookshelf and moon rule | [`generators/library/library.py`](generators/library/library.py) | manually: `python generators/library/library.py`, and visitor issues for the glow |
-  | diagram of the books | [`generators/workflow/loop.py`](generators/workflow/loop.py) | manually: `python generators/workflow/loop.py` |
-  | ingredient jars and live-page files | [`generators/brew/brew.py`](generators/brew/brew.py) · [`jars.py`](generators/brew/jars.py) | manually: `python generators/brew/brew.py` |
-  | live brew page | [`docs/index.html`](docs/index.html) | GitHub Pages, reads the brew state |
-  | STEAM emblems | [`generators/maker/steam.py`](generators/maker/steam.py) | visitor issues for the glow, and nightly |
-  | toolbox | [`generators/toolbox/toolbox.py`](generators/toolbox/toolbox.py) | on push to its config |
-  | visitors badge | [`generators/playground.py`](generators/playground.py), drawn by visitorbadge.io | visitor issues for the colour, and nightly |
-  | glue | [`generators/playground.py`](generators/playground.py) · [`.github/workflows/`](.github/workflows) | — |
-
-  Every SVG exists in a dark and a light variant, picked with `<picture>` and `prefers-color-scheme`.
-  The banner and tree generators update their image URL versions whenever their SVGs change, avoiding stale caches.
-  The purple, bone and pink, borrowed from the books, are set in [`nord.py`](generators/nord.py); the lettering (Metamorphous for titles, IM Fell English for the taglines of the books), the ringed emblem and the moon maths
-  in [`grimoire.py`](generators/grimoire.py). Books are the exception to the light and dark rule: a book is a book.
-  A new entry in `BOOKS` gets its spine when `library.py` runs. Once it has a `url`, it also gets a link and its turn on the stand.
-  When the social buttons' artwork changes, bump `EDITION` in `social.py` and the README paths to avoid stale image caches;
-  older assets remain available for existing links.
-  Fork it, change the owner in `forest.py` and `playground.py`, refresh the history, and customise
-  `toolbox.yaml`, `BOOKS` in `library.py` and the brew `state.json` for your own living README.
-</details>
-
 <br>
 
 <p align="center">
