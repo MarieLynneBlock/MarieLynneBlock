@@ -5,6 +5,7 @@ import xml.etree.ElementTree as ET
 from datetime import date
 
 from generators.library import library  # first: puts generators/ on sys.path
+from generators.social import social
 from generators.workflow import loop
 from nord import THEMES
 import grimoire
@@ -129,6 +130,19 @@ class GrimoireTests(unittest.TestCase):
                 name = book.first + book.second if book.one_word else f"{book.first} {book.second}"
                 self.assertTrue(any(drawn.startswith(name) for drawn in names), name)
         self.assertIn(loop.TITLE, readme)
+
+    def test_social_buttons_are_current_and_the_only_ones_kept(self):
+        readme = README.read_text(encoding="utf-8")
+        expected = set()
+        for key, label, width, accent in social.BUTTONS:
+            for theme in THEMES:
+                rendered = social.render(key, label, width, accent, theme)
+                ET.fromstring(rendered)
+                path = social.OUT_DIR / f"{key}-{social.EDITION}-{theme.name}.svg"
+                self.assertTrue(path.read_text(encoding="utf-8") == rendered, "stale; run social.py")
+                self.assertIn(f"assets/social/{path.name}", readme)
+                expected.add(path.name)
+        self.assertEqual({path.name for path in social.OUT_DIR.iterdir()}, expected, "old editions left behind")
 
     def test_local_files_and_chapters_linked_in_readme_exist(self):
         readme = README.read_text(encoding="utf-8")

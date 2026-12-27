@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 .DS_Store
 /scratch/
+.pytest_cache/
+/comment.md

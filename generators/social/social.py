@@ -1,13 +1,19 @@
-"""Render the README's Nord social buttons: python generators/social.py."""
+"""Render the README's Nord social buttons: python generators/social/social.py."""
 
 from __future__ import annotations
 
-from nord import (
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from nord import (  # noqa: E402
     ASSETS, DARK, NORD7, NORD8, NORD9, NORD11, NORD12, NORD13, NORD14, NORD15, Theme, cover_gradient, esc, text,
     write_pair,
 )
 
-# Bump EDITION and the README paths when the artwork changes to avoid stale caches.
+OUT_DIR = ASSETS / "social"
+# Bump EDITION and the README paths when the artwork changes to avoid stale caches, and delete the old edition.
 EDITION = "cover"
 BUTTONS = (
     ("website-v2", "website", 116, NORD15),
@@ -84,7 +90,7 @@ def render(key: str, label: str, width: int, accent: str, theme: Theme) -> str:
 def render_all() -> None:
     for key, label, width, accent in BUTTONS:
         for path in write_pair(
-            ASSETS / "social" / f"{key}-{EDITION}",
+            OUT_DIR / f"{key}-{EDITION}",
             lambda theme: render(key, label, width, accent, theme),
         ):
             print(f"wrote {path.relative_to(ASSETS.parent)}")
