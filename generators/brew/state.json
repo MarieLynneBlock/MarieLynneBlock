@@ -1,10 +1,6 @@
 {
   "pot": [
     {
-      "ingredient": "rune",
-      "by": "MarieLynneBlock"
-    },
-    {
       "ingredient": "ember",
       "by": "MarieLynneBlock"
     },
@@ -27,9 +23,13 @@
     {
       "ingredient": "ember",
       "by": "MarieLynneBlock"
+    },
+    {
+      "ingredient": "ember",
+      "by": "MarieLynneBlock"
     }
   ],
-  "added": 4,
+  "added": 5,
   "brewers": [
     "MarieLynneBlock"
   ],
