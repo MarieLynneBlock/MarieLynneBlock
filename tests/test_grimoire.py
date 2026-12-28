@@ -56,7 +56,8 @@ class GrimoireTests(unittest.TestCase):
             self.assertIn(f"{book.key}-spine-dark.svg", images)
             self.assertIn("prefers-reduced-motion", images[f"{book.key}-spine-dark.svg"])
             released = self.assertIn if book.url else self.assertNotIn
-            released(f'id="cover-{book.key}"', images["stand-dark.svg"])
+            shown = self.assertIn if book.url or book.preview else self.assertNotIn
+            shown(f'id="cover-{book.key}"', images["stand-dark.svg"])
             released(f'<a href="{book.url or "#"}"><picture><source media="(prefers-color-scheme: dark)" '
                      f'srcset="{library.IMAGES}/{book.key}-spine-dark.svg', library.shelf_html())
             self.assertEqual("Not available yet." in images[f"{book.key}-spine-dark.svg"], not book.url)
