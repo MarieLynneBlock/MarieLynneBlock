@@ -98,8 +98,8 @@ BOOKS = (
          "#031115", "#0D3B47", "#C9B4FF", "tracks",
          "a personal feedback loop for working with AI", "https://github.com/MarieLynneBlock/familiaris", one_word=True,
          thick=74, tall=0.9),
-    Book("homunculus", "Homun", "culus", ("Mostly ", "supervised", "."),
-         "#1A0A05", "#47200F", "#F79A5E", "flask",
+    Book("homunculus", "Hom", "unculus", ("Mostly ", "supervised", "."),
+         "#140706", "#3A1512", "#FF9A4D", "flask",
          "an agent loop in plain Python, no framework", one_word=True,
          thick=78, tall=0.86),
     Book("probatio-diabolica", "Probatio", "Diabolica", ("Innocent until ", "deployed", "."),
@@ -334,12 +334,24 @@ def jellyfish(book: Book) -> str:
 
 
 def flask(book: Book) -> str:
-    """A little man in a round flask."""
+    """A sprout taking root in a sealed flask, as on the homunculus banner."""
+    leaves = (
+        "M.6 18.6C-1.3 9.8 -10 3.5 -23.2 4.2C-20.1 14.2 -10 20.5 .6 18.6Z"
+        "M.3 9.8C-1.9 -.9 5 -9 19.4 -12.8C21.3 -.2 13.2 9.8 .3 9.8Z"
+    )
+    halves = (  # below the midrib
+        "M.6 18.6C-6.3 14.2 -13.8 9.2 -23.2 4.2C-20.1 14.2 -10 20.5 .6 18.6Z"
+        "M.3 9.8C4.4 1 10.7 -6.5 19.4 -12.8C21.3 -.2 13.2 9.8 .3 9.8Z"
+    )
     return (
-        '<path d="M-13 -58H13M-9 -58V-28A43 43 0 1 0 9 -28V-58"/>'
-        f'<path d="M-39 24Q-20 16 0 24T39 24" stroke="{book.accent}"/>'
-        f'<g class="swim" style="animation-duration:8s"><circle cy="-9" r="8" fill="{book.accent}" stroke="none"/>'
-        f'<path d="M0 0V19M-14 -2L0 6L14 -2M0 19L-9 35M0 19L9 35" stroke="{book.accent}" stroke-width="4" stroke-linecap="round"/></g>'
+        f'<path d="M-35 33A38 38 0 0 0 35 33Z" fill="{book.accent}" fill-opacity=".6" stroke="none"/>'
+        f'<path d="M-35 33H35" stroke="{book.accent}"/>'
+        '<path d="M0 37.4C.6 41.8 -1.3 45.5 0 50.6M0 37.4C-3.1 41.2 -7.5 41.8 -10 46.2M0 37.4C3.1 41.2 6.9 41.8 10 45.5" '
+        'stroke-linecap="round"/>'
+        f'<g class="sway" style="transform-origin:0 37px"><path d="M0 37.4C-2.5 29.2 2.5 22.3 .3 9.8{leaves}" stroke-linecap="round"/>'
+        f'<path d="{halves}" fill="{CREAM}" stroke="none"/></g>'
+        '<path d="M-11 -49V-22A42 42 0 1 0 11 -22V-49M-15 -49H15" stroke-linecap="round"/>'
+        f'<path d="M-9 -51L-11 -61H11L9 -51Z" fill="{book.accent}" stroke="none"/>'
     )
 
 
