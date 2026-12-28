@@ -79,6 +79,7 @@ class Book:
     url: str = ""       # empty until the book is available: it is on the shelf, but does not link anywhere
     one_word: bool = False  # first and second are halves of one word, set on one line
     looped: bool = False    # its ring is the agent loop: open, with an arrow where it stops
+    horned: bool = False    # its ring is the jury: twelve dots, in a ring that ends in horns
     preview: bool = False   # shows its cover on the stand before it has a url
     solo: bool = False      # stands on its own, outside the agentic workflow
     thick: int = 84         # width of the spine: 66 or more, or 100 for a title on two lines
@@ -103,11 +104,11 @@ BOOKS = (
          thick=74, tall=0.9),
     Book("homunculus", "Hom", "unculus", ("Mostly ", "supervised", "."),
          "#140706", "#3A1512", "#FF9A4D", "flask",
-         "an agent loop in plain Python, no framework", one_word=True, looped=True, preview=True,
+         "an agent loop in plain Python, no framework", "https://github.com/MarieLynneBlock/homunculus", one_word=True, looped=True,
          thick=66, tall=0.86),
     Book("probatio-diabolica", "Probatio", "Diabolica", ("Innocent until ", "deployed", "."),
-         "#1C0408", "#4F101F", "#FF8F8F", "devil",
-         "trials that tempt an agent to break its own rules",
+         "#0B080B", "#3A0C15", "#F0484C", "devil",
+         "trials that tempt an agent to break its own rules", "https://github.com/MarieLynneBlock/probatio-diabolica", horned=True,
          thick=90, tall=0.97),
     Book("grammatica-arcana", "Grammatica", "Arcana", ("Mind your ", "musts", "."),
          "#080F1A", "#1D3350", "#9CC8FF", "quill",
@@ -390,14 +391,55 @@ def loop_dial(r: float, book: Book) -> str:
     )
 
 
-def devil(book: Book) -> str:
-    """A horned mask, not entirely unfriendly."""
+def jury(book: Book, bold: float = 1) -> str:
+    """The ring of the probatio banner, 88 in radius: twelve jurors, the red passing from one to the next, and horns."""
+    dots = ""
+    for index in range(12):
+        angle = math.radians(42 + index * 276 / 11)  # clockwise from the top, clear of the horns
+        dots += (
+            f'<circle class="juror" style="animation-delay:{index * 2 - 24}s" cx="{131 * math.sin(angle):.1f}" '
+            f'cy="{-131 * math.cos(angle):.1f}" r="{4.4 * bold:g}" fill="{CREAM if index else book.accent}"/>'
+        )
+    sides = "".join(
+        f'<g transform="scale({side} 1)"><path d="M66.4 -102.3C56.4 -108.9 43 -124 44.5 -144" fill="none" stroke="{CREAM}" '
+        f'stroke-width="{1.2 * bold:g}" opacity=".45"/>'
+        f'<path d="M83 -114.2C61.7 -129.1 42 -142 53 -173C29 -147 52 -130.8 76.6 -113.6Z" fill="{book.accent}" '
+        f'stroke="{book.accent}" stroke-width="{bold - 1:g}"/></g>'
+        for side in (1, -1)
+    )
     return (
-        '<path d="M-28 -18C-52 -22 -56 -42 -46 -60C-42 -42 -30 -38 -14 -34Q0 -39 14 -34C30 -38 42 -42 46 -60C56 -42 52 -22 28 -18'
-        'C32 12 20 34 0 56C-20 34 -32 12 -28 -18Z"/>'
-        f'<g fill="{book.accent}" stroke="none"><path class="blink" d="M-22 -10L-5 -1Q-17 6 -22 -10Z"/>'
-        f'<path class="blink" d="M22 -10L5 -1Q17 6 22 -10Z"/></g>'
-        '<path d="M-13 20Q0 30 13 20" stroke-linecap="round"/>'
+        f"<style>@keyframes juror{{0%,6.5%{{fill:{book.accent}}}9.5%,97%{{fill:{CREAM}}}100%{{fill:{book.accent}}}}}"
+        ".juror{animation:juror 24s linear infinite}</style>"
+        f'<g transform="scale({88 / 140:.4f})" stroke="none">'
+        f'<path d="M76.2 -117.4A140 140 0 1 1 -76.2 -117.4" fill="none" stroke="{CREAM}" stroke-width="{2.5 * bold:g}"/>'
+        f'<path d="M66.4 -102.3A122 122 0 1 1 -66.4 -102.3" fill="none" stroke="{CREAM}" stroke-width="{1.2 * bold:g}" opacity=".45"/>'
+        f"{dots}{sides}</g>"
+    )
+
+
+def devil(book: Book) -> str:
+    """The scales of the probatio banner: the charge against the proof nobody can give, so one pan is always empty."""
+    def pan(x: float, load: str) -> str:
+        return (
+            f'<g transform="translate({x:g} 0)"><g class="level" transform="rotate(6)">'
+            '<path d="M0 4.8L-22 51.3M0 4.8L22 51.3M0 4.8V51.3" stroke-width="1" opacity=".6"/>'
+            f'<path d="M-24.5 51.3C-18 62 18 62 24.5 51.3Z" fill="{CREAM}" fill-opacity=".12"/>{load}'
+            f'<circle cy="2.4" r="2.4" fill="{book.dark}"/></g></g>'
+        )
+
+    charge = f'<circle class="breathe" cy="43.6" r="7.5" fill="{book.accent}" stroke="none"/>'
+    # Both turn about their own origin: the beam on the pillar, the pans on the ends of the beam.
+    return (
+        "<style>@keyframes tilt{0%,12%,100%{transform:rotate(-6deg)}50%,62%{transform:rotate(4deg)}}"
+        "@keyframes level{0%,12%,100%{transform:rotate(6deg)}50%,62%{transform:rotate(-4deg)}}"
+        ".tilt{animation:tilt 12s ease-in-out infinite}.level{animation:level 12s ease-in-out infinite}</style>"
+        f'<path d="M-.9 -29.9L-1.8 54.9H1.8L.9 -29.9ZM0 2.4L-3 7.1L0 11.9L3 7.1Z" fill="{CREAM}" stroke="none"/>'
+        '<path d="M-6 54.9H6M-12 59.1H12M-19 63.3H19" stroke-linecap="round"/>'
+        f'<path d="M0 -51.4L2.7 -42.4L0 -33.5L-2.7 -42.4Z" fill="{book.accent}" stroke="none"/>'
+        '<g transform="translate(0 -29.9)"><g class="tilt" transform="rotate(-6)">'
+        '<path d="M-44.2 -.6C-29.9 -.6 -16.7 -4.8 0 -4.8S29.9 -.6 44.2 -.6V.6C29.9 .6 16.7 4.2 0 4.2S-29.9 .6 -44.2 .6Z" '
+        f'fill="{CREAM}" stroke="none"/>{pan(-44.2, charge)}{pan(44.2, "")}</g>'
+        f'<circle r="2.7" fill="{book.accent}" stroke="none"/></g>'
     )
 
 
@@ -621,6 +663,7 @@ def cover(book: Book) -> str:
             (SPINE + 14, HEIGHT - 24, 1, -1), (WIDTH - 20, HEIGHT - 24, -1, -1),
         )
     )
+    dial = loop_dial(88, book) if book.looped else jury(book) if book.horned else grimoire.ring(88, CREAM, book.accent)
     return (
         f'<defs><radialGradient id="cover-{book.key}" cx=".5" cy=".36" r=".75"><stop stop-color="{book.light}"/>'
         f'<stop offset="1" stop-color="{book.dark}"/></radialGradient></defs>'
@@ -631,7 +674,7 @@ def cover(book: Book) -> str:
         f'<path d="M7 0H{SPINE}V{HEIGHT - 8}H7A7 7 0 0 1 0 {HEIGHT - 15}V7A7 7 0 0 1 7 0Z" fill="{book.dark}"/>'
         + bands(book, SPINE, (44, HEIGHT - 8 - 44 - BAND)) +
         f'<g fill="none" stroke="{book.accent}" stroke-width="1.3" opacity=".85">{corners}</g>'
-        f'<g transform="translate({CENTRE:g} 138)">{loop_dial(88, book) if book.looped else grimoire.ring(88, CREAM, book.accent)}'
+        f'<g transform="translate({CENTRE:g} 138)">{dial}'
         f'<g fill="none" stroke="{CREAM}" stroke-width="1.6" stroke-linejoin="round">{EMBLEMS[book.emblem](book)}</g></g>'
         + lettering(book) + tagline(book, CENTRE, 366, 18)
     )
@@ -672,6 +715,8 @@ def spine(book: Book) -> str:
     emblem = EMBLEMS[book.emblem](book)
     if book.looped:
         emblem = f'{loop(58, book, .9)}<g transform="scale(.75)" stroke-width="3">{emblem}</g>'
+    elif book.horned:
+        emblem = f'<g transform="scale(.64)" stroke-width="3.4">{jury(book, 1.9)}{emblem}</g>'
     return (
         f'<defs><linearGradient id="spine-{book.key}"><stop stop-color="{book.dark}"/><stop offset=".4" stop-color="{book.light}"/>'
         f'<stop offset="1" stop-color="{book.dark}"/></linearGradient></defs>'
