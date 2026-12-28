@@ -1,6 +1,6 @@
 {
   "login": "MarieLynneBlock",
-  "through": "2026-12-27",
+  "through": "2026-12-28",
   "source": "GitHub public commit contributions",
   "years": [
     {
@@ -344,11 +344,11 @@
       "year": 2027,
       "seasons": {
         "winter": {
-          "commits": 182,
+          "commits": 228,
           "repositories": {
-            "MarieLynneBlock/MarieLynneBlock": 165,
+            "MarieLynneBlock/MarieLynneBlock": 197,
             "MarieLynneBlock/bestiarium-artificis": 8,
-            "MarieLynneBlock/familiaris": 9
+            "MarieLynneBlock/familiaris": 23
           }
         },
         "spring": {
@@ -391,17 +391,17 @@
       "year": 2026,
       "repositories": {
         "ByteBuddies-HQ/SDLC-Atelier": 7,
-        "MarieLynneBlock/MarieLynneBlock": 28,
+        "MarieLynneBlock/MarieLynneBlock": 35,
         "MarieLynneBlock/TheMunchkinAlgorithm_website": 8,
         "MarieLynneBlock/arcanum-artifex": 17,
         "MarieLynneBlock/bestiarium-artificis": 3,
         "MarieLynneBlock/claude-lab": 3,
-        "MarieLynneBlock/familiaris": 2
+        "MarieLynneBlock/familiaris": 6
       }
     }
   ],
   "sky": {
     "stars": 163,
-    "week": 245
+    "week": 312
   }
 }
