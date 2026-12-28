@@ -82,6 +82,8 @@ class Book:
     looped: bool = False    # its ring is the agent loop: open, with an arrow where it stops
     horned: bool = False    # its ring is the jury: twelve dots, in a ring that ends in horns
     locked: bool = False    # its ring opens only at the keyhole, and only its cover has one
+    beaded: bool = False    # its ring is a string of prayer beads: open at the bottom, where the tassel hangs
+    warded: bool = False    # its ring is the circle that keeps a demon in: closed, with a star at each quarter
     preview: bool = False   # shows its cover on the stand before it has a url
     solo: bool = False      # stands on its own, outside the agentic workflow
     thick: int = 84         # width of the spine: 66 or more, or 100 for a title on two lines
@@ -125,8 +127,8 @@ BOOKS = (
          "research into what an agent should keep, forget and never believe",
          thick=88, tall=0.95),
     Book("malleus-daemonum", "Malleus", "Daemonum", ("Knock ", "first", "."),
-         "#0D0E10", "#34373D", "#FFA366", "hammer",
-         "checks agent files for trouble before anyone runs them",
+         "#091107", "#22331C", "#EC7434", "hammer",
+         "checks agent files for trouble before anyone runs them", "https://github.com/MarieLynneBlock/malleus-daemonum", warded=True,
          thick=100, tall=0.97),
     Book("speculum-agentium", "Speculum", "Agentium", ("It saw ", "everything", "."),
          "#05171A", "#134A50", "#A5F0EA", "mirror",
@@ -136,9 +138,9 @@ BOOKS = (
          "#180F03", "#4A330D", "#F7CB6B", "scales",
          "what a flow costs, what it delivers, and which steps earn their tokens",
          thick=88, tall=1.02),
-    Book("liber-paenitentialis", "Liber", "Paenitentialis", ("Forgiven, not ", "forgotten", "."),
-         "#14052A", "#3B1868", "#E3B5FF", "rosary",
-         "failures confessed, diagnosed, fixed and retested",
+    Book("liber-paenitentialis", "Liber", "Paenitentialis", ("", "Forgiven", ", not forgotten."),
+         "#12040E", "#3B1130", "#8DB6F5", "tear",
+         "failures confessed, diagnosed, fixed and retested", "https://github.com/MarieLynneBlock/liber-paenitentialis", beaded=True,
          thick=98, tall=0.94),
     Book("conventus", "Conven", "tus", ("This could have been one ", "agent", "."),
          "#04160F", "#114632", "#8BE8B9", "assembly",
@@ -517,10 +519,80 @@ def forget_me_not(book: Book) -> str:
     )
 
 
-def hammer(book: Book) -> str:
+def hammer(book: Book, name: str = "hammer", period: float = 12, start: float = .7, stop: float = 11.3,
+           delay: float = 0) -> str:
+    """The hammer of the malleus banner: three knocks, and the sigil of the agent below it shows its horns.
+
+    It knocks between start and stop, in seconds of each period. The name keeps two timings apart in one image.
+    """
+    def at(moment: float) -> str:  # a share of the way from start to stop
+        return f"{100 * (start + (stop - start) * moment) / period:.4g}%"
+
+    knocks = (.05, .2, .35)
+    lifts = "".join(
+        f"{at(knock - .015)}{{transform:translateY(-16px);animation-timing-function:ease-in}}"
+        f"{at(knock)}{{transform:none;animation-timing-function:ease-out}}"
+        for knock in knocks
+    )
+    css = (
+        f"@keyframes {name}{{0%,{at(0)}{{transform:translateY(-12px)}}{lifts}{at(.48)},100%{{transform:translateY(-12px)}}}}"
+        f"@keyframes {name}-glow{{0%,{at(.04)}{{opacity:0}}"
+        + "".join(f"{at(knock)}{{opacity:1}}{at(knock + .12)}{{opacity:.4}}" for knock in knocks)
+        + f"{at(.9)}{{opacity:.6}}{at(1)},100%{{opacity:0}}}}"
+        f".{name}{{animation:{name} {period:g}s linear {delay:g}s infinite}}"
+        f".{name}-glow{{animation:{name}-glow {period:g}s linear {delay:g}s infinite}}"
+    )
+    strokes = (  # what each knock brings out: the loop of an agent, the mind inside it, the horns
+        ("M20 21A29 29 0 1 1 -20 21", "M-30 21L-19 20L-18 31"),
+        ("M0 27L15 53H-15Z", "M0 42V45", "M0 71V83", "M-9 78H9"),
+        ("M0 27V12", "M-18 2C-16 16 16 16 18 2"),
+    )
+    sigil = ""
+    for index, (knock, paths) in enumerate(zip(knocks, strokes), 1):
+        css += (
+            f"@keyframes {name}-{index}{{0%,{at(knock)}{{stroke-dashoffset:1.1;opacity:0}}{at(knock + .002)}{{stroke-dashoffset:1;opacity:1}}"
+            f"{at(knock + .12)},{at(.9)}{{stroke-dashoffset:0;opacity:1}}{at(1)},100%{{stroke-dashoffset:0;opacity:0}}}}"
+            f".{name}-{index}{{stroke-dasharray:1 1.2;animation:{name}-{index} {period:g}s linear {delay:g}s infinite}}"
+        )
+        sigil += "".join(f'<path class="{name}-{index}" pathLength="1" d="{path}"/>' for path in paths)
+    wrap = "".join(f"M-5.5 {y}L5.5 {y + 8}M5.5 {y}L-5.5 {y + 8}" for y in range(-42, -11, 10))
+    knot = "".join(
+        f'<path transform="rotate({turn} 0 20.5)" d="M0 9.5C-10 15 -10 26 0 31.5C10 26 10 15 0 9.5Z"/>' for turn in (0, 60, 120)
+    )
     return (
-        '<g transform="rotate(35)"><path d="M-32 -48H26L38 -36V-16H-32Z"/><path d="M-22 -48V-16M-5 -16V58H7V-16"/></g>'
-        f'<path class="pulse" d="M-50 14L-40 8M-48 34L-38 24M-32 46L-28 34" stroke="{book.accent}" stroke-width="4" stroke-linecap="round"/>'
+        f"<style>{css}</style>"
+        f'<defs><radialGradient id="{name}-ember"><stop stop-color="{book.accent}" stop-opacity=".6"/>'
+        f'<stop offset="1" stop-color="{book.accent}" stop-opacity="0"/></radialGradient></defs>'
+        f'<g transform="scale({1.1 * 88 / 140:.4f}) translate(0 -1)">'
+        f'<path d="M-57 -80A17 17 0 1 0 -57 -48A20 20 0 0 1 -57 -80ZM57 -80A17 17 0 1 1 57 -48A20 20 0 0 0 57 -80Z" '
+        f'fill="{CREAM}" stroke="none" opacity=".8"/>'
+        f'<circle class="{name}-glow" cy="40" r="72" fill="url(#{name}-ember)" stroke="none" opacity=".6"/>'
+        f'<g transform="translate(0 24)" stroke="{book.accent}" stroke-width="2.7" stroke-linecap="round">{sigil}</g>'
+        f'<g transform="translate(0 -42)"><g class="{name}"><g transform="translate(0 12)">'
+        f'<path d="M-5.5 -46H5.5V0H-5.5Z" fill="{book.dark}" stroke-width="2"/><path d="{wrap}" stroke-width="1.1" opacity=".75"/>'
+        f'<path d="M-10 -46H10" stroke-width="3" stroke-linecap="round"/><circle cy="-54" r="6.5" fill="{book.dark}" stroke-width="2"/>'
+        f'<circle cy="-54" r="2.4" fill="{book.accent}" stroke="none"/>'
+        f'<path d="M-10 0H10L17 9L46 5Q52 20 46 35L16 38L0 52L-16 38L-46 35Q-52 20 -46 5L-17 9Z" fill="{book.dark}" stroke-width="2.6"/>'
+        '<path d="M-17 23C-22 15 -34 14 -34 21C-34 27 -26 27 -26 22M17 23C22 15 34 14 34 21C34 27 26 27 26 22" '
+        'stroke-width="1.5" stroke-linecap="round"/>'
+        f'<g stroke="{book.accent}" stroke-width="1.7">{knot}</g></g></g></g></g>'
+    )
+
+
+def ward(book: Book) -> str:
+    """The ring of the malleus banner, 88 in radius: closed, with a star at each quarter."""
+    ticks = "".join(
+        f"M{131 * math.sin(a):.1f} {-131 * math.cos(a):.1f}L{135 * math.sin(a):.1f} {-135 * math.cos(a):.1f}"
+        for a in (math.radians(angle) for angle in range(0, 360, 10)) if abs(math.sin(2 * a)) > .01
+    )
+    stars = "".join(
+        f'<path transform="rotate({turn}) translate(0 -138)" d="M0 -13Q0 0 13 0Q0 0 0 13Q0 0 -13 0Q0 0 0 -13Z"/>'
+        for turn in range(0, 360, 90)
+    )
+    return (
+        f'<g transform="scale({88 / 140:.4f})" fill="none" stroke="{CREAM}"><circle r="138" stroke-width="2.5" opacity=".9"/>'
+        f'<circle r="127" stroke-width="1.2" opacity=".45"/><path d="{ticks}" stroke-width="1.2" opacity=".5"/>'
+        f'<g fill="{book.accent}" stroke="{book.light}" stroke-width="1.5">{stars}</g></g>'
     )
 
 
@@ -543,15 +615,68 @@ def scales(book: Book) -> str:
     )
 
 
+def tear(book: Book, name: str = "tear", period: float = 16, start: float = .6, stop: float = 15.4,
+         delay: float = 0) -> str:
+    """The tear of the liber banner: it fills, falls into rings on the water, and drains, but never quite.
+
+    It fills and drains between start and stop, in seconds of each period. The name keeps two timings apart in one image.
+    """
+    def at(moment: float) -> str:  # a share of the way from start to stop
+        return f"{100 * (start + (stop - start) * moment) / period:.4g}%"
+
+    drop = "M0 -78C12 -44 36 -24 36 6A36 36 0 0 1 -36 6C-36 -24 -12 -44 0 -78Z"
+    wave = "M-72 0" + "q9 -3.2 18 0q9 3.2 18 0" * 4
+    css = (
+        f"@keyframes {name}{{0%,{at(0)},{at(1)},100%{{transform:translateY(30px)}}{at(.4)},{at(.6)}{{transform:translateY(-14px)}}}}"
+        f"@keyframes {name}-slosh{{to{{transform:translateX(36px)}}}}"
+        f".{name}{{animation:{name} {period:g}s ease-in-out {delay:g}s infinite}}.{name}-slosh{{animation:{name}-slosh 4s linear infinite}}"
+    )
+    ripples = ""
+    for index, (rx, ry, width, shown) in enumerate(((26, 5, 2.4, .8), (48, 10, 1.8, .5), (70, 15, 1.5, .3))):
+        begin = .4 + index * .06
+        css += (
+            f"@keyframes {name}-{index}{{0%,{at(begin)},{at(begin + .24)},100%{{transform:none;opacity:{shown}}}"
+            f"{at(begin + .06)}{{transform:scale(1.07);opacity:1}}}}"
+            f".{name}-{index}{{animation:{name}-{index} {period:g}s ease-in-out {delay:g}s infinite}}"
+        )
+        ripples += f'<ellipse class="{name}-{index}" rx="{rx}" ry="{ry}" stroke-width="{width}" opacity="{shown}"/>'
+    return (
+        f'<style>{css}</style><defs><clipPath id="{name}-drop"><path d="{drop}"/></clipPath>'
+        f'<radialGradient id="{name}-glow"><stop stop-color="{book.accent}" stop-opacity=".25"/>'
+        f'<stop offset="1" stop-color="{book.accent}" stop-opacity="0"/></radialGradient></defs>'
+        f'<g transform="scale({88 / 140:.4f})"><circle r="86" fill="url(#{name}-glow)" stroke="none"/>'
+        f'<path d="M-74 -50H74L0 78Z" stroke-width="1.8" opacity=".55"/><g transform="translate(0 62)">{ripples}</g>'
+        f'<path d="M-74 -50h.01M74 -50h.01" stroke-width="6" stroke-linecap="round"/>'
+        f'<path d="{drop}" fill="{book.light}" stroke="none"/>'
+        f'<g clip-path="url(#{name}-drop)"><g class="{name}"><g class="{name}-slosh" stroke="{book.accent}" stroke-width="2">'
+        f'<path d="{wave}V90H-72Z" fill="{book.accent}" fill-opacity=".6" stroke="none"/><path d="{wave}"/></g>'
+        f'<g fill="{book.accent}" stroke="none"><circle cx="-10" cy="16" r="2.8"/><circle cx="10" cy="24" r="3.5"/></g></g></g>'
+        f'<path d="{drop}" stroke-width="3"/><path d="M-25 -10A44 44 0 0 1 -13 -32" stroke-width="3" stroke-linecap="round" opacity=".6"/></g>'
+    )
+
+
 def rosary(book: Book) -> str:
-    """Beads in a loop: confess, repair, try again."""
-    beads = "".join(
-        f'<circle cx="{36 * math.sin(a):.1f}" cy="{-20 - 36 * math.cos(a):.1f}" r="5" fill="{book.accent if index % 4 == 0 else CREAM}" stroke="none"/>'
-        for index, a in ((index, index * math.tau / 16) for index in range(16))
+    """The ring of the liber banner, 88 in radius: five tens of beads with a large one to count each, and a tassel."""
+    def at(radius: float, angle: float) -> str:  # degrees clockwise from the bottom
+        return f"{-radius * math.sin(math.radians(angle)):.1f} {radius * math.cos(math.radians(angle)):.1f}"
+
+    small = "".join(
+        f"M{at(108, ten * 72 + 11 + index * 50 / 9)}h.01" for ten in range(5) for index in range(10)
+    )
+    large = "".join(f"M{at(108, ten * 72)}h.01" for ten in range(5))
+    drops = "".join(
+        f'<path transform="rotate({turn})" d="M0 -149C2.5 -142 8 -138 8 -131A8 8 0 0 1 -8 -131C-8 -138 -2.5 -142 0 -149Z"/>'
+        for turn in (0, 90, 270)
     )
     return (
-        f'<circle cy="-20" r="36" stroke-width="1.4"/>{beads}<path d="M0 24h.01M0 33h.01" stroke-width="7" stroke-linecap="round"/>'
-        f'<path d="M0 40V64M-8 48H8" stroke="{book.accent}" stroke-width="4"/>'
+        f'<g transform="scale({88 / 140:.4f})" fill="none" stroke="{CREAM}" stroke-linecap="round">'
+        f'<path d="M{at(134, 11)}A134 134 0 1 1 {at(134, -11)}" stroke-width="2.5" opacity=".9"/>'
+        f'<path d="M{at(126, 11)}A126 126 0 1 1 {at(126, -11)}" stroke-width="1.2" opacity=".35"/>'
+        f'<circle r="108" stroke-width="1.2" opacity=".35"/><path d="{small}" stroke-width="6" opacity=".85"/>'
+        f'<path d="{large}" stroke="{book.accent}" stroke-width="11"/>'
+        f'<g fill="{book.accent}" stroke="{book.light}" stroke-width="2.5">{drops}</g>'
+        '<g class="sway" style="transform-origin:0 108px"><path d="M0 113V124M-3 133L-9 157M-1 133L-2.7 159M1 133L2.7 159M3 133L9 157" '
+        f'stroke-width="1.8"/><path d="M-4.5 124H4.5L3 132H-3Z" fill="{book.accent}" stroke="none"/></g></g>'
     )
 
 
@@ -597,7 +722,7 @@ def runes(book: Book) -> str:
 
 EMBLEMS = {f.__name__: f for f in (
     eye, pangolin, tracks, spectrum, plant, jellyfish, flask, devil, quill, key, forget_me_not, hammer, mirror, scales,
-    rosary, assembly, neumes, pressed, runes,
+    tear, assembly, neumes, pressed, runes,
 )}
 
 
@@ -623,7 +748,7 @@ MOTIFS = {
     "hammer": (24, lambda h: (f"M{-h:.2f} 3H{-h / 2:.2f}V-3H{h / 2:.2f}V3H{h:.2f}", "")),
     "mirror": (24, lambda h: ("M7 0A7 3.5 0 1 0 -7 0A7 3.5 0 1 0 7 0", "")),
     "scales": (22, lambda h: ("M-5 -3H5L0 3.5Z", "")),
-    "rosary": (18, lambda h: (f"M{-h:.2f} 0H{h:.2f}", "M3 0A3 3 0 1 0 -3 0A3 3 0 1 0 3 0Z")),
+    "tear": (18, lambda h: (f"M{-h:.2f} 0H{h:.2f}", "M3 0A3 3 0 1 0 -3 0A3 3 0 1 0 3 0Z")),
     "assembly": (18, lambda h: ("M-4 4V0Q-4 -4 0 -4Q4 -4 4 0V4", "")),
     "neumes": (24, lambda h: (f"M{-h:.2f} 0H{h:.2f}", "M-2.5 -5h5v5h-5Z")),
     "pressed": (24, lambda h: ("", "M-7 0Q0 -6 7 0Q0 6 -7 0Z")),
@@ -712,10 +837,12 @@ def cover(book: Book) -> str:
     )
     dial = (
         loop_dial(88, book) if book.looped else jury(book) if book.horned else door(book) if book.locked
-        else grimoire.ring(88, CREAM, book.accent)
+        else rosary(book) if book.beaded else ward(book) if book.warded else grimoire.ring(88, CREAM, book.accent)
     )
-    # On the stand the key has to finish while the cover faces us, so it keeps time with the turning books.
-    emblem = key(book, "cover-key", TURN, 1.4, 5.2, -LEAD) if book.locked else EMBLEMS[book.emblem](book)
+    # On the stand these have to finish while the cover faces us, so they keep time with the turning books.
+    emblem = EMBLEMS[book.emblem](book)
+    if book.emblem in ("key", "hammer", "tear"):
+        emblem = EMBLEMS[book.emblem](book, f"cover-{book.emblem}", TURN, 1.4, 5.2, -LEAD)
     return (
         f'<defs><radialGradient id="cover-{book.key}" cx=".5" cy=".36" r=".75"><stop stop-color="{book.light}"/>'
         f'<stop offset="1" stop-color="{book.dark}"/></radialGradient></defs>'
@@ -771,6 +898,10 @@ def spine(book: Book) -> str:
         emblem = f'<g transform="scale(.64)" stroke-width="3.4">{jury(book, 1.9)}{emblem}</g>'
     elif book.locked:
         emblem = f'<g transform="translate(0 -10) scale(.72)">{emblem}</g>'
+    elif book.beaded:
+        emblem = f'<g transform="translate(0 -1) scale(1.22)">{emblem}</g>'
+    elif book.warded:
+        emblem = f'<g transform="translate(0 -1) scale(.84)">{emblem}</g>'
     return (
         f'<defs><linearGradient id="spine-{book.key}"><stop stop-color="{book.dark}"/><stop offset=".4" stop-color="{book.light}"/>'
         f'<stop offset="1" stop-color="{book.dark}"/></linearGradient></defs>'
