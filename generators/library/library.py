@@ -78,8 +78,9 @@ class Book:
     about: str          # what the book holds, for the alt text
     url: str = ""       # empty until the book is available: it is on the shelf, but does not link anywhere
     one_word: bool = False  # first and second are halves of one word, set on one line
+    looped: bool = False    # its ring is the agent loop: open, with an arrow where it stops
     solo: bool = False      # stands on its own, outside the agentic workflow
-    thick: int = 84         # width of the spine: 74 or more, or 100 for a title on two lines
+    thick: int = 84         # width of the spine: 66 or more, or 100 for a title on two lines
     tall: float = .95       # height in the study: at most 1.04, or the book hits the board above it
 
 
@@ -100,8 +101,8 @@ BOOKS = (
          thick=74, tall=0.9),
     Book("homunculus", "Hom", "unculus", ("Mostly ", "supervised", "."),
          "#140706", "#3A1512", "#FF9A4D", "flask",
-         "an agent loop in plain Python, no framework", one_word=True,
-         thick=78, tall=0.86),
+         "an agent loop in plain Python, no framework", one_word=True, looped=True,
+         thick=66, tall=0.86),
     Book("probatio-diabolica", "Probatio", "Diabolica", ("Innocent until ", "deployed", "."),
          "#1C0408", "#4F101F", "#FF8F8F", "devil",
          "trials that tempt an agent to break its own rules",
@@ -355,6 +356,38 @@ def flask(book: Book) -> str:
     )
 
 
+def loop(r: float, book: Book, arrow: float) -> str:
+    """An open ring, as on the homunculus banner: an ember runs round it and stops at the arrow, before the gap."""
+    start, stop = 54, 36  # degrees clockwise from the top
+
+    def at(radius: float, angle: float) -> str:
+        return f"{radius * math.sin(math.radians(angle)):.1f} {-radius * math.cos(math.radians(angle)):.1f}"
+
+    x, y = at(r, start).split()
+    return (
+        "<style>@keyframes lap{0%{opacity:0;transform:rotate(0)}3%{opacity:1}80%,94%{opacity:1;transform:rotate(342deg)}"
+        "100%{opacity:0;transform:rotate(342deg)}}.lap{animation:lap 9s linear infinite}</style>"
+        f'<path d="M{at(r, start)}A{r:g} {r:g} 0 1 1 {at(r, stop)}" fill="none" stroke="{CREAM}"/>'
+        f'<path transform="rotate({stop}) translate(0 {-r:g}) scale({arrow:g})" d="M12 0L-5 -9L-1 0L-5 9Z" fill="{book.accent}" stroke="none"/>'
+        f'<circle class="lap" cx="{x}" cy="{y}" r="{5 * arrow:g}" fill="{book.accent}" stroke="none" opacity="0"/>'
+    )
+
+
+def loop_dial(r: float, book: Book) -> str:
+    """The open ring for a cover, with the ticks and marks of the family ring."""
+    def tick(angle: int, inner: float) -> str:
+        sin, cos = math.sin(math.radians(angle)), math.cos(math.radians(angle))
+        return f"M{r * sin:.1f} {-r * cos:.1f}L{inner * r * sin:.1f} {-inner * r * cos:.1f}"
+
+    ticks = "".join(tick(angle, .92) for angle in range(0, 360, 15) if angle % 90 and angle != 45)
+    marks = "".join(tick(angle, .87) for angle in range(0, 360, 90))
+    return (
+        f'<g fill="none" stroke="{CREAM}" stroke-width="1.6"><path d="{ticks}" stroke-width="1" opacity=".7"/>'
+        f'<circle class="dash" r="{r * .8:.1f}" stroke-width=".9" stroke-dasharray="3 4" opacity=".6"/>'
+        f'<path d="{marks}" stroke="{book.accent}" stroke-width="2"/>{loop(r, book, .75)}</g>'
+    )
+
+
 def devil(book: Book) -> str:
     """A horned mask, not entirely unfriendly."""
     return (
@@ -596,7 +629,7 @@ def cover(book: Book) -> str:
         f'<path d="M7 0H{SPINE}V{HEIGHT - 8}H7A7 7 0 0 1 0 {HEIGHT - 15}V7A7 7 0 0 1 7 0Z" fill="{book.dark}"/>'
         + bands(book, SPINE, (44, HEIGHT - 8 - 44 - BAND)) +
         f'<g fill="none" stroke="{book.accent}" stroke-width="1.3" opacity=".85">{corners}</g>'
-        f'<g transform="translate({CENTRE:g} 138)">{grimoire.ring(88, CREAM, book.accent)}'
+        f'<g transform="translate({CENTRE:g} 138)">{loop_dial(88, book) if book.looped else grimoire.ring(88, CREAM, book.accent)}'
         f'<g fill="none" stroke="{CREAM}" stroke-width="1.6" stroke-linejoin="round">{EMBLEMS[book.emblem](book)}</g></g>'
         + lettering(book) + tagline(book, CENTRE, 366, 18)
     )
@@ -634,14 +667,17 @@ def spine(book: Book) -> str:
             + grimoire.heading(middle, 12, book.second, book.accent, size, anchor="middle")
             + tagline(book, middle, 37, 18.5)
         )
+    emblem = EMBLEMS[book.emblem](book)
+    if book.looped:
+        emblem = f'{loop(58, book, .9)}<g transform="scale(.75)" stroke-width="3">{emblem}</g>'
     return (
         f'<defs><linearGradient id="spine-{book.key}"><stop stop-color="{book.dark}"/><stop offset=".4" stop-color="{book.light}"/>'
         f'<stop offset="1" stop-color="{book.dark}"/></linearGradient></defs>'
         f'<rect width="{width}" height="{SPINE_HEIGHT}" rx="5" fill="url(#spine-{book.key})"/>'
         + bands(book, width, (9, 100, SPINE_HEIGHT - 9 - BAND)) +
         f'<g transform="translate({width / 2:g} 66) scale(.5)" fill="none" stroke="{CREAM}" stroke-width="2.6" '
-        f'stroke-linejoin="round">{EMBLEMS[book.emblem](book)}</g>'
-        f'<g transform="translate({width / 2:g} 0) rotate(90)">{lines}</g>'
+        f'stroke-linejoin="round">{emblem}</g>'
+        f'<g transform="translate({width / 2 + max(0, 74 - width) / 2:g} 0) rotate(90)">{lines}</g>'  # centred when narrow
     )
 
 
