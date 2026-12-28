@@ -79,6 +79,7 @@ class Book:
     url: str = ""       # empty until the book is available: it is on the shelf, but does not link anywhere
     one_word: bool = False  # first and second are halves of one word, set on one line
     looped: bool = False    # its ring is the agent loop: open, with an arrow where it stops
+    preview: bool = False   # shows its cover on the stand before it has a url
     solo: bool = False      # stands on its own, outside the agentic workflow
     thick: int = 84         # width of the spine: 66 or more, or 100 for a title on two lines
     tall: float = .95       # height in the study: at most 1.04, or the book hits the board above it
@@ -86,6 +87,7 @@ class Book:
 
 # The books of the agentic workflow first, then the ones that stand on their own.
 # To release a book, give it its url: the spine becomes a link and the book takes its turn on the stand.
+# With preview it takes its turn before that, without a link.
 BOOKS = (
     Book("arcanum-artifex", "Arcanum", "Artifex", ("Occasionally ", "heretical", "."),
          "#0F0719", "#29173F", "#6FC07C", "eye",
@@ -101,7 +103,7 @@ BOOKS = (
          thick=74, tall=0.9),
     Book("homunculus", "Hom", "unculus", ("Mostly ", "supervised", "."),
          "#140706", "#3A1512", "#FF9A4D", "flask",
-         "an agent loop in plain Python, no framework", one_word=True, looped=True,
+         "an agent loop in plain Python, no framework", one_word=True, looped=True, preview=True,
          thick=66, tall=0.86),
     Book("probatio-diabolica", "Probatio", "Diabolica", ("Innocent until ", "deployed", "."),
          "#1C0408", "#4F101F", "#FF8F8F", "devil",
@@ -931,7 +933,7 @@ def render_slice(piece: Slice, rows: int, theme: Theme, books: tuple[Book, ...],
         css, name = BOOK_CSS, label(piece.book)
         body += f'<g transform="translate({left:.2f} {base - SPINE_HEIGHT * scale:.2f}) scale({scale:.4f})">{spine(piece.book)}</g>'
     elif piece.name == "stand":
-        moves, drawing = turning_books(tuple(book for book in books if book.url))
+        moves, drawing = turning_books(tuple(book for book in books if book.url or book.preview))
         css, name = BOOK_CSS + moves, "The books on this shelf, turning round one by one to show their covers"
         body += (
             grimoire.heading(MARGIN, 42, "The Witch ", theme.text, 24, second="Library", second_fill=glow)
