@@ -63,6 +63,7 @@ NOOK = 132          # what the window, the cat and the candle need at the end of
 # shift inside the rounded box, which leaves steps in the board.
 FILL = ' preserveAspectRatio="none"'
 TURN = 6.4          # seconds each book spends on the stand
+LEAD = 1.7          # seconds into its turn at which the first book starts, with its cover already facing us
 
 
 @dataclass(frozen=True)
@@ -80,6 +81,7 @@ class Book:
     one_word: bool = False  # first and second are halves of one word, set on one line
     looped: bool = False    # its ring is the agent loop: open, with an arrow where it stops
     horned: bool = False    # its ring is the jury: twelve dots, in a ring that ends in horns
+    locked: bool = False    # its ring opens only at the keyhole, and only its cover has one
     preview: bool = False   # shows its cover on the stand before it has a url
     solo: bool = False      # stands on its own, outside the agentic workflow
     thick: int = 84         # width of the spine: 66 or more, or 100 for a title on two lines
@@ -115,8 +117,8 @@ BOOKS = (
          "research into whether a must not holds, and whether the language matters",
          thick=84, tall=1.02),
     Book("clavis-sigillata", "Clavis", "Sigillata", ("One spirit, one ", "door", "."),
-         "#1A0617", "#481640", "#F7B65C", "key",
-         "sealed handovers between agents, across projects and repos",
+         "#060919", "#1B2856", "#FF7D9B", "key",
+         "sealed handovers between agents, across projects and repos", "https://github.com/MarieLynneBlock/clavis-sigillata", locked=True,
          thick=74, tall=0.91),
     Book("ars-memoriae", "Ars", "Memoriae", ("Forgets on ", "purpose", "."),
          "#100E20", "#35315C", "#A9BBFF", "forget_me_not",
@@ -453,10 +455,55 @@ def quill(book: Book) -> str:
     )
 
 
-def key(book: Book) -> str:
+def key(book: Book, name: str = "key", period: float = 10, start: float = .8, stop: float = 9.2,
+        delay: float = 0) -> str:
+    """The key of the clavis banner: it enters the keyhole, turns, lights it up and leaves again.
+
+    It moves between start and stop, in seconds of each period. The name keeps two timings apart in one image.
+    """
+    def at(*moments: float) -> str:  # each a share of the way from start to stop
+        return ",".join(f"{100 * (start + (stop - start) * moment) / period:.4g}%" for moment in moments)
+
+    def petals(shape: str, turn: int, width: float) -> str:
+        return "".join(
+            f'<path transform="rotate({turn + index * 72})" d="{shape}" stroke="{book.light}" stroke-width="{width:g}"/>'
+            for index in range(5)
+        )
+
+    rose = (
+        f'<g transform="translate(0 -69) scale(.9)" fill="{book.accent}">'
+        f'<circle r="42" fill="none" stroke="{book.light}" stroke-width="1.8" opacity=".6"/>'
+        + "".join(f'<path transform="rotate({36 + index * 72})" d="M0 -22L-4 -31L0 -38L4 -31Z" fill="{book.light}"/>' for index in range(5))
+        + petals("M0 -7C-9 -12 -21 -20 -17 -29C-13 -37 -4 -36 0 -31C4 -36 13 -37 17 -29C21 -20 9 -12 0 -7Z", 0, 2.6)
+        + petals("M0 -4C-5 -7 -10 -11 -8 -16C-6 -20 -2 -19 0 -17C2 -19 6 -20 8 -16C10 -11 5 -7 0 -4Z", 36, 2.2)
+        + f'<circle r="5" fill="{book.light}"/></g>'
+    )
+    # The key turns about its own shaft, which is x = 0.
     return (
-        '<circle cy="-34" r="22"/><circle cy="-34" r="12"/><path d="M-4 -12V56H4V-12M4 30H22V38H14V46H22V54H4M-9 -6H9"/>'
-        f'<circle class="pulse" cy="-34" r="5" fill="{book.accent}" stroke="none"/>'
+        f"<style>@keyframes {name}{{0%,{at(0, 1)},100%{{transform:none}}{at(.21, .26, .79, .83)}{{transform:translateY(32px)}}"
+        f"{at(.4, .64)}{{transform:translateY(32px) scaleX(-1)}}}}"
+        f"@keyframes {name}-light{{0%,{at(.26, .81)},100%{{opacity:.35}}{at(.4, .64)}{{opacity:1}}}}"
+        f".{name}{{animation:{name} {period:g}s ease-in-out {delay:g}s infinite}}"
+        f".{name}-light{{animation:{name}-light {period:g}s ease-in-out {delay:g}s infinite}}</style>"
+        f'<defs><radialGradient id="{name}-glow"><stop stop-color="{book.accent}" stop-opacity=".5"/>'
+        f'<stop offset="1" stop-color="{book.accent}" stop-opacity="0"/></radialGradient></defs>'
+        f'<g transform="scale({88 / 140:.4f})" stroke="none">'
+        f'<circle class="{name}-light" cy="132" r="44" fill="url(#{name}-glow)" opacity=".6"/>'
+        f'<path d="M0 112A13 13 0 0 1 7.5 135.6L13 158H-13L-7.5 135.6A13 13 0 0 1 0 112Z" fill="{book.dark}" '
+        f'stroke="{book.accent}" stroke-width="2.8"/>'
+        f'<g class="{name}"><g fill="{CREAM}"><path d="M-5 -28H5V88A5 5 0 0 1 -5 88ZM-10 -28H10L6 -16H-6Z"/>'
+        '<rect x="-14" y="-17" width="28" height="7" rx="3.5"/><rect x="-10" y="-7" width="20" height="5" rx="2.5"/>'
+        '<rect x="-10" y="30" width="20" height="5" rx="2.5"/><path d="M4 43H35V58H25V53H17V71H25V66H35V81H4Z"/></g>'
+        f'<circle cy="-69" r="43" fill="{book.accent}" stroke="{CREAM}" stroke-width="5"/>{rose}</g></g>'
+    )
+
+
+def door(book: Book) -> str:
+    """The ring of the clavis banner, 88 in radius: closed everywhere but at the keyhole."""
+    return (
+        f'<g transform="scale({88 / 140:.4f})" fill="none" stroke="{CREAM}">'
+        '<path d="M-33.9 135.8A140 140 0 1 1 33.9 135.8" stroke-width="2.5" opacity=".9"/>'
+        '<path d="M-34.2 123.3A128 128 0 1 1 34.2 123.3" stroke-width="1.2" opacity=".45"/></g>'
     )
 
 
@@ -663,7 +710,12 @@ def cover(book: Book) -> str:
             (SPINE + 14, HEIGHT - 24, 1, -1), (WIDTH - 20, HEIGHT - 24, -1, -1),
         )
     )
-    dial = loop_dial(88, book) if book.looped else jury(book) if book.horned else grimoire.ring(88, CREAM, book.accent)
+    dial = (
+        loop_dial(88, book) if book.looped else jury(book) if book.horned else door(book) if book.locked
+        else grimoire.ring(88, CREAM, book.accent)
+    )
+    # On the stand the key has to finish while the cover faces us, so it keeps time with the turning books.
+    emblem = key(book, "cover-key", TURN, 1.4, 5.2, -LEAD) if book.locked else EMBLEMS[book.emblem](book)
     return (
         f'<defs><radialGradient id="cover-{book.key}" cx=".5" cy=".36" r=".75"><stop stop-color="{book.light}"/>'
         f'<stop offset="1" stop-color="{book.dark}"/></radialGradient></defs>'
@@ -675,7 +727,7 @@ def cover(book: Book) -> str:
         + bands(book, SPINE, (44, HEIGHT - 8 - 44 - BAND)) +
         f'<g fill="none" stroke="{book.accent}" stroke-width="1.3" opacity=".85">{corners}</g>'
         f'<g transform="translate({CENTRE:g} 138)">{dial}'
-        f'<g fill="none" stroke="{CREAM}" stroke-width="1.6" stroke-linejoin="round">{EMBLEMS[book.emblem](book)}</g></g>'
+        f'<g fill="none" stroke="{CREAM}" stroke-width="1.6" stroke-linejoin="round">{emblem}</g></g>'
         + lettering(book) + tagline(book, CENTRE, 366, 18)
     )
 
@@ -717,6 +769,8 @@ def spine(book: Book) -> str:
         emblem = f'{loop(58, book, .9)}<g transform="scale(.75)" stroke-width="3">{emblem}</g>'
     elif book.horned:
         emblem = f'<g transform="scale(.64)" stroke-width="3.4">{jury(book, 1.9)}{emblem}</g>'
+    elif book.locked:
+        emblem = f'<g transform="translate(0 -10) scale(.72)">{emblem}</g>'
     return (
         f'<defs><linearGradient id="spine-{book.key}"><stop stop-color="{book.dark}"/><stop offset=".4" stop-color="{book.light}"/>'
         f'<stop offset="1" stop-color="{book.dark}"/></linearGradient></defs>'
@@ -800,7 +854,7 @@ def turning_books(books: tuple[Book, ...]) -> tuple[str, str]:
     for index, book in enumerate(books):
         kind = book.thick
         # Start with the first cover already facing the reader.
-        delay = f'style="animation-delay:{index * TURN - 1.7:.1f}s"'
+        delay = f'style="animation-delay:{index * TURN - LEAD:.1f}s"'
         visits.append(
             f'<g class="visit" {delay}>'
             f'<g class="t back back-{kind}" {delay}><g transform="scale({grow:.4f})">{spine(book)}'
