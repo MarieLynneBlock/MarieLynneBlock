@@ -1,6 +1,6 @@
 {
   "login": "MarieLynneBlock",
-  "through": "2026-12-28",
+  "through": "2026-12-29",
   "source": "GitHub public commit contributions",
   "years": [
     {
@@ -344,11 +344,17 @@
       "year": 2027,
       "seasons": {
         "winter": {
-          "commits": 228,
+          "commits": 304,
           "repositories": {
-            "MarieLynneBlock/MarieLynneBlock": 197,
-            "MarieLynneBlock/bestiarium-artificis": 8,
-            "MarieLynneBlock/familiaris": 23
+            "MarieLynneBlock/MarieLynneBlock": 210,
+            "MarieLynneBlock/arcanum-artifex": 21,
+            "MarieLynneBlock/bestiarium-artificis": 10,
+            "MarieLynneBlock/clavis-sigillata": 8,
+            "MarieLynneBlock/familiaris": 37,
+            "MarieLynneBlock/homunculus": 4,
+            "MarieLynneBlock/liber-paenitentialis": 2,
+            "MarieLynneBlock/malleus-daemonum": 2,
+            "MarieLynneBlock/probatio-diabolica": 10
           }
         },
         "spring": {
@@ -391,17 +397,20 @@
       "year": 2026,
       "repositories": {
         "ByteBuddies-HQ/SDLC-Atelier": 7,
-        "MarieLynneBlock/MarieLynneBlock": 35,
+        "MarieLynneBlock/MarieLynneBlock": 41,
         "MarieLynneBlock/TheMunchkinAlgorithm_website": 8,
-        "MarieLynneBlock/arcanum-artifex": 17,
-        "MarieLynneBlock/bestiarium-artificis": 3,
+        "MarieLynneBlock/arcanum-artifex": 20,
+        "MarieLynneBlock/bestiarium-artificis": 4,
         "MarieLynneBlock/claude-lab": 3,
-        "MarieLynneBlock/familiaris": 6
+        "MarieLynneBlock/clavis-sigillata": 3,
+        "MarieLynneBlock/familiaris": 11,
+        "MarieLynneBlock/homunculus": 1,
+        "MarieLynneBlock/probatio-diabolica": 4
       }
     }
   ],
   "sky": {
     "stars": 163,
-    "week": 312
+    "week": 415
   }
 }
