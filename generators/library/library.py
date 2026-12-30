@@ -84,6 +84,9 @@ class Book:
     locked: bool = False    # its ring opens only at the keyhole, and only its cover has one
     beaded: bool = False    # its ring is a string of prayer beads: open at the bottom, where the tassel hangs
     warded: bool = False    # its ring is the circle that keeps a demon in: closed, with a star at each quarter
+    starred: bool = False   # its ring is open where a star sits, one at each wind
+    stopped: bool = False   # its ring is open at four lozenges, the full stop of a broad pen
+    chained: bool = False   # its ring is a chain with a cracked join, and only its cover has all of it
     preview: bool = False   # shows its cover on the stand before it has a url
     solo: bool = False      # stands on its own, outside the agentic workflow
     thick: int = 84         # width of the spine: 66 or more, or 100 for a title on two lines
@@ -97,7 +100,7 @@ BOOKS = (
     Book("arcanum-artifex", "Arcanum", "Artifex", ("Occasionally ", "heretical", "."),
          "#0F0719", "#29173F", "#6FC07C", "eye",
          "prompts, skills and agents", "https://github.com/MarieLynneBlock/arcanum-artifex",
-         thick=96, tall=0.93),
+         thick=92, tall=0.93),
     Book("bestiarium-artificis", "Bestiarium", "Artificis", ("Mostly ", "tame", "."),
          "#08140D", "#1B3625", "#D8B054", "pangolin",
          "a bestiary of AI agents", "https://github.com/MarieLynneBlock/bestiarium-artificis",
@@ -114,10 +117,19 @@ BOOKS = (
          "#0B080B", "#3A0C15", "#F0484C", "devil",
          "trials that tempt an agent to break its own rules", "https://github.com/MarieLynneBlock/probatio-diabolica", horned=True,
          thick=90, tall=0.97),
+    Book("lapis-lydius", "Lapis", "Lydius", ("All that ", "glitters", "."),
+         "#140F06", "#3A2C12", "#FFC93C", "touchstone",
+         "plain code that judges whether an agent did its job", "https://github.com/MarieLynneBlock/lapis-lydius", starred=True,
+         thick=66, tall=0.84),
     Book("grammatica-arcana", "Grammatica", "Arcana", ("Mind your ", "musts", "."),
          "#080F1A", "#1D3350", "#9CC8FF", "quill",
          "research into whether a must not holds, and whether the language matters",
-         thick=84, tall=1.02),
+         "https://github.com/MarieLynneBlock/grammatica-arcana", stopped=True,
+         thick=70, tall=1.02),
+    Book("catena-aurea", "Catena", "Aurea", ("Only as strong as its weakest ", "link", "."),
+         "#0A0E12", "#2C3742", "#D4F04A", "links",
+         "checks that the tools of the agentic loop still fit together", "https://github.com/MarieLynneBlock/catena-aurea", chained=True,
+         thick=72, tall=0.87),
     Book("clavis-sigillata", "Clavis", "Sigillata", ("One spirit, one ", "door", "."),
          "#060919", "#1B2856", "#FF7D9B", "key",
          "sealed handovers between agents, across projects and repos", "https://github.com/MarieLynneBlock/clavis-sigillata", locked=True,
@@ -125,7 +137,7 @@ BOOKS = (
     Book("ars-memoriae", "Ars", "Memoriae", ("Forgets on ", "purpose", "."),
          "#100E20", "#35315C", "#A9BBFF", "forget_me_not",
          "research into what an agent should keep, forget and never believe",
-         thick=88, tall=0.95),
+         thick=82, tall=0.95),
     Book("malleus-daemonum", "Malleus", "Daemonum", ("Knock ", "first", "."),
          "#091107", "#22331C", "#EC7434", "hammer",
          "checks agent files for trouble before anyone runs them", "https://github.com/MarieLynneBlock/malleus-daemonum", warded=True,
@@ -447,13 +459,235 @@ def devil(book: Book) -> str:
     )
 
 
-def quill(book: Book) -> str:
-    """A quill, and the line it has just written."""
+def quill(book: Book, name: str = "quill", period: float = 10, start: float = .5, stop: float = 9.5,
+          delay: float = 0) -> str:
+    """The quill of the grammatica banner: it writes a line, sets a full stop and goes back as the ink fades.
+
+    It writes between start and stop, in seconds of each period. The name keeps two timings apart in one image.
+    """
+    def at(moment: float) -> str:  # a share of the way from start to stop
+        return f"{100 * (start + (stop - start) * moment) / period:.4g}%"
+
+    # The line: loops, two low and one high. The nib is at 7,72 when it has written the last one.
+    heights, step = (8, 8, 17, 8, 8, 17, 8, 8), 9.2
+    points = []
+    for index in range(8 * len(heights) + 1):
+        height, turn = heights[min(index // 8, len(heights) - 1)], math.tau * (index % 8) / 8
+        rise = (1 - math.cos(turn)) / 2
+        points.append((step * index / 8 + 4.8 * math.sin(turn) + .18 * height * rise - step * len(heights), -height * rise))
+    lengths = [0.0]
+    for before, after in zip(points, points[1:]):
+        lengths.append(lengths[-1] + math.dist(before, after))
+    pen = ink = ""
+    for (x, y), length in zip(points, lengths):
+        share = length / lengths[-1]
+        pen += f"{at(.04 + .5 * share)}{{transform:translate({x:.1f}px,{y:.1f}px)}}"
+        ink += f"{at(.04 + .5 * share)}{{stroke-dashoffset:{1 - share:.3f};opacity:1}}"
+    left = f"{points[0][0]:.1f}px"
+    css = (
+        f"@keyframes {name}{{0%,{at(0)}{{transform:translate({left},0)}}{pen}{at(.57)}{{transform:translate(9px,-7px)}}"
+        f"{at(.6)},{at(.76)}{{transform:translate(9px,0)}}{at(.82)}{{transform:translate(4px,-13px)}}"
+        f"{at(.95)}{{transform:translate({left},-13px)}}{at(1)},100%{{transform:translate({left},0)}}}}"
+        f"@keyframes {name}-ink{{0%,{at(.039)}{{stroke-dashoffset:1;opacity:0}}{ink}{at(.84)}{{stroke-dashoffset:0;opacity:1}}"
+        f"{at(.94)}{{stroke-dashoffset:0;opacity:0}}{at(.941)},100%{{stroke-dashoffset:1;opacity:0}}}}"
+        f"@keyframes {name}-stop{{0%,{at(.595)}{{opacity:0}}{at(.605)},{at(.84)}{{opacity:1}}{at(.94)},100%{{opacity:0}}}}"
+        f".{name},.{name}-ink,.{name}-stop{{animation:{name} {period:g}s linear {delay:g}s infinite}}"
+        f".{name}-ink{{stroke-dasharray:1 2;animation-name:{name}-ink}}.{name}-stop{{animation-name:{name}-stop}}"
+    )
+
+    # The feather: a bent shaft from the nib at 0,0, a narrow vane on the left and a wide one on the right.
+    def shaft(t: float, aside: float = 0) -> tuple[float, float]:
+        x, y = 32 * t * (1 - t) + 84 * t * t, -208 * t * (1 - t) - 184 * t * t
+        dx, dy = 32 + 104 * t, -208 + 48 * t
+        return x - dy / math.hypot(dx, dy) * aside, y + dx / math.hypot(dx, dy) * aside
+
+    def vane(u: float, side: int, share: float = 1) -> tuple[float, float]:
+        """A point between the shaft and the edge. The barbs lean towards the tip."""
+        width = (18 if side > 0 else -10.5) * math.sin(math.pi * u ** .72) ** .62 if 0 < u < 1 else 0
+        return shaft(.25 + .75 * min(1, u + .12 * (1 - u) * share), width * share)
+
+    def path(line: list[tuple[float, float]]) -> str:
+        return "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in line)
+
+    back = [shaft(1 - .075 * index) for index in range(11)]
+    edge = [vane(index / 24, 1) for index in range(1, 25)]
+    split = [vane(.455, 1), vane(.448, 1, .45), vane(.482, 1, .97)]  # where two barbs came apart
+    wide = path([shaft(.25), *edge[:10], *split, *edge[11:], *back]) + "Z"
+    narrow = path([shaft(.25), *(vane(index / 24, -1) for index in range(1, 25)), *back]) + "Z"
+    barbs = "".join(path([vane(u, 1, 0), vane(u, 1, .66)]) for u in (.2, .34, .58, .71))
+    widths = [(t, 2.7 * (1 - t) ** .55 + .5) for t in (.085 + .0905 * index for index in range(11))]
+    stem = path([(0, 0), *(shaft(t, -w) for t, w in widths), *(shaft(t, w) for t, w in reversed(widths))]) + "Z"
     return (
-        '<g class="sway" style="transform-origin:-30px 44px"><path d="M-30 44L38 -44"/>'
-        '<path d="M-14 23C-26 -14 6 -52 48 -58C50 -18 24 18 -14 23Z"/>'
-        '<path d="M2 2L0 -20M14 -13L13 -34M2 2L24 0M14 -13L36 -16"/></g>'
-        f'<path d="M-30 52q8 -9 16 0t16 0t16 0t16 0" stroke="{book.accent}" stroke-linecap="round"/>'
+        f'<style>{css}</style><g transform="scale({88 / 140:.4f}) translate(7 72)" stroke-linecap="round">'
+        f'<path class="{name}-ink" pathLength="1" d="{path(points)}" stroke="{book.accent}" stroke-width="3"/>'
+        f'<path class="{name}-stop" d="M9 -6L13 -1.5L9 3L5 -1.5Z" fill="{book.accent}" stroke="none"/>'
+        f'<g class="{name}"><g transform="scale(1.1)"><path d="{wide}{narrow}" stroke="{book.dark}" stroke-width="6"/>'
+        f'<path d="{wide}" fill="{book.light}" stroke-width="2.4"/><path d="{barbs}" stroke-width="1.8" opacity=".9"/>'
+        f'<path d="{narrow}" fill="{CREAM}" stroke-width="1.4"/><path d="{stem}" fill="{CREAM}" stroke="none"/>'
+        f'<path d="M0 0L1.2 -9" stroke="{book.accent}" stroke-width="2.6"/></g></g></g>'
+    )
+
+
+def open_ring(book: Book, marks: str, gap: float) -> str:
+    """The family ring of the banners, 88 in radius, with its degrees: open at each wind, where a mark sits."""
+    def at(radius: float, angle: float) -> str:  # degrees clockwise from the top
+        return f"{radius * math.sin(math.radians(angle)):.1f} {-radius * math.cos(math.radians(angle)):.1f}"
+
+    def arcs(radius: float) -> str:
+        return "".join(
+            f"M{at(radius, wind + gap)}A{radius} {radius} 0 0 1 {at(radius, wind + 90 - gap)}" for wind in range(0, 360, 90)
+        )
+
+    ticks = "".join(f"M{at(127, angle)}L{at(122, angle)}" for angle in range(0, 360, 10) if angle % 90)
+    return (
+        f'<g transform="scale({88 / 140:.4f})" fill="none" stroke="{CREAM}" stroke-linecap="round">'
+        f'<path d="{arcs(139)}" stroke-width="2.5" opacity=".9"/><path d="{arcs(127)}" stroke-width="1.2" opacity=".4"/>'
+        f'<path d="{ticks}" stroke-width="1.2" opacity=".5"/><path d="{marks}" fill="{book.accent}" stroke="none"/></g>'
+    )
+
+
+def lozenges(book: Book) -> str:
+    """The ring of the grammatica banner: the full stop of a broad pen at each wind."""
+    marks = "M0 -149L6.5 -139L0 -129L-6.5 -139ZM149 0L139 6.5L129 0L139 -6.5ZM0 149L6.5 139L0 129L-6.5 139ZM-149 0L-139 6.5L-129 0L-139 -6.5Z"
+    return open_ring(book, marks, 5.2)
+
+
+def stars(book: Book) -> str:
+    """The ring of the lapis banner: four stars, no two alike. The north one has eight rays and the south one is tall."""
+    def star(x: float, y: float, high: float, wide: float, turn: float = 0) -> str:
+        rays = []
+        for index in range(8):
+            radius = min(high, wide) * .34 if index % 2 else high if index % 4 == 0 else wide
+            angle = math.radians(45 * index + turn)
+            rays.append(f"{x + radius * math.sin(angle):.1f} {y - radius * math.cos(angle):.1f}")
+        return f"M{'L'.join(rays)}Z"
+
+    marks = star(0, -140, 15, 15) + star(0, -140, 8, 8, 45) + star(140, 0, 12, 12) + star(0, 140, 15, 8) + star(-140, 0, 10, 10)
+    return open_ring(book, marks, 9.4)
+
+
+def touchstone(book: Book, name: str = "touchstone", period: float = 12, start: float = .7, stop: float = 11.3,
+               delay: float = 0) -> str:
+    """The stone of the lapis banner: three streaks are rubbed on it. Two glitter, the third is gold.
+
+    They are wiped off and rubbed on again between start and stop, in seconds of each period. The name keeps two
+    timings apart in one image.
+    """
+    def at(moment: float) -> str:  # a share of the way from start to stop
+        return f"{100 * (start + (stop - start) * moment) / period:.4g}%"
+
+    css = drawing = ""
+    for index, (path, colour, width, shown, begin) in enumerate((
+        ("M-18.5 -17L16 -25", CREAM, 4.6, .75, .14), ("M-16 25.5L18.5 17.5", CREAM, 4.6, .5, .32), ("M-32 8L32 -8", book.accent, 8, 1, .5),
+    )):
+        css += (
+            f"@keyframes {name}-{index}{{0%,{at(0)}{{stroke-dashoffset:0;opacity:{shown}}}{at(.06)}{{stroke-dashoffset:0;opacity:0}}"
+            f"{at(.061)},{at(begin)}{{stroke-dashoffset:1.1;opacity:0}}{at(begin + .01)}{{stroke-dashoffset:.92;opacity:{shown}}}"
+            f"{at(begin + .12)},100%{{stroke-dashoffset:0;opacity:{shown}}}}}"
+            f".{name}-{index}{{stroke-dasharray:1 2;animation:{name}-{index} {period:g}s ease-in-out {delay:g}s infinite}}"
+        )
+        drawing += f'<path class="{name}-{index}" pathLength="1" d="{path}" stroke="{colour}" stroke-width="{width}" opacity="{shown}"/>'
+    css += (  # the light behind the stone answers only to the gold
+        f"@keyframes {name}{{0%,{at(0)}{{opacity:.6}}{at(.08)},{at(.5)}{{opacity:.1}}{at(.66)}{{opacity:1}}{at(.95)},100%{{opacity:.6}}}}"
+        f".{name}{{animation:{name} {period:g}s ease-in-out {delay:g}s infinite}}"
+    )
+    return (
+        f'<style>{css}</style><defs><radialGradient id="{name}-glow"><stop stop-color="{book.accent}" stop-opacity=".5"/>'
+        f'<stop offset="1" stop-color="{book.accent}" stop-opacity="0"/></radialGradient></defs>'
+        f'<g transform="scale({88 / 140:.4f})"><circle class="{name}" r="112" fill="url(#{name}-glow)" stroke="none" opacity=".6"/>'
+        f'<circle r="104" stroke-width="1.6" opacity=".55"/><path d="M0 -104L104 0L0 104L-104 0Z" fill="{book.dark}" stroke-width="3"/>'
+        '<path d="M-52 -52H52V52H-52ZM0 -104V-52M104 0H52M0 104V52M-104 0H-52" stroke-width="1.6" opacity=".45"/>'
+        f'<circle r="52" fill="#0B0906" stroke-width="3"/><circle cy="-104" r="7" fill="{book.accent}" stroke="none"/>'
+        f'<g fill="{CREAM}" stroke="none"><circle cx="104" r="6"/><circle cy="104" r="6"/><circle cx="-104" r="6"/></g>'
+        f'<g stroke-linecap="round">{drawing}</g></g>'
+    )
+
+
+def cracked(book: Book, name: str) -> str:
+    """The weakest link of the catena banner, on its side round 0,0: a join, not a book."""
+    half = "M-25.5 -6.5H1L-3.5 -1.5L2.5 1L-2 6.5H-25.5A6.5 6.5 0 0 1 -25.5 -6.5Z"
+    other = "M25.5 -6.5H1L-3.5 -1.5L2.5 1L-2 6.5H25.5A6.5 6.5 0 0 0 25.5 -6.5Z"
+    return (
+        f'<g fill="{book.accent}" stroke="{book.dark}" stroke-width="2" paint-order="stroke">'
+        f'<path class="{name}-left" transform="translate(-4)" d="{half}"/><path class="{name}-right" transform="translate(4)" d="{other}"/></g>'
+    )
+
+
+def cracking(name: str, period: float, delay: float, snap: str, held: str, begin: str, end: str) -> str:
+    """CSS for the weakest link: it strains until begin, snaps shut, holds, and opens again at the end."""
+    return "".join(
+        f"@keyframes {name}-{side}{{0%,{begin}{{transform:translate({4 * way}px)}}{snap}{{transform:translate({7 * way}px)}}"
+        f"{held}{{transform:none}}{end},100%{{transform:translate({4 * way}px)}}}}"
+        f".{name}-{side}{{animation:{name}-{side} {period:g}s ease-in-out {delay:g}s infinite}}"
+        for side, way in (("left", -1), ("right", 1))
+    )
+
+
+def links(book: Book) -> str:
+    """A piece of the chain, for the spine: two links, and the cracked join between them."""
+    link = '<rect x="-36" y="-17" width="72" height="34" rx="17" transform="translate(0 {0}) rotate(90)" stroke="{1}" stroke-width="{2}"/>'
+    return (
+        f'<style>{cracking("links", 14, 0, "60%", "63%,86%", "50%", "94%")}</style><g transform="scale(.7)">'
+        + "".join(link.format(y, CREAM, 10) + link.format(y, book.dark, 4.6) for y in (-46, 46))
+        + f'<g transform="rotate(90)">{cracked(book, "links")}</g></g>'
+    )
+
+
+def chain(book: Book, name: str, period: float, start: float, stop: float, delay: float) -> str:
+    """The catena banner, 88 in radius: a ring of seven links and the joins between them, round the sun of the alchemists.
+
+    The chain turns from lead to gold, link by link, until the weakest join snaps shut. That happens between start and
+    stop, in seconds of each period.
+    """
+    def at(moment: float) -> str:  # a share of the way from start to stop
+        return f"{100 * (start + (stop - start) * moment) / period:.4g}%"
+
+    def mixed(share: float) -> str:  # from lead to gold
+        pairs = zip(bytes.fromhex("66757F"), bytes.fromhex(book.accent[1:]))
+        return "#" + "".join(f"{round(lead + (gold - lead) * share):02X}" for lead, gold in pairs)
+
+    step = 360 / 14
+    css = cracking(name, period, delay, at(.66), f"{at(.69)},{at(.9)}", at(.56), at(1)) + (
+        f"@keyframes {name}-gold{{0%,{at(.68)}{{opacity:0}}{at(.71)},{at(.9)}{{opacity:1}}{at(1)},100%{{opacity:0}}}}"
+        f"@keyframes {name}-sun{{0%,{at(.68)}{{opacity:.4}}{at(.74)},{at(.9)}{{opacity:1}}{at(1)},100%{{opacity:.4}}}}"
+        f".{name}-gold,.{name}-sun{{animation:{name}-gold {period:g}s ease-in-out {delay:g}s infinite}}.{name}-sun{{animation-name:{name}-sun}}"
+    )
+    faces = joins = ""
+    for index in range(13):  # clockwise, beginning after the weakest join
+        begin, colour = .02 + index * .04, mixed((index / 12) ** 1.25)
+        css += (
+            f"@keyframes {name}-{index}{{0%,{at(begin)}{{opacity:0}}{at(begin + .03)},{at(.68)}{{opacity:1}}{at(.72)},100%{{opacity:0}}}}"
+            f".{name}-{index}{{animation:{name}-{index} {period:g}s linear {delay:g}s infinite}}"
+        )
+        place = f'<g transform="rotate({(6 + index) * step:.2f}) translate(0 -121)">'
+        if index % 2:
+            bar = '<rect x="-30" y="-4.5" width="60" height="9" rx="4.5"'
+            joins += (
+                f'{place}<rect x="-34" y="-8.5" width="68" height="17" rx="8.5" fill="{book.dark}"/>'
+                f'<rect x="-32" y="-6.5" width="64" height="13" rx="6.5" fill="{CREAM}"/>{bar} fill="{book.dark}"/>'
+                f'{bar} class="{name}-{index}" fill="{colour}" opacity="0"/>{bar} class="{name}-gold" fill="{book.accent}" opacity="0"/></g>'
+            )
+        else:
+            link = '<rect x="-36" y="-17" width="72" height="34" rx="17"'
+            faces += (
+                f'{place}{link} stroke="{CREAM}" stroke-width="9.5"/>{link} stroke="{book.dark}" stroke-width="5.5"/>'
+                f'{link} class="{name}-{index}" stroke="{colour}" stroke-width="5.5" opacity="0"/>'
+                f'{link} class="{name}-gold" stroke="{book.accent}" stroke-width="5.5" opacity="0"/></g>'
+            )
+
+    def at_ray(radius: float, angle: float) -> str:
+        return f"{radius * math.sin(math.radians(angle)):.1f} {-radius * math.cos(math.radians(angle)):.1f}"
+
+    straight = "".join(f"M{at_ray(36, a - 9)}L{at_ray(70, a)}L{at_ray(36, a + 9)}" for a in range(0, 360, 45))
+    wavy = "".join(f"M{at_ray(38, a)}C{at_ray(45, a + 9)} {at_ray(50, a - 9)} {at_ray(62, a)}" for a in (22.5 + 45 * n for n in range(8)))
+    return (
+        f'<style>{css}</style><defs><radialGradient id="{name}-glow"><stop stop-color="{book.accent}" stop-opacity=".5"/>'
+        f'<stop offset="1" stop-color="{book.accent}" stop-opacity="0"/></radialGradient></defs>'
+        f'<g transform="scale({88 / 140:.4f})" fill="none"><circle class="{name}-sun" r="100" fill="url(#{name}-glow)" opacity=".4"/>'
+        f'<g stroke="{CREAM}" stroke-linecap="round" stroke-linejoin="round"><circle r="88" stroke-width="1.2" opacity=".4"/>'
+        f'<path d="{straight}" stroke-width="2.2"/><path d="{wavy}" stroke="{book.accent}" stroke-width="2.8"/>'
+        f'<circle r="28" fill="{book.dark}" stroke-width="3"/></g><circle r="7" fill="{book.accent}"/>'
+        f'{faces}<g stroke="none">{joins}</g><g transform="rotate({5 * step:.2f}) translate(0 -121)">{cracked(book, name)}</g></g>'
     )
 
 
@@ -722,7 +956,7 @@ def runes(book: Book) -> str:
 
 EMBLEMS = {f.__name__: f for f in (
     eye, pangolin, tracks, spectrum, plant, jellyfish, flask, devil, quill, key, forget_me_not, hammer, mirror, scales,
-    tear, assembly, neumes, pressed, runes,
+    tear, assembly, neumes, pressed, runes, touchstone, links,
 )}
 
 
@@ -753,6 +987,8 @@ MOTIFS = {
     "neumes": (24, lambda h: (f"M{-h:.2f} 0H{h:.2f}", "M-2.5 -5h5v5h-5Z")),
     "pressed": (24, lambda h: ("", "M-7 0Q0 -6 7 0Q0 6 -7 0Z")),
     "runes": (18, lambda h: ("M-2 4V-4L3 0", "")),
+    "touchstone": (22, lambda h: ("", "M0 -5L1.4 -1.4L5 0L1.4 1.4L0 5L-1.4 1.4L-5 0L-1.4 -1.4Z")),
+    "links": (24, lambda h: (f"M{-h:.2f} 0H{-h + 5:.2f}M{h - 5:.2f} 0H{h:.2f}M-3.5 -3.5H3.5A3.5 3.5 0 0 1 3.5 3.5H-3.5A3.5 3.5 0 0 1 -3.5 -3.5Z", "")),
 }
 BAND = 21  # height of a band
 
@@ -837,12 +1073,15 @@ def cover(book: Book) -> str:
     )
     dial = (
         loop_dial(88, book) if book.looped else jury(book) if book.horned else door(book) if book.locked
-        else rosary(book) if book.beaded else ward(book) if book.warded else grimoire.ring(88, CREAM, book.accent)
+        else rosary(book) if book.beaded else ward(book) if book.warded else stars(book) if book.starred
+        else lozenges(book) if book.stopped else grimoire.ring(88, CREAM, book.accent)
     )
     # On the stand these have to finish while the cover faces us, so they keep time with the turning books.
     emblem = EMBLEMS[book.emblem](book)
-    if book.emblem in ("key", "hammer", "tear"):
+    if book.emblem in ("key", "hammer", "tear", "quill", "touchstone"):
         emblem = EMBLEMS[book.emblem](book, f"cover-{book.emblem}", TURN, 1.4, 5.2, -LEAD)
+    if book.chained:  # the chain is the ring, and holds the sun
+        dial, emblem = chain(book, "cover-chain", TURN, 1.4, 5.2, -LEAD), ""
     return (
         f'<defs><radialGradient id="cover-{book.key}" cx=".5" cy=".36" r=".75"><stop stop-color="{book.light}"/>'
         f'<stop offset="1" stop-color="{book.dark}"/></radialGradient></defs>'
@@ -902,6 +1141,10 @@ def spine(book: Book) -> str:
         emblem = f'<g transform="translate(0 -1) scale(1.22)">{emblem}</g>'
     elif book.warded:
         emblem = f'<g transform="translate(0 -1) scale(.84)">{emblem}</g>'
+    elif book.starred:
+        emblem = f'<g transform="scale(.88)">{emblem}</g>'
+    elif book.stopped:
+        emblem = f'<g transform="translate(-6 16) scale(.86)">{emblem}</g>'
     return (
         f'<defs><linearGradient id="spine-{book.key}"><stop stop-color="{book.dark}"/><stop offset=".4" stop-color="{book.light}"/>'
         f'<stop offset="1" stop-color="{book.dark}"/></linearGradient></defs>'
