@@ -21,16 +21,17 @@ from nord import (  # noqa: E402
 )
 
 OUT_STEM = ASSETS / "workflow" / "loop"
-WIDTH, HEIGHT = library.ROOM, 780
+WIDTH, HEIGHT = library.ROOM, 910
 BOX_HEIGHT = 54
 INK = "#242933"
 TITLE = (
     "How the books connect. In the improvement loop, Arcanum Artifex passes instructions, skills and agents to "
     "Malleus Daemonum, which checks them for Homunculus to run. Three paths lead back to Arcanum: through Conventus, "
-    "through Familiaris, and through Probatio Diabolica, Clavis Sigillata and Liber Paenitentialis. Research into "
-    "instruction adherence feeds Grammatica Arcana, which tells Malleus which rules are worth checking. Outside the "
-    "loop, Homunculus shares session context with Ars Memoriae and sends traces to Speculum Agentium, whose recorded "
-    "runs go to Ratio Ponderis. Bestiarium Artificis stands on its own."
+    "through Familiaris, and through Clavis Sigillata and Liber Paenitentialis, with the verdicts of Probatio Diabolica "
+    "on the behaviour and of Lapis Lydius on the result. Research into instruction adherence feeds Grammatica Arcana, "
+    "which tells Malleus which rules are worth checking. Outside the loop, Homunculus shares session context with Ars "
+    "Memoriae and sends traces to Speculum Agentium, whose recorded runs go to Ratio Ponderis, and Catena Aurea checks "
+    "that the tools still fit together. Bestiarium Artificis stands on its own."
 )
 
 ROLES = {
@@ -64,6 +65,8 @@ BOXES = (
     Box(670, 700, "test", "Probatio", "Diabolica"),
     Box(400, 700, "test", "Clavis", "Sigillata"),
     Box(130, 700, "test", "Liber", "Paenitentialis"),
+    Box(805, 560, "test", "Lapis", "Lydius", 120),
+    Box(400, 866, "write", "Catena", "Aurea"),
 )
 
 
@@ -87,10 +90,13 @@ ARROWS = (
     Arrow("human", "M320 600H130V425", ((226, 591, "middle", "habits worth trying"),)),
     Arrow("test", "M715 422V670", ((705, 641, "end", "behaviour"),)),
     Arrow("test", "M590 700H483", ((536, 691, "middle", "verdict"),)),
+    Arrow("test", "M750 395H805V530", ((795, 480, "end", "the result"),)),
+    Arrow("test", "M805 587V760H400V730", ((536, 751, "middle", "verdict"),)),
     Arrow("test", "M320 700H213", ((266, 691, "middle", "handover"),)),
     Arrow("test", "M90 673V425", ((100, 641, "start", "proposed fix"),)),
     Arrow("observe", "M620 365V180", ((610, 246, "end", "session context"),), outside=True, both=True),
     Arrow("observe", "M720 368V310H790V180", ((800, 246, "start", "traces"),), outside=True),
+    Arrow("write", "M400 839V795", ((410, 819, "start", "do the tools still fit together?"),), outside=True),
     Arrow("observe", "M790 123V80", ((780, 105, "end", "recorded runs"),), outside=True),
 )
 
@@ -143,7 +149,7 @@ def render(theme: Theme) -> str:
     )
     body = (
         f"<defs>{heads}</defs>" + library.wallpaper(HEIGHT, theme, []) + legend(theme)
-        + f'<rect x="20" y="218" width="860" height="542" rx="10" fill="{theme.panel}" fill-opacity=".45" stroke="{theme.muted}" stroke-opacity=".5"/>'
+        + f'<rect x="20" y="218" width="860" height="572" rx="10" fill="{theme.panel}" fill-opacity=".45" stroke="{theme.muted}" stroke-opacity=".5"/>'
         + grimoire.heading(50, 262, "The Improvement ", theme.text, 19, second="Loop", second_fill=theme.accent)
         + "".join(draw_arrow(arrow, theme) for arrow in ARROWS) + "".join(draw_box(box, theme) for box in BOXES)
     )
