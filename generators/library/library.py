@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "garden"))
 
 import banner  # noqa: E402
 import brew  # noqa: E402
+import curios  # noqa: E402
 import forest_floor  # noqa: E402
 import grimoire  # noqa: E402
 from nord import (  # noqa: E402
@@ -86,6 +87,7 @@ class Book:
     starred: bool = False   # its ring is open where a star sits, one at each wind
     stopped: bool = False   # its ring is open at four lozenges, the full stop of a broad pen
     chained: bool = False   # its ring is a chain with a cracked join, and only its cover has all of it
+    logged: bool = False    # its ring is a line of ogham that spells its title
     preview: bool = False   # shows its cover on the stand before it has a url
     solo: bool = False      # stands on its own, outside the agentic workflow
     thick: int = 84         # width of the spine: 66 or more, or 100 for a title on two lines
@@ -141,6 +143,10 @@ BOOKS = (
          "#091107", "#22331C", "#EC7434", "hammer",
          "checks agent files for trouble before anyone runs them", "https://github.com/MarieLynneBlock/malleus-daemonum", warded=True,
          thick=100, tall=0.97),
+    Book("acta-agentium", "Acta", "Agentium", ("It is ", "written", "."),
+         "#17050B", "#48101F", "#14A596", "scroll",
+         "the full log of every step, under one id", "https://github.com/MarieLynneBlock/acta-agentium", logged=True,
+         thick=78, tall=0.93),
     Book("speculum-agentium", "Speculum", "Agentium", ("It saw ", "everything", "."),
          "#05171A", "#134A50", "#A5F0EA", "mirror",
          "a trace viewer for decisions, tool calls, cost and handovers",
@@ -953,9 +959,77 @@ def runes(book: Book) -> str:
     )
 
 
+OGHAM = {  # the letters in the title of acta: on which side of the line their notches are, and how many
+    "a": ("across", 1), "c": ("above", 4), "t": ("above", 3), "g": ("slanted", 2), "e": ("across", 4), "n": ("below", 5),
+    "i": ("across", 5), "u": ("across", 3), "m": ("slanted", 1),
+}
+
+
+def ogham_ring(book: Book) -> str:
+    """The ring of the acta banner: its title in ogham, clockwise from the feather mark that opens a text."""
+    notches, place = [], 0.
+    for word in (book.first, book.second):
+        for letter in word.lower():
+            side, count = OGHAM[letter]
+            notches += [(place + index, side) for index in range(count)]
+            place += count - 1 + 2.3
+        place += .3
+    last = notches[-1][0]
+
+    def at(radius: float, angle: float) -> str:
+        return f"{radius * math.sin(angle):.1f} {-radius * math.cos(angle):.1f}"
+
+    marks = ""
+    for place, side in notches:
+        angle = math.radians(17 + 326 * place / last)
+        inner, outer, slant = {"below": (-10, 0, 0), "above": (0, 10, 0), "slanted": (-10, 10, .028), "across": (-6, 6, 0)}[side]
+        marks += f"M{at(138 + inner, angle - slant)}L{at(138 + outer, angle + slant)}"
+    gap = math.radians(7)
+    return (
+        f'<g transform="scale({88 / 140:.4f})" fill="none" stroke="{CREAM}" stroke-linecap="round">'
+        f'<path d="M{at(138, gap)}A138 138 0 1 1 {at(138, -gap)}" stroke="{book.accent}" stroke-width="2.8"/>'
+        f'<path d="{marks}" stroke-width="2.8"/>'
+        f'<path d="M-5 -148L5 -138L-5 -128" stroke="{book.accent}" stroke-width="5" stroke-linejoin="round"/></g>'
+    )
+
+
+def scroll(book: Book, name: str = "scroll", period: float = 12, start: float = .7, stop: float = 11.3,
+           delay: float = 0) -> str:
+    """The scroll of the acta banner: a line for each step, with the same mark in front, and a bar over what was read.
+
+    The lines are cleared and written again between start and stop, in seconds of each period. The name keeps two
+    timings apart in one image.
+    """
+    def at(moment: float) -> str:  # a share of the way from start to stop
+        return f"{100 * (start + (stop - start) * moment) / period:.4g}%"
+
+    css = f".{name}{{animation:{period:g}s linear {delay:g}s infinite}}.{name}-bar{{transform-box:fill-box;transform-origin:0 50%}}"
+    lines = ""
+    for index, (kept, hidden) in enumerate(((14, 40), (24, 26), (10, 44), (30, 16), (22, 30))):
+        y, begin = -52 + 26 * index, .1 + .15 * index
+        css += (
+            f"@keyframes {name}-{index}{{0%,{at(0)}{{opacity:1}}{at(.06)},{at(begin)}{{opacity:0}}{at(begin + .04)},100%{{opacity:1}}}}"
+            f"@keyframes {name}-bar-{index}{{0%,{at(.06)}{{transform:none}}{at(.061)},{at(begin + .07)}{{transform:scaleX(0)}}"
+            f"{at(begin + .14)},100%{{transform:none}}}}"
+        )
+        lines += (
+            f'<g class="{name}" style="animation-name:{name}-{index}"><path d="M-44 {y - 6}l6 6l-6 6" stroke="{book.accent}" stroke-width="4"/>'
+            f'<path d="M-32 {y}h{kept + hidden}" stroke-width="3"/><rect class="{name} {name}-bar" style="animation-name:{name}-bar-{index}" '
+            f'x="{kept - 28}" y="{y - 8}" width="{hidden}" height="16" rx="2" fill="{CREAM}" stroke="none"/></g>'
+        )
+    rollers = "".join(
+        f'<rect x="-64" y="{y}" width="128" height="17" rx="6" fill="{book.dark}" stroke-width="3"/>'
+        f'<path d="M-72 {y + 8.5}h.01M72 {y + 8.5}h.01" stroke="{book.accent}" stroke-width="10"/>' for y in (-92, 75)
+    )
+    return (
+        f'<style>{css}</style><g transform="scale(.66)" stroke-linecap="round" stroke-linejoin="round">'
+        f'<path d="M-55 -76H55V76H-55Z" fill="{book.dark}" stroke-width="3"/>{lines}{rollers}</g>'
+    )
+
+
 EMBLEMS = {f.__name__: f for f in (
     eye, pangolin, tracks, spectrum, plant, jellyfish, flask, devil, quill, key, forget_me_not, hammer, mirror, scales,
-    tear, assembly, neumes, pressed, runes, touchstone, links,
+    tear, assembly, neumes, pressed, runes, touchstone, links, scroll,
 )}
 
 
@@ -988,6 +1062,7 @@ MOTIFS = {
     "runes": (18, lambda h: ("M-2 4V-4L3 0", "")),
     "touchstone": (22, lambda h: ("", "M0 -5L1.4 -1.4L5 0L1.4 1.4L0 5L-1.4 1.4L-5 0L-1.4 -1.4Z")),
     "links": (24, lambda h: (f"M{-h:.2f} 0H{-h + 5:.2f}M{h - 5:.2f} 0H{h:.2f}M-3.5 -3.5H3.5A3.5 3.5 0 0 1 3.5 3.5H-3.5A3.5 3.5 0 0 1 -3.5 -3.5Z", "")),
+    "scroll": (26, lambda h: ("M-8 -3.5L-4.5 0L-8 3.5", "M-1 -3H8V3H-1Z")),
 }
 BAND = 21  # height of a band
 
@@ -1073,11 +1148,11 @@ def cover(book: Book) -> str:
     dial = (
         loop_dial(88, book) if book.looped else jury(book) if book.horned else door(book) if book.locked
         else rosary(book) if book.beaded else ward(book) if book.warded else stars(book) if book.starred
-        else lozenges(book) if book.stopped else grimoire.ring(88, CREAM, book.accent)
+        else lozenges(book) if book.stopped else ogham_ring(book) if book.logged else grimoire.ring(88, CREAM, book.accent)
     )
     # On the stand these have to finish while the cover faces us, so they keep time with the turning books.
     emblem = EMBLEMS[book.emblem](book)
-    if book.emblem in ("key", "hammer", "tear", "quill", "touchstone"):
+    if book.emblem in ("key", "hammer", "tear", "quill", "touchstone", "scroll"):
         emblem = EMBLEMS[book.emblem](book, f"cover-{book.emblem}", TURN, 1.4, 5.2, -LEAD)
     if book.chained:  # the chain is the ring, and holds the sun
         dial, emblem = chain(book, "cover-chain", TURN, 1.4, 5.2, -LEAD), ""
@@ -1248,6 +1323,7 @@ class Slice:
     pixels: int
     row: int
     book: Book | None = None
+    solo: bool = False  # on a board of the books that stand on their own
 
     @property
     def left(self) -> float:
@@ -1259,31 +1335,29 @@ class Slice:
 
 
 def layout(books: tuple[Book, ...]) -> list[Slice]:
-    """Cut the room into slices. Together the slices of a row are exactly as wide as the page."""
+    """Cut the room into slices. Together the slices of a row are exactly as wide as the page.
+
+    The books that stand on their own start on a board of their own, behind the crystal ball.
+    """
     slices, row, x = [Slice("stand", 0, STAND, 0)], 0, STAND
 
     def finish() -> None:
-        slices.append(Slice(f"wall-{row}" if row else "nook", x, PAGE - x, row))
+        slices.append(Slice(f"wall-{row}" if row else "nook", x, PAGE - x, row, solo=bool(previous and previous.solo)))
 
     previous = None
     for book in books:
         width = spine_size(book)[1]
-        between = BALL if previous and book.solo and not previous.solo else 0
-        previous = book
-        if between and x + between + width <= PAGE - (EDGE if row else NOOK):
-            slices.append(Slice("ball", x, between, row))
-            x += between
-        elif between:  # no room for both: the others start on a board of their own
+        if previous and book.solo and not previous.solo:
             finish()
-            row, x = row + 1, EDGE
-            slices += [Slice(f"edge-{row}", 0, EDGE, row), Slice("ball", x, between, row)]
-            x += between
+            row, x = row + 1, EDGE + BALL
+            slices += [Slice(f"edge-{row}", 0, EDGE, row), Slice("ball", EDGE, BALL, row)]
         if x + width > PAGE - (EDGE if row else NOOK):
             finish()
             row, x = row + 1, EDGE
             slices.append(Slice(f"edge-{row}", 0, EDGE, row))
         slices.append(Slice(f"{book.key}-spine", x, width, row, book))
         x += width
+        previous = book
     finish()
     return slices
 
@@ -1394,16 +1468,6 @@ def crystal_ball(x: float, y: float, glow: str, theme: Theme) -> str:
     )
 
 
-def jars(left: float, width: float, base: float, theme: Theme) -> str:
-    """Ingredients for the cauldron, wherever a board has room to spare."""
-    glass = "M-7 -44V-34C-20 -30 -22 -20 -22 -14V-6Q-22 0 -16 0H16Q22 0 22 -6V-14C22 -20 20 -30 7 -34V-44Z"
-    return "".join(
-        f'<g transform="translate({left + 52 + index * 60:g} {base})"><path d="{glass}" fill="{item.colour}" fill-opacity=".5" '
-        f'stroke="{theme.text}" stroke-width="1.6"/><path d="M-9 -51h18v8h-18Z" fill="{theme.accent}"/></g>'
-        for index, item in enumerate(brew.INGREDIENTS) if 52 + index * 60 + 40 < width
-    )
-
-
 def render_slice(piece: Slice, rows: int, theme: Theme, books: tuple[Book, ...], ingredient: str | None, moon: int) -> str:
     glow = banner.accent(ingredient, theme) if ingredient else theme.accent
     top, height, body = wall(piece, rows, theme)
@@ -1438,7 +1502,10 @@ def render_slice(piece: Slice, rows: int, theme: Theme, books: tuple[Book, ...],
             + candle(flame, base, glow)
         )
     elif piece.name.startswith("wall"):
-        body += jars(piece.left, piece.width, base, theme)
+        drawing = curios.scene(piece.solo, piece.left, piece.width, base, theme, glow)
+        if drawing:
+            css, name = CSS + curios.CSS, curios.words(piece.solo, piece.width)
+            body += drawing
     return svg(
         piece.width, height, name, css, body, left=piece.left, top=top, fit=FILL, shown=(piece.pixels, round(height / UNIT)),
     )
@@ -1467,7 +1534,7 @@ def shelf_html(books: tuple[Book, ...] = BOOKS) -> str:
             "stand": "The Witch Library: a shelf of books. The first one stands face out and keeps changing.",
             "ball": "A crystal ball, with the books that stand on their own behind it.",
             "nook": "At the end of the shelf, a black cat and a candle under a window with tonight's moon.",
-        }.get(piece.name, "")
+        }.get(piece.name, curios.words(piece.solo, piece.width) if piece.name.startswith("wall") else "")
         dark, light = (source(file_name(piece, slices[-1].row + 1, theme)) for theme in sorted(THEMES, key=lambda t: t.name))
         # Rounded up a hair, or browsers would drop a fraction of a pixel. Aligned to the top, so that rows touch.
         share = math.ceil(piece.pixels / PAGE * 1e8) / 1e6

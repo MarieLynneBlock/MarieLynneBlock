@@ -8,6 +8,7 @@ from generators.library import library  # first: puts generators/ on sys.path
 from generators.social import social
 from generators.workflow import loop
 from nord import THEMES
+import curios
 import grimoire
 
 README = library.ASSETS.parent / "README.md"
@@ -86,10 +87,10 @@ class GrimoireTests(unittest.TestCase):
         fern, ember = (without_size(library.study(ingredient=i, moon=m)) for i, m in (("fern", 1), ("ember", 4)))
         self.assertEqual(
             {name for name in fern if fern[name] != ember[name]},
-            {f"{part}-{theme.name}.svg" for part in ("stand", "ball", "nook") for theme in THEMES},
+            {f"{part}-{theme.name}.svg" for part in ("stand", "ball", "nook", "wall-1", "wall-2") for theme in THEMES},
         )
         for theme in THEMES:
-            for part in ("stand", "ball", "nook"):
+            for part in ("stand", "ball", "nook", "wall-1", "wall-2"):
                 self.assertIn(library.banner.accent("fern", theme), fern[f"{part}-{theme.name}.svg"])
 
     def test_crystal_ball_stands_between_the_workflow_and_the_other_books(self):
@@ -99,6 +100,24 @@ class GrimoireTests(unittest.TestCase):
         for books in (library.BOOKS, workflow * 3 + solo, workflow * 5 + solo):
             order = [piece.book or piece.name for piece in library.layout(books) if piece.book or piece.name == "ball"]
             self.assertEqual(order, [*books[:-len(solo)], "ball", *solo])
+            rows = {bool(piece.book.solo): piece.row for piece in reversed(library.layout(books)) if piece.book}
+            self.assertGreater(rows[True], max(p.row for p in library.layout(books) if p.book and not p.book.solo))
+
+    def test_curios_make_room_for_books(self):
+        self.assertEqual(curios.CREAM, library.CREAM)
+        self.assertEqual(curios.HEAD, 16 - library.STOREY)
+        for solo, every in ((False, curios.WORKSHOP), (True, curios.MUSIC)):
+            self.assertEqual(len(curios.on_board(solo, 440)), len(every))
+            for width in range(0, 900, 20):
+                with self.subTest(solo=solo, width=width):
+                    kept = curios.on_board(solo, width)
+                    self.assertLessEqual(sum(curio.left + curio.right for curio in kept), width)
+                    self.assertEqual(bool(kept), bool(curios.words(solo, width)))
+                    for theme in THEMES:
+                        drawing = curios.scene(solo, 0, width, 0, theme, theme.accent)
+                        self.assertEqual(bool(kept), bool(drawing))
+                        ET.fromstring(f"<svg>{drawing}</svg>")
+            self.assertEqual(curios.scene(solo, 0, library.EDGE, 0, THEMES[0], THEMES[0].accent), "")
 
     def test_every_row_of_the_study_fills_the_page(self):
         workflow, solo = library.BOOKS[:3], library.BOOKS[3:]
