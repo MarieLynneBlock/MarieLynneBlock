@@ -1,10 +1,6 @@
 {
   "pot": [
     {
-      "ingredient": "stardust",
-      "by": "MarieLynneBlock"
-    },
-    {
       "ingredient": "ember",
       "by": "MarieLynneBlock"
     },
@@ -27,20 +23,22 @@
     {
       "ingredient": "nightshade",
       "by": "MarieLynneBlock"
+    },
+    {
+      "ingredient": "rune",
+      "by": "DimitriGeers"
     }
   ],
-  "added": 17,
+  "added": 18,
   "brewers": [
-    "MarieLynneBlock",
     "DimitriGeers",
+    "MarieLynneBlock",
     "kamleshsingh2097"
   ],
   "last": {
-    "by": "MarieLynneBlock",
+    "by": "DimitriGeers",
     "ingredients": [
-      "nightshade",
-      "whisker",
-      "nightshade"
+      "rune"
     ]
   },
   "moon": 6
