@@ -13,6 +13,11 @@ import grimoire
 README = library.ASSETS.parent / "README.md"
 
 
+def without_size(images: dict[str, str]) -> dict[str, str]:
+    """The images of the study by name, without the size of the slice in it."""
+    return {re.sub(r"-\d+x\d+(?=-(?:dark|light)\.svg$)", "", name): drawing for name, drawing in images.items()}
+
+
 def luminance(colour):
     channels = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
     channels = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in channels]
@@ -52,6 +57,12 @@ class GrimoireTests(unittest.TestCase):
                 ET.fromstring(rendered)
                 self.assertIn(library.FILL, rendered, "rounding would leave steps in the board")
                 self.assertTrue((library.OUT_DIR / name).read_text(encoding="utf-8") == rendered, "stale; run library.py")
+                width, height = re.search(r'<svg [^>]*?width="(\d+)" height="(\d+)"', rendered).groups()
+                self.assertIn(f"-{width}x{height}-", name, "an old image could end up in a slot of another size")
+        kept = {path.name for path in library.OUT_DIR.glob("*.svg") if not path.name.startswith("moons-")}
+        self.assertEqual(kept, set(images), "files that nothing shows")
+        shelf = re.sub(r"-\d+x\d+(?=-(?:dark|light)\.svg)", "", library.shelf_html())
+        images = without_size(images)
         for book in library.BOOKS:
             self.assertIn(f"{book.key}-spine-dark.svg", images)
             self.assertIn("prefers-reduced-motion", images[f"{book.key}-spine-dark.svg"])
@@ -59,7 +70,7 @@ class GrimoireTests(unittest.TestCase):
             shown = self.assertIn if book.url or book.preview else self.assertNotIn
             shown(f'id="cover-{book.key}"', images["stand-dark.svg"])
             released(f'<a href="{book.url or "#"}"><picture><source media="(prefers-color-scheme: dark)" '
-                     f'srcset="{library.IMAGES}/{book.key}-spine-dark.svg', library.shelf_html())
+                     f'srcset="{library.IMAGES}/{book.key}-spine-dark.svg', shelf)
             self.assertEqual("Not available yet." in images[f"{book.key}-spine-dark.svg"], not book.url)
         self.assertNotIn('href=""', library.shelf_html())
         self.assertNotIn('"./assets/library/', readme, "GitHub drops the version from relative links")
@@ -72,7 +83,7 @@ class GrimoireTests(unittest.TestCase):
                 self.assertLess(library.SPINE_HEIGHT * library.spine_size(book)[0], library.STOREY - 16)
 
     def test_study_follows_the_brew_without_redrawing_the_spines(self):
-        fern, ember = library.study(ingredient="fern", moon=1), library.study(ingredient="ember", moon=4)
+        fern, ember = (without_size(library.study(ingredient=i, moon=m)) for i, m in (("fern", 1), ("ember", 4)))
         self.assertEqual(
             {name for name in fern if fern[name] != ember[name]},
             {f"{part}-{theme.name}.svg" for part in ("stand", "ball", "nook") for theme in THEMES},
