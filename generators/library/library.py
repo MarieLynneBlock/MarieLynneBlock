@@ -31,8 +31,7 @@ from nord import (  # noqa: E402
 
 OUT_DIR = ASSETS / "library"
 RULE_STEM = OUT_DIR / "moons"
-# Not a relative link: GitHub redirects those and loses the version on the way, so for a few minutes after a
-# change browsers squeeze the old images into the new widths.
+# Not a relative link: GitHub redirects those and loses the version on the way.
 IMAGES = "https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/library"
 RULE_LINK_RE = re.compile(r"assets/library/moons-(?:dark|light)\.svg(?:[?#][^\"'<>\s]*)?(?=[\"'])")
 GITHUB_DARK = "#22272E"  # the dimmed theme, the lightest of GitHub's dark pages
@@ -1293,6 +1292,16 @@ def layout(books: tuple[Book, ...]) -> list[Slice]:
 WOOD = {"dark": ("#3D2A55", "#7A6096", "#1C1029"), "light": ("#8E7A9E", "#B7A6C4", "#5F4B72")}
 
 
+def file_name(piece: Slice, rows: int, theme: Theme) -> str:
+    """The file of a slice, with its size in the name.
+
+    For five minutes after a change GitHub can send the old image, whatever the version in the link says. In a slot of
+    another size that would leave steps in the shelf, so a slice of another size is another file.
+    """
+    height = wall(piece, rows, theme)[1]
+    return f"{piece.name}-{piece.pixels}x{round(height / UNIT)}-{theme.name}.svg"
+
+
 def wallpaper(height: float, theme: Theme, stars: list[tuple[int, int]]) -> str:
     """The wall of a room this tall, with small stars centred on the given points."""
     pattern = "".join(f"M{x} {y - 5}q1 4 5 5q-4 1 -5 5q-1 -4 -5 -5q4 -1 5 -5Z" for x, y in stars)
@@ -1442,7 +1451,7 @@ def study(books: tuple[Book, ...] = BOOKS, ingredient: str | None = None, moon: 
     moon = state["moon"] if moon is None else moon
     slices = layout(books)
     return {
-        f"{piece.name}-{theme.name}.svg": render_slice(piece, slices[-1].row + 1, theme, books, ingredient, moon)
+        file_name(piece, slices[-1].row + 1, theme): render_slice(piece, slices[-1].row + 1, theme, books, ingredient, moon)
         for piece in slices for theme in THEMES
     }
 
@@ -1452,14 +1461,14 @@ def shelf_html(books: tuple[Book, ...] = BOOKS) -> str:
     def source(name: str) -> str:
         return f"{IMAGES}/{name}?v={hashlib.sha256((OUT_DIR / name).read_bytes()).hexdigest()[:16]}"
 
-    tiles = []
-    for piece in layout(books):
+    tiles, slices = [], layout(books)
+    for piece in slices:
         words = alt(piece.book) if piece.book else {
             "stand": "The Witch Library: a shelf of books. The first one stands face out and keeps changing.",
             "ball": "A crystal ball, with the books that stand on their own behind it.",
             "nook": "At the end of the shelf, a black cat and a candle under a window with tonight's moon.",
         }.get(piece.name, "")
-        dark, light = source(f"{piece.name}-dark.svg"), source(f"{piece.name}-light.svg")
+        dark, light = (source(file_name(piece, slices[-1].row + 1, theme)) for theme in sorted(THEMES, key=lambda t: t.name))
         # Rounded up a hair, or browsers would drop a fraction of a pixel. Aligned to the top, so that rows touch.
         share = math.ceil(piece.pixels / PAGE * 1e8) / 1e6
         picture = (
@@ -1532,7 +1541,11 @@ def render_rules(ingredient: str | None = None) -> list[Path]:
 def render_study(ingredient: str | None = None, moon: int | None = None) -> list[Path]:
     """Draw the study. Files that did not change stay as they are, so a new brew only touches a few."""
     paths = []
-    for name, drawing in study(BOOKS, ingredient, moon).items():
+    drawings = study(BOOKS, ingredient, moon)
+    for path in OUT_DIR.glob("*.svg"):  # slices that got another size, or left the shelf
+        if path.name not in drawings and not path.name.startswith(RULE_STEM.name):
+            path.unlink()
+    for name, drawing in drawings.items():
         path = OUT_DIR / name
         path.write_text(drawing, encoding="utf-8")
         paths.append(path)
