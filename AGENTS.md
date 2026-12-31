@@ -20,7 +20,8 @@
 - `generators/` holds one folder per part of the page (`brew`, `garden`,
   `library`, `maker`, `social`, `toolbox`, `workflow`), with its state next to
   its code. Shared code sits at the top: `nord.py` (colours, SVG helpers),
-  `grimoire.py` (fonts) and `playground.py` (entry point of the workflow).
+  `grimoire.py` (fonts), `curios.py` (what stands beside the books on the shelf)
+  and `playground.py` (entry point of the workflow).
 - `assets/` holds what the generators draw, in folders with the same names. Do
   not edit these by hand and do not add files that no generator writes.
 - `docs/` is the live page on GitHub Pages. `brew/brew.py` writes its data.

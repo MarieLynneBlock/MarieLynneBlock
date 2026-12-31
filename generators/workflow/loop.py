@@ -30,8 +30,8 @@ TITLE = (
     "through Familiaris, and through Clavis Sigillata and Liber Paenitentialis, with the verdicts of Probatio Diabolica "
     "on the behaviour and of Lapis Lydius on the result. Research into instruction adherence feeds Grammatica Arcana, "
     "which tells Malleus which rules are worth checking. Outside the loop, Homunculus shares session context with Ars "
-    "Memoriae and sends traces to Speculum Agentium, whose recorded runs go to Ratio Ponderis, and Catena Aurea checks "
-    "that the tools still fit together. Bestiarium Artificis stands on its own."
+    "Memoriae and sends its log to Acta Agentium, which passes it on to Speculum Agentium, whose recorded runs go to "
+    "Ratio Ponderis, and Catena Aurea checks that the tools still fit together. Bestiarium Artificis stands on its own."
 )
 
 ROLES = {
@@ -51,11 +51,12 @@ class Box:
 
 
 BOXES = (
-    Box(790, 50, "observe", "Ratio", "Ponderis", 150),
+    Box(530, 50, "observe", "Ratio", "Ponderis", 150),
     Box(130, 150, "write", "Bestiarium", "Artificis"),
     Box(400, 150, "research", "Research into", "instruction adherence", 190),
     Box(620, 150, "observe", "Ars", "Memoriae", 150),
-    Box(790, 150, "observe", "Speculum", "Agentium", 150),
+    Box(790, 50, "observe", "Speculum", "Agentium", 150),
+    Box(790, 150, "observe", "Acta", "Agentium", 150),
     Box(400, 280, "write", "Grammatica", "Arcana"),
     Box(130, 395, "write", "Arcanum", "Artifex"),
     Box(400, 395, "write", "Malleus", "Daemonum"),
@@ -95,9 +96,10 @@ ARROWS = (
     Arrow("test", "M320 700H213", ((266, 691, "middle", "handover"),)),
     Arrow("test", "M90 673V425", ((100, 641, "start", "proposed fix"),)),
     Arrow("observe", "M620 365V180", ((610, 246, "end", "session context"),), outside=True, both=True),
-    Arrow("observe", "M720 368V310H790V180", ((800, 246, "start", "traces"),), outside=True),
+    Arrow("observe", "M720 368V310H790V180", ((800, 246, "start", "log"),), outside=True),
+    Arrow("observe", "M790 123V80", ((780, 105, "end", "shared log"),), outside=True),
     Arrow("write", "M400 839V795", ((410, 819, "start", "do the tools still fit together?"),), outside=True),
-    Arrow("observe", "M790 123V80", ((780, 105, "end", "recorded runs"),), outside=True),
+    Arrow("observe", "M715 50H608", ((662, 41, "middle", "recorded runs"),), outside=True),
 )
 
 
@@ -135,7 +137,7 @@ def draw_arrow(arrow: Arrow, theme: Theme) -> str:
 def legend(theme: Theme) -> str:
     items = ""
     for index, (colour, words) in enumerate(ROLES.values()):
-        x, y = 50 + 200 * (index % 3), 38 + 30 * (index // 3)
+        x, y = 50 + 200 * (index // 3), 38 + 28 * (index % 3)
         items += f'<rect x="{x}" y="{y - 11}" width="14" height="14" rx="3" fill="{colour}" stroke="{theme.muted}"/>'
         items += text(x + 23, y, words, theme.text, 12)
     return items
