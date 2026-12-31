@@ -1,18 +1,6 @@
 {
   "pot": [
     {
-      "ingredient": "fern",
-      "by": "MarieLynneBlock"
-    },
-    {
-      "ingredient": "ember",
-      "by": "MarieLynneBlock"
-    },
-    {
-      "ingredient": "stardust",
-      "by": "MarieLynneBlock"
-    },
-    {
       "ingredient": "stardust",
       "by": "MarieLynneBlock"
     },
@@ -27,18 +15,32 @@
     {
       "ingredient": "toadstool",
       "by": "DimitriGeers"
+    },
+    {
+      "ingredient": "nightshade",
+      "by": "MarieLynneBlock"
+    },
+    {
+      "ingredient": "whisker",
+      "by": "MarieLynneBlock"
+    },
+    {
+      "ingredient": "nightshade",
+      "by": "MarieLynneBlock"
     }
   ],
-  "added": 14,
+  "added": 17,
   "brewers": [
+    "MarieLynneBlock",
     "DimitriGeers",
-    "kamleshsingh2097",
-    "MarieLynneBlock"
+    "kamleshsingh2097"
   ],
   "last": {
-    "by": "DimitriGeers",
+    "by": "MarieLynneBlock",
     "ingredients": [
-      "toadstool"
+      "nightshade",
+      "whisker",
+      "nightshade"
     ]
   },
   "moon": 6
