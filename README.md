@@ -137,15 +137,15 @@ The foliage changes with the seasons, the moon glows brighter after a busy week,
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=67793a387e9940ed">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-light.svg?v=439708219660f0cc">
-    <img alt="A commit tree with one limb per active season-year, oldest at the roots and newest in the crown. Seasonal foliage shows winter, spring, summer and autumn; empty years are knots. Beside it, a berry bush carries a berry for every merged pull request. The sky has one star per GitHub star, and a moon in its real phase." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=67793a387e9940ed" width="900">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=b90282f548d7d5b9">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-light.svg?v=0cfb126ce872d0c9">
+    <img alt="A commit tree with one limb per active season-year, oldest at the roots and newest in the crown. Seasonal foliage shows winter, spring, summer and autumn; empty years are knots. Beside it, a berry bush carries a berry for every merged pull request. The sky has one star per GitHub star, and a moon in its real phase." src="https://raw.githubusercontent.com/MarieLynneBlock/MarieLynneBlock/master/assets/garden/garden-dark.svg?v=b90282f548d7d5b9" width="900">
   </picture>
 </p>
 
 <p align="center">
 <!-- GARDEN:CREDITS:START -->
-<strong>2,526 public commit contributions | 2016-2027 season-years</strong><br><sub>Oldest year at the roots, newest in the crown, longer limbs for busier years</sub><br><sub>201 merged public pull requests since 2018, one berry each</sub><br><sub>163 stars given to my public repositories · moonlight from 630 contributions in the last 7 days</sub><br><sub>Moon that night: last quarter · 31 Dec 2026 · refreshed nightly</sub>
+<strong>2,659 public commit contributions | 2016-2027 season-years</strong><br><sub>Oldest year at the roots, newest in the crown, longer limbs for busier years</sub><br><sub>243 merged public pull requests since 2018, one berry each</sub><br><sub>163 stars given to my public repositories · moonlight from 776 contributions in the last 7 days</sub><br><sub>Moon that night: last quarter · 1 Jan 2027 · refreshed nightly</sub>
 <!-- GARDEN:CREDITS:END -->
 </p>
 

@@ -1,6 +1,6 @@
 {
   "login": "MarieLynneBlock",
-  "through": "2026-12-31",
+  "through": "2027-01-01",
   "source": "GitHub public commit contributions",
   "years": [
     {
@@ -344,21 +344,25 @@
       "year": 2027,
       "seasons": {
         "winter": {
-          "commits": 532,
+          "commits": 665,
           "repositories": {
-            "MarieLynneBlock/MarieLynneBlock": 212,
+            "DimitriGeers/DimitriGeers": 37,
+            "MarieLynneBlock/MarieLynneBlock": 216,
+            "MarieLynneBlock/acta-agentium": 5,
             "MarieLynneBlock/arcanum-artifex": 26,
+            "MarieLynneBlock/ars-memoriae": 12,
             "MarieLynneBlock/bestiarium-artificis": 14,
-            "MarieLynneBlock/bibliotheca": 65,
-            "MarieLynneBlock/catena-aurea": 21,
-            "MarieLynneBlock/clavis-sigillata": 27,
+            "MarieLynneBlock/bibliotheca": 96,
+            "MarieLynneBlock/catena-aurea": 33,
+            "MarieLynneBlock/circulus-magicus": 5,
+            "MarieLynneBlock/clavis-sigillata": 29,
             "MarieLynneBlock/familiaris": 42,
-            "MarieLynneBlock/grammatica-arcana": 12,
-            "MarieLynneBlock/homunculus": 23,
-            "MarieLynneBlock/lapis-lydius": 12,
-            "MarieLynneBlock/liber-paenitentialis": 25,
+            "MarieLynneBlock/grammatica-arcana": 14,
+            "MarieLynneBlock/homunculus": 32,
+            "MarieLynneBlock/lapis-lydius": 17,
+            "MarieLynneBlock/liber-paenitentialis": 27,
             "MarieLynneBlock/malleus-daemonum": 12,
-            "MarieLynneBlock/probatio-diabolica": 41
+            "MarieLynneBlock/probatio-diabolica": 48
           }
         },
         "spring": {
@@ -401,26 +405,30 @@
       "year": 2026,
       "repositories": {
         "ByteBuddies-HQ/SDLC-Atelier": 7,
-        "MarieLynneBlock/MarieLynneBlock": 42,
+        "DimitriGeers/DimitriGeers": 1,
+        "MarieLynneBlock/MarieLynneBlock": 44,
         "MarieLynneBlock/TheMunchkinAlgorithm_website": 8,
+        "MarieLynneBlock/acta-agentium": 2,
         "MarieLynneBlock/arcanum-artifex": 22,
+        "MarieLynneBlock/ars-memoriae": 4,
         "MarieLynneBlock/bestiarium-artificis": 5,
-        "MarieLynneBlock/bibliotheca": 13,
-        "MarieLynneBlock/catena-aurea": 9,
+        "MarieLynneBlock/bibliotheca": 26,
+        "MarieLynneBlock/catena-aurea": 15,
+        "MarieLynneBlock/circulus-magicus": 2,
         "MarieLynneBlock/claude-lab": 3,
-        "MarieLynneBlock/clavis-sigillata": 12,
+        "MarieLynneBlock/clavis-sigillata": 13,
         "MarieLynneBlock/familiaris": 13,
-        "MarieLynneBlock/grammatica-arcana": 4,
-        "MarieLynneBlock/homunculus": 9,
-        "MarieLynneBlock/lapis-lydius": 2,
-        "MarieLynneBlock/liber-paenitentialis": 10,
+        "MarieLynneBlock/grammatica-arcana": 5,
+        "MarieLynneBlock/homunculus": 13,
+        "MarieLynneBlock/lapis-lydius": 4,
+        "MarieLynneBlock/liber-paenitentialis": 11,
         "MarieLynneBlock/malleus-daemonum": 4,
-        "MarieLynneBlock/probatio-diabolica": 15
+        "MarieLynneBlock/probatio-diabolica": 18
       }
     }
   ],
   "sky": {
     "stars": 163,
-    "week": 630
+    "week": 776
   }
 }
